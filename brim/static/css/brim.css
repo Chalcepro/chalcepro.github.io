@@ -1,0 +1,120 @@
+/* Brim - the brand (from Chalce's design in ProtoJam, 2026-10-18).
+ *
+ * Loaded after the other sheets: it re-points the shared tokens, so every
+ * page takes the new look, and adds the pieces the resident home is built
+ * from - the water card (the brand: how full your share is), the stat
+ * cards, the coral call to action, message bars, the deep-teal tab bar.
+ * Fonts are bundled (offline): Inter for text, Bricolage Grotesque for the
+ * wordmark and big numbers.
+ */
+
+@font-face { font-family: "Inter"; src: url("/brim/static/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/brim/static/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root:not([data-theme="dark"]) {
+  --bg: #e6f6fc;
+  --text: #153e4b;
+  --text-muted: #4f7482;
+  --brand: #165c74;
+  --border: #d3e9f1;
+  --surface-sunken: #eef8fc;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 4px 12px rgba(21, 62, 75, 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0c1d25; --text: #e8f4f9; }
+}
+:root {
+  --coral: #ff7070;
+  --coral-ink: #ffffff;
+  --deep: #153e4b;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+body { font-family: var(--font); }
+
+/* ---- the wordmark, where the logo picture was ---- */
+.wordmark { font-family: var(--display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.02em; color: var(--deep); text-decoration: none; line-height: 1; }
+.auth .wordmark { color: #fff; font-size: 2.6rem; margin-bottom: 14px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
+
+/* ---- resident home ---- */
+.brim-hello { margin: 4px 0 14px; font-size: 1.25rem; font-weight: 500; color: var(--text); }
+.brim-hello small { display: block; font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+
+/* The water card: the share as a level - a full share is a full card, and
+   it drains as the days run out. */
+.water {
+  position: relative; display: block; overflow: hidden; isolation: isolate;
+  height: 300px; border-radius: 24px; background: #fff; text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); margin-bottom: -10px; z-index: 1;
+}
+.water-fill {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(var(--level) * 82% + 6%);
+  background: linear-gradient(180deg, #1fe3ff 0%, #0fb4e8 55%, #0a9ad8 100%);
+  transition: height 0.8s ease;
+}
+/* the wave on its surface, drifting */
+.water-fill::before {
+  content: ""; position: absolute; left: 0; top: -18px; width: 200%; height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q100 0 200 10 T400 10 T600 10 T800 10 V20 H0Z' fill='%231fe3ff'/%3E%3C/svg%3E") repeat-x;
+  background-size: 50% 100%;
+  animation: brim-drift 9s linear infinite;
+}
+/* light from above */
+.water-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(105deg, transparent 18%, rgba(255,255,255,0.18) 19%, rgba(255,255,255,0.18) 26%, transparent 27%),
+    linear-gradient(92deg, transparent 44%, rgba(255,255,255,0.14) 45%, rgba(255,255,255,0.14) 50%, transparent 51%),
+    linear-gradient(78deg, transparent 66%, rgba(255,255,255,0.16) 67%, rgba(255,255,255,0.16) 76%, transparent 77%);
+}
+@keyframes brim-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .water-fill::before { animation: none; } }
+.water-text {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #fff; text-shadow: 0 0 20px rgba(0, 0, 0, 0.35); padding: 0 16px;
+}
+.water.shallow .water-text { color: var(--deep); text-shadow: none; }
+.water-text b { font-family: var(--display); font-size: 5.6rem; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; }
+.water-text span { font-size: 1.2rem; font-weight: 800; }
+.water-text em { font-style: normal; font-size: 0.85rem; font-weight: 600; opacity: 0.9; margin-top: 6px; }
+
+/* the two cards tucked under it */
+.brim-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.brim-stat {
+  background: #fff; border-radius: 0 0 20px 20px; padding: 26px 20px 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); color: var(--brand);
+}
+.brim-stat span { display: block; font-size: 1rem; font-weight: 500; }
+.brim-stat b { display: block; font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+.brim-note { margin: -6px 0 12px; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+
+/* the coral call to action */
+.btn.cta, a.btn.cta {
+  background: var(--coral); border-color: var(--coral); color: var(--coral-ink);
+  border-radius: 20px; min-height: 66px; font-size: 1.35rem; font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); margin-bottom: 18px;
+}
+.btn.cta:hover { filter: brightness(1.04); }
+
+/* messages */
+.brim-msgs-head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
+.brim-msgs-head h2 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); text-transform: none; letter-spacing: 0; }
+.brim-msgs-head a { font-size: 0.9rem; font-weight: 600; color: var(--brand); }
+.brim-msg {
+  display: flex; align-items: center; gap: 12px; padding: 11px 16px; margin-bottom: 8px;
+  background: #fff; border-radius: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: var(--brand); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+}
+.brim-msg.unread { color: var(--deep); font-weight: 600; }
+.brim-msg i { width: 10px; height: 10px; border-radius: 50%; background: #8fb4ff; flex: none; }
+.brim-msg.unread i { background: var(--coral); }
+.brim-msg span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- the resident tab bar: deep teal, as in the design ---- */
+.tabbar { background: var(--deep); border-top: 0; border-radius: 20px 20px 0 0; }
+.tabbar a { color: rgba(255, 255, 255, 0.55); }
+.tabbar a.on, .tabbar a[aria-current="page"] { color: #fff; }
+.tabbar a svg { fill: currentColor; }

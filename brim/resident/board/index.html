@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7fbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#e4eef1" media="(prefers-color-scheme: dark)">
+<title>People · Brim</title>
+<link rel="icon" href="/brim/static/img/logo.png" type="image/png">
+<link rel="manifest" href="/brim/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/brim/static/img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/brim/static/css/tokens.css">
+<link rel="stylesheet" href="/brim/static/css/app.css">
+<link rel="stylesheet" href="/brim/static/css/shell.css">
+<link rel="stylesheet" href="/brim/static/css/brim.css">
+<meta name="wb-rendered" content="2026-12-04T02:17:02Z">
+<script src="/brim/static/js/ui.js" defer></script>
+<script src="/brim/static/js/offline.js" defer></script>
+
+<script>
+  // Install the app shell as a service worker where the browser allows it
+  // (https or localhost). Over a plain-http LAN address it silently no-ops,
+  // and "Add to Home Screen" still works from the manifest.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+</script>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body class="" style="--page: #0f7184">
+
+
+
+
+
+
+<header class="topbar">
+  <a class="brand wordmark" href="/brim/resident/dashboard/" style="color:#fff">Brim.</a>
+  <span class="navtitle">People</span>
+  <nav class="topnav" aria-label="Main">
+    <a href="/brim/resident/dashboard/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a>
+    <a href="/brim/resident/pay/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9H3Zm0 4.5h18v6.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Zm3 4h5v2H6Z"/></svg><span>Pay</span></a>
+    <a href="/brim/resident/board/" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm7.5 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM9 14c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Zm7.5.5c-.9 0-1.8.1-2.6.4 1.3.9 2.1 2 2.1 3.1V20H22v-1.8c0-2-3-3.7-5.5-3.7Z"/></svg><span>People</span></a>
+  </nav>
+  <div class="topright">
+    <a class="bell " href="/brim/resident/notifications/" data-inbox
+       data-tour="bell" aria-label="Messages, 1 new">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22Zm7-6.2v-5a7 7 0 0 0-5.3-6.8V3a1.7 1.7 0 0 0-3.4 0v1a7 7 0 0 0-5.3 6.8v5L3 17.8v.9h18v-.9Z"/></svg>
+      <span class="badge">1</span>
+    </a>
+    <a class="account " href="/brim/resident/profile/" data-tour="you" aria-label="Your profile">
+      <span class="avatar">CS</span>
+      <span class="account-name">Chalce</span>
+    </a>
+  </div>
+</header>
+
+<main class="page">
+  
+<div class="greeting">
+  <h1 class="pagename">People</h1>
+  <p>Everyone in your community — the same list everyone sees</p>
+</div>
+
+
+<section class="card">
+  <h2>This community</h2>
+  <div class="row" style="padding-inline:0">
+    <span class="who">
+      <b>4 of 6 active</b>
+      <small>Everyone sees this same list</small>
+    </span>
+    <span class="amt">66%</span>
+  </div>
+  <div class="meter">
+    <i style="width: 66%"></i>
+  </div>
+</section>
+
+<section class="card" id="people">
+  <h2>Everyone</h2>
+
+  
+  <div class="searchbar">
+    <input type="search" id="peoplesearch" placeholder="Search by name or flat…"
+           autocomplete="off" aria-label="Search people">
+  </div>
+  <div class="filterchips" role="group" aria-label="Filter by status">
+    <button type="button" class="filterchip on" data-filter="all">All</button>
+    <button type="button" class="filterchip" data-filter="active">Active</button>
+    <button type="button" class="filterchip" data-filter="expired">Expired</button>
+    <button type="button" class="filterchip" data-filter="never">Never paid</button>
+    <button type="button" class="filterchip" data-filter="pending">Pending</button>
+  </div>
+
+  
+  <div class="rows" id="peoplerows">
+    
+    
+    <div class="row "
+         data-name="ada obi a1"
+         data-state="active"
+         data-pending="">
+      <span class="who">
+        <b>Ada Obi</b>
+        <small>
+          Flat A1
+           · 28 days left
+        </small>
+      </span>
+      
+      <span class="pill paid">
+        active
+      </span>
+    </div>
+    
+    
+    <div class="row "
+         data-name="musa bello a2"
+         data-state="active"
+         data-pending="1">
+      <span class="who">
+        <b>Musa Bello</b>
+        <small>
+          Flat A2
+           · payment pending
+        </small>
+      </span>
+      
+      <span class="pill pending">
+        pending
+      </span>
+    </div>
+    
+    
+    <div class="row "
+         data-name="ngozi eze b1"
+         data-state="active"
+         data-pending="">
+      <span class="who">
+        <b>Ngozi Eze</b>
+        <small>
+          Flat B1
+           · 88 days left
+        </small>
+      </span>
+      
+      <span class="pill paid">
+        active
+      </span>
+    </div>
+    
+    
+    <div class="row "
+         data-name="tunde afolabi b2"
+         data-state="expired"
+         data-pending="">
+      <span class="who">
+        <b>Tunde Afolabi</b>
+        <small>
+          Flat B2
+           · 6 days overdue
+        </small>
+      </span>
+      
+      <span class="pill owing">
+        expired
+      </span>
+    </div>
+    
+    
+    <div class="row you"
+         data-name="chalce sokomba b4"
+         data-state="active"
+         data-pending="">
+      <span class="who">
+        <b>Chalce Sokomba (you)</b>
+        <small>
+          Flat B4
+           · 58 days left
+        </small>
+      </span>
+      
+      <span class="pill paid">
+        active
+      </span>
+    </div>
+    
+    
+    <div class="row "
+         data-name="halima yusuf c3"
+         data-state="never"
+         data-pending="">
+      <span class="who">
+        <b>Halima Yusuf</b>
+        <small>
+          Flat C3
+          
+        </small>
+      </span>
+      
+      <span class="pill no_cycle">
+        never paid
+      </span>
+    </div>
+    
+  </div>
+  <p class="empty" id="peoplenone" hidden>No one matches that.</p>
+  
+</section>
+
+<p style="color:var(--text-muted);font-size:0.82rem;text-align:center;margin:14px 4px">
+  Everyone in the community sees this same list. Status is worked out from
+  approved payments — nothing here is edited by hand.
+</p>
+
+<script>
+(function () {
+  var box = document.getElementById("peoplesearch");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#peoplerows .row"));
+  var none = document.getElementById("peoplenone");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".filterchip"));
+  if (!box || !rows.length) return;
+  var filter = "all";
+
+  function apply() {
+    var q = box.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var okName = !q || row.getAttribute("data-name").indexOf(q) !== -1;
+      var okFilter =
+        filter === "all" ||
+        (filter === "pending" ? row.getAttribute("data-pending") === "1"
+                              : row.getAttribute("data-state") === filter);
+      var show = okName && okFilter;
+      row.hidden = !show;
+      if (show) shown++;
+    });
+    if (none) none.hidden = shown !== 0;
+  }
+
+  box.addEventListener("input", apply);
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      filter = chip.getAttribute("data-filter");
+      chips.forEach(function (c) { c.classList.toggle("on", c === chip); });
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+
+
+</main>
+
+<nav class="tabbar four" aria-label="Main">
+  <a href="/brim/resident/dashboard/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a>
+  <a href="/brim/resident/pay/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9H3Zm0 4.5h18v6.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Zm3 4h5v2H6Z"/></svg><span>Pay</span></a>
+  <a href="/brim/resident/board/" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm7.5 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM9 14c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Zm7.5.5c-.9 0-1.8.1-2.6.4 1.3.9 2.1 2 2.1 3.1V20H22v-1.8c0-2-3-3.7-5.5-3.7Z"/></svg><span>People</span></a>
+  <a href="/brim/resident/profile/" class="" data-tour="you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4 0-8 2-8 4.5V21h16v-2.5c0-2.5-4-4.5-8-4.5Z"/></svg><span>You</span></a>
+</nav>
+
+
+
+
+
+<button class="pumpdock bad" id="pumpdock" type="button" data-modal="pumpmodal"
+        aria-label="Pump status, a pump is at fault">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5 10.3 5 15a7 7 0 0 0 14 0c0-4.7-7-12.5-7-12.5Z"/></svg>
+  <span class="pd-count">1</span>
+</button>
+<template id="pumpmodal">
+  <div class="modal pumpmodal bad" role="dialog" aria-modal="true">
+    <div class="pm-head">
+      <span class="pm-dot" aria-hidden="true"></span>
+      <div>
+        <b>A pump needs attention</b>
+        <small>2 community pumps</small>
+      </div>
+    </div>
+    <div class="pumplist">
+      
+      
+      
+      <div class="pumprow bad">
+        <span class="pd-led" aria-hidden="true"></span>
+        <div class="pd-body">
+          <b>Backup pump</b>
+          <small>Not working — your admin is on it</small>
+          <small class="pd-when">Checked 02 Dec, 12:16</small>
+        </div>
+      </div>
+      
+      
+      
+      <div class="pumprow ok">
+        <span class="pd-led" aria-hidden="true"></span>
+        <div class="pd-body">
+          <b>Main borehole</b>
+          <small>Working — water is pumping</small>
+          <small class="pd-when">Checked 04 Dec, 06:16</small>
+        </div>
+      </div>
+      
+    </div>
+    <p class="pd-help">Something not right? <a href="/brim/resident/report/">Report it</a> and your admin sees it straight away.</p>
+    <p class="pd-dismiss">Tap anywhere to close</p>
+  </div>
+</template>
+<script>
+(function () {
+  var dock = document.getElementById("pumpdock");
+  if (!dock) return;
+  var KEY = "wb-pumpdock-pos";
+
+  // Place it: a saved spot, clamped into view, or the CSS default (bottom-right).
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function place(pos) {
+    var m = 8, w = dock.offsetWidth || 52, h = dock.offsetHeight || 52;
+    var top = clamp(pos.top, m, innerHeight - h - m);
+    dock.style.top = top + "px";
+    dock.style.bottom = "auto";
+    if (pos.side === "left") { dock.style.left = m + "px"; dock.style.right = "auto"; }
+    else { dock.style.right = m + "px"; dock.style.left = "auto"; }
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved.top === "number") place(saved);
+  } catch (e) {}
+
+  // Drag with a pointer; a real move suppresses the tap so the modal doesn't
+  // open, and on release the pill snaps to the nearer side and remembers it.
+  var dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  dock.addEventListener("pointerdown", function (e) {
+    dragging = true; moved = false;
+    var r = dock.getBoundingClientRect();
+    ox = r.left; oy = r.top; sx = e.clientX; sy = e.clientY;
+    dock.setPointerCapture(e.pointerId);
+    dock.classList.add("dragging");
+  });
+  dock.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+    dock.style.left = (ox + dx) + "px";
+    dock.style.right = "auto";
+    dock.style.top = (oy + dy) + "px";
+    dock.style.bottom = "auto";
+  });
+  dock.addEventListener("pointerup", function (e) {
+    if (!dragging) return;
+    dragging = false;
+    dock.classList.remove("dragging");
+    try { dock.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (!moved) return;                       // a tap: let the click open the modal
+    var r = dock.getBoundingClientRect();
+    var side = (r.left + r.width / 2) < innerWidth / 2 ? "left" : "right";
+    var pos = { side: side, top: r.top };
+    place(pos);
+    try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch (err) {}
+  });
+  // Swallow the click that follows a drag so the modal stays shut.
+  dock.addEventListener("click", function (e) {
+    if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; }
+  }, true);
+
+  // The pump modal closes on a tap anywhere — the dark backdrop already does,
+  // this adds the card itself — except on a real control (the Report link), so
+  // reading it then tapping away just dismisses it.
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".pumpmodal")) return;
+    if (e.target.closest("a, button, input, select, textarea")) return;
+    if (window.WBUI) window.WBUI.closeModal();
+  });
+})();
+</script>
+
+
+
+
+
+<script src="/brim/static/js/tour.js" defer></script>
+<script>
+// The page tint deepens as you scroll, a little: from a faint wash at the
+// top to a clearly tinted one at the bottom, never neutral and never dark.
+(function () {
+  var root = document.body, ticking = false;
+  function set() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var t = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+    root.style.setProperty("--scroll", t.toFixed(3));
+    ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+  addEventListener("resize", set);
+  set();
+})();
+</script>
+
+</body>
+</html>

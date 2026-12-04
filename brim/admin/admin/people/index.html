@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7fbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#e4eef1" media="(prefers-color-scheme: dark)">
+<title>Users · Peace Estate</title>
+<link rel="icon" href="/brim/static/img/logo.png" type="image/png">
+<link rel="manifest" href="/brim/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/brim/static/img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/brim/static/css/tokens.css">
+<link rel="stylesheet" href="/brim/static/css/app.css">
+<link rel="stylesheet" href="/brim/static/css/shell.css">
+<link rel="stylesheet" href="/brim/static/css/brim.css">
+<meta name="wb-rendered" content="2026-12-04T02:17:02Z">
+<script src="/brim/static/js/ui.js" defer></script>
+<script src="/brim/static/js/offline.js" defer></script>
+
+<script>
+  // Install the app shell as a service worker where the browser allows it
+  // (https or localhost). Over a plain-http LAN address it silently no-ops,
+  // and "Add to Home Screen" still works from the manifest.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+</script>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body class=" admin" style="--page: #5b4fb0">
+
+
+
+<header class="topbar admin-top">
+  
+  <button class="iconbtn menubtn" type="button" aria-label="Open menu, 1 waiting" aria-controls="sidebar" aria-expanded="false" data-drawer-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3Zm0 5h18v2H3Zm0 5h18v2H3Z"/></svg><span class="navcount">1</span></button>
+  <a class="brand" href="/brim/admin/admin/">
+    <img src="/brim/static/img/logo.png" alt="Brim" width="34" height="34">
+  </a>
+  <span class="navtitle">Users</span>
+  <span class="topspacer"></span>
+</header>
+
+<aside class="sidebar" id="sidebar" aria-label="Admin">
+  <div class="sidetop">
+    <a class="brand" href="/brim/admin/admin/">
+      <img src="/brim/static/img/logo.png" alt="Brim" width="34" height="34">
+    </a>
+    <button class="iconbtn drawer-close" type="button" aria-label="Close menu" data-drawer-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4Z"/></svg></button>
+  </div>
+  <p class="sidecommunity">Peace Estate</p>
+  <nav class="sidenav">
+  <p class="sidehead">Main</p>
+  <a href="/brim/admin/admin/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg><span>Overview</span></a>
+  <a href="/brim/admin/admin/people/" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm7.5 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM9 14c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Zm7.5.5c-.9 0-1.8.1-2.6.4 1.3.9 2.1 2 2.1 3.1V20H22v-1.8c0-2-3-3.7-5.5-3.7Z"/></svg><span>Users</span></a>
+  <a href="/brim/admin/admin/payments/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9H3Zm0 4.5h18v6.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Zm3 4h5v2H6Z"/></svg><span>Payments</span><span class="navcount">1</span></a>
+  <a href="/brim/admin/admin/stats/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10Zm6.5 0V4h3v16ZM17 20v-7h3v7Z"/></svg><span>Statistics</span></a>
+  <a href="/brim/admin/admin/history/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm-1 3v5.4l4.3 2.6 1-1.7-3.3-2V7Z"/></svg><span>History</span></a>
+  <p class="sidehead">Community</p>
+  <a href="/brim/admin/admin/notify/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm3 5v2h10V9Zm0 4v2h7v-2Z"/></svg><span>Messages</span></a>
+  <a href="/brim/admin/admin/reports/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 20.5h21ZM11 9h2v6h-2Zm0 8h2v2h-2Z"/></svg><span>Reports</span></a>
+  <a href="/brim/admin/admin/maintenance/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 6.3 18 10l-4-4 3.7-3.7a6 6 0 0 0-7.9 7.5L2.6 17a2 2 0 0 0 2.8 2.9l7.2-7.2a6 6 0 0 0 7.5-7.9Z"/></svg><span>Maintenance</span></a>
+  <a href="/brim/admin/admin/pumps/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5 10.3 5 15a7 7 0 0 0 14 0c0-4.7-7-12.5-7-12.5Z"/></svg><span>Pumps</span></a>
+  <a href="/brim/admin/admin/tokens/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3Z"/></svg><span>Meter tokens</span></a>
+  <a href="/brim/admin/admin/invites/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 0 1.4 0l4-4a3 3 0 1 0-4.2-4.2L10 7l1.4 1.4 1.8-1.8a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 0 0 1.4Zm2.8-2.8a1 1 0 0 0-1.4 0l-4 4a3 3 0 1 0 4.2 4.2L14 17l-1.4-1.4-1.8 1.8a1 1 0 1 1-1.4-1.4l4-4a1 1 0 0 0 0-1.4Z"/></svg><span>Invite residents</span></a>
+  <a href="/brim/admin/admin/screen/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v9h16V7Z"/></svg><span>Wall screen</span></a>
+</nav>
+  <nav class="sidenav sidefoot">
+    <a href="/brim/admin/admin/settings/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 3.5-3.5 3.5 3.5 0 0 1-3.5 3.5Z"/></svg><span>Settings</span></a>
+    <a href="/brim/admin/logout/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5v-2H6V6h4Zm6.6 3.4L15.2 8.8 17.4 11H9v2h8.4l-2.2 2.2 1.4 1.4L21.2 12Z"/></svg><span>Sign out</span></a>
+  </nav>
+</aside>
+<div class="scrim" data-drawer-close hidden></div>
+
+<main class="page wide">
+  
+<div class="pagehead">
+  <div>
+    <h1>Users</h1>
+    <p>7 registered in Peace Estate</p>
+  </div>
+  <div class="tools">
+    <a class="btn inline ghost" href="/brim/admin/admin/invites/">Invite residents</a>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="toolbar">
+  <div class="searchbar">
+    <input id="peoplesearch" type="search" placeholder="Search name, number, flat or phone…"
+           autocomplete="off" aria-label="Search users">
+  </div>
+  <div class="chips" role="group" aria-label="Filter">
+    <button class="chip on" type="button" data-filter="">All <em>7</em></button>
+    <button class="chip" type="button" data-filter="active">Active <em>4</em></button>
+    <button class="chip" type="button" data-filter="expiring">Almost out <em>0</em></button>
+    <button class="chip" type="button" data-filter="expired">Expired <em>1</em></button>
+    <button class="chip" type="button" data-filter="never">Never paid <em>2</em></button>
+    
+  </div>
+</div>
+
+<div class="tablecard">
+<table class="data" id="peopletable">
+  <thead>
+    <tr>
+      <th>No.</th><th>Name</th><th>House address</th><th>Joined</th><th>Standing</th><th class="right">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  
+  
+  
+  <tr data-standing="never"
+      data-search="estate admin 0001 office 08030000000 estateadmin">
+    <td class="mono" data-label="No.">0001</td>
+    <td class="name">
+      <b>Estate Admin</b>
+      <small>Owner · 08030000000</small>
+    </td>
+    <td class="clip" data-label="Address:" title="Flat Office, Gwarinpa, Abuja">Flat Office, Gwarinpa, Abuja</td>
+    <td class="num" data-label="Joined:">04 Dec 2026</td>
+    <td data-label="">
+<span class="pill no_cycle">never paid</span></td>
+    <td>
+      <div class="acts">
+        <button class="btn xs view" type="button" data-panel="pp-1" data-title="Estate Admin">View</button>
+        
+      </div>
+    </td>
+  </tr>
+  
+  
+  
+  <tr data-standing="active"
+      data-search="chalce sokomba 0002 b4 08030000001 chalce">
+    <td class="mono" data-label="No.">0002</td>
+    <td class="name">
+      <b>Chalce Sokomba</b>
+      <small>Resident · 08030000001</small>
+    </td>
+    <td class="clip" data-label="Address:" title="Flat B4, Gwarinpa, Abuja">Flat B4, Gwarinpa, Abuja</td>
+    <td class="num" data-label="Joined:">04 Dec 2026</td>
+    <td data-label="">
+<span class="pill paid">active · 58d left</span></td>
+    <td>
+      <div class="acts">
+        <button class="btn xs view" type="button" data-panel="pp-2" data-title="Chalce Sokomba">View</button>
+        
+        <button class="btn xs orange" type="button" data-modal="ms-2">Suspend</button>
+        <button class="btn xs danger" type="button" data-modal="md-2">Delete</button>
+        
+      </div>
+    </td>
+  </tr>
+  
+  
+  
+  <tr data-standing="active"
+      data-search="ada obi 0003 a1 08030000002 ada">
+    <td class="mono" data-label="No.">0003</td>
+    <td class="name">
+      <b>Ada Obi</b>
+      <small>Resident · 08030000002</small>
+    </td>
+    <td class="clip" data-label="Address:" title="Flat A1, Gwarinpa, Abuja">Flat A1, Gwarinpa, Abuja</td>
+    <td class="num" data-label="Joined:">04 Dec 2026</td>
+    <td data-label="">
+<span class="pill paid">active · 28d left</span></td>
+    <td>
+      <div class="acts">
+        <button class="btn xs view" type="button" data-panel="pp-3" data-title="Ada Obi">View</button>
+        
+        <button class="btn xs orange" type="button" data-modal="ms-3">Suspend</button>
+        <button class="btn xs danger" type="button" data-modal="md-3">Delete</button>
+        
+      </div>
+    </td>
+  </tr>
+  
+  
+  
+  <tr data-standing="active"
+      data-search="musa bello 0004 a2 08030000003 musa">
+    <td class="mono" data-label="No.">0004</td>
+    <td class="name">
+      <b>Musa Bello</b>
+      <small>Resident · 08030000003</small>
+    </td>
+    <td class="clip" data-label="Address:" title="Flat A2, Gwarinpa, Abuja">Flat A2, Gwarinpa, Abuja</td>
+    <td class="num" data-label="Joined:">04 Dec 2026</td>
+    <td data-label="">
+<span class="pill paid">active · 5d left</span></td>
+    <td>
+      <div class="acts">
+        <button class="btn xs view" type="button" data-panel="pp-4" data-title="Musa Bello">View</button>
+        
+        <button class="btn xs orange" type="button" data-modal="ms-4">Suspend</button>
+        <button class="btn xs danger" type="button" data-modal="md-4">Delete</button>
+        
+      </div>
+    </td>
+  </tr>
+  
+  
+  
+  <tr data-standing="active"
+      data-search="ngozi eze 0005 b1 08030000004 ngozi">
+    <td class="mono" data-label="No.">0005</td>
+    <td class="name">
+      <b>Ngozi Eze</b>
+      <small>Resident · 08030000004</small>
+    </td>
+    <td class="clip" data-label="Address:" title="Flat B1, Gwarinpa, Abuja">Flat B1, Gwarinpa, Abuja</td>
+    <td class="num" data-label="Joined:">04 Dec 2026</td>
+    <td data-label="">
+<span class="pill paid">active · 88d left</span></td>
+    <td>
+      <div class="acts">
+        <button class="btn xs view" type="button" data-panel="pp-5" data-title="Ngozi Eze">View</button>
+        
+        <button class="btn xs orange" type="button" data-modal="ms-5">Suspend</button>
+        <button class="btn xs danger" type="button" data-modal="md-5">Delete</button>
+        
+      </div>
+    </td>
+  </tr>
+  
+  
+  
+  <tr data-standing="expired"
+      data-search="tunde afolabi 0006 b2 08030000005 tunde">
+    <td class="mono" data-label="No.">0006</td>
+    <td class="name">
+      <b>Tunde Afolabi</b>
+      <small>Resident · 08030000005</small>
+    </td>
+    <td class="clip" data-label="Address:" title="Flat B2, Gwarinpa, Abuja">Flat B2, Gwarinpa, Abuja</td>
+    <td class="num" data-label="Joined:">04 Dec 2026</td>
+    <td data-label="">
+<span class="pill owing">expired 6d</span></td>
+    <td>
+      <div class="acts">
+        <button class="btn xs view" type="button" data-panel="pp-6" data-title="Tunde Afolabi">View</button>
+        
+        <button class="btn xs orange" type="button" data-modal="ms-6">Suspend</button>
+        <button class="btn xs danger" type="button" data-modal="md-6">Delete</button>
+        
+      </div>
+    </td>
+  </tr>
+  
+  
+  
+  <tr data-standing="never"
+      data-search="halima yusuf 0007 c3 08030000006 halima">
+    <td class="mono" data-label="No.">0007</td>
+    <td class="name">
+      <b>Halima Yusuf</b>
+      <small>Resident · 08030000006</small>
+    </td>
+    <td class="clip" data-label="Address:" title="Flat C3, Gwarinpa, Abuja">Flat C3, Gwarinpa, Abuja</td>
+    <td class="num" data-label="Joined:">04 Dec 2026</td>
+    <td data-label="">
+<span class="pill no_cycle">never paid</span></td>
+    <td>
+      <div class="acts">
+        <button class="btn xs view" type="button" data-panel="pp-7" data-title="Halima Yusuf">View</button>
+        
+        <button class="btn xs orange" type="button" data-modal="ms-7">Suspend</button>
+        <button class="btn xs danger" type="button" data-modal="md-7">Delete</button>
+        
+      </div>
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+<p id="noresults" class="empty" hidden>No one matches that.</p>
+</div>
+
+
+
+
+
+
+<template id="pp-1">
+  <div class="ident">
+    <span class="avatar lg">EA</span>
+    <span><b>Estate Admin</b><small>No. 0001 · Owner</small></span>
+  </div>
+  <p style="margin:0 0 14px">
+<span class="pill no_cycle">never paid</span></p>
+
+  <section class="card">
+    <h2>Payments made</h2>
+    <div data-seg-scope>
+      <div class="segs" data-segs>
+        <button type="button" value="week">Week</button>
+        <button type="button" value="month" class="on">Month</button>
+        <button type="button" value="year">Year</button>
+        <button type="button" value="all">All time</button>
+      </div>
+      <div class="totals">
+        
+        <div data-when="week" hidden><span>Last 7 days</span><b>₦0.00</b></div>
+        
+        <div data-when="month" ><span>This month</span><b>₦0.00</b></div>
+        
+        <div data-when="year" hidden><span>This year</span><b>₦0.00</b></div>
+        
+        <div data-when="all" hidden><span>Since joining</span><b>₦0.00</b></div>
+        
+        <div><span>Payments approved</span><b>0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="kv">
+      <dt>House address</dt><dd>Flat Office, Gwarinpa, Abuja</dd>
+      <dt>Phone</dt><dd>08030000000</dd>
+      <dt>Email</dt><dd>admin@peaceestate.ng</dd>
+      <dt>Username</dt><dd>estateadmin</dd>
+      <dt>Account created</dt><dd>04 Dec 2026, 04:16</dd>
+      <dt>Last active</dt><dd>just now</dd>
+      <dt>Valid until</dt><dd>Never paid</dd>
+    </dl>
+  </section>
+
+  
+
+  <div class="panel-actions">
+    <a class="btn view full" href="/brim/admin/admin/people/1/">Open full page (role, history)</a>
+    
+  </div>
+</template>
+
+
+
+
+
+
+<template id="pp-2">
+  <div class="ident">
+    <span class="avatar lg">CS</span>
+    <span><b>Chalce Sokomba</b><small>No. 0002 · Resident</small></span>
+  </div>
+  <p style="margin:0 0 14px">
+<span class="pill paid">active · 58d left</span></p>
+
+  <section class="card">
+    <h2>Payments made</h2>
+    <div data-seg-scope>
+      <div class="segs" data-segs>
+        <button type="button" value="week">Week</button>
+        <button type="button" value="month" class="on">Month</button>
+        <button type="button" value="year">Year</button>
+        <button type="button" value="all">All time</button>
+      </div>
+      <div class="totals">
+        
+        <div data-when="week" hidden><span>Last 7 days</span><b>₦6,000.00</b></div>
+        
+        <div data-when="month" ><span>This month</span><b>₦6,000.00</b></div>
+        
+        <div data-when="year" hidden><span>This year</span><b>₦6,000.00</b></div>
+        
+        <div data-when="all" hidden><span>Since joining</span><b>₦6,000.00</b></div>
+        
+        <div><span>Payments approved</span><b>1</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="kv">
+      <dt>House address</dt><dd>Flat B4, Gwarinpa, Abuja</dd>
+      <dt>Phone</dt><dd>08030000001</dd>
+      <dt>Email</dt><dd>chalce@example.com</dd>
+      <dt>Username</dt><dd>chalce</dd>
+      <dt>Account created</dt><dd>04 Dec 2026, 04:16</dd>
+      <dt>Last active</dt><dd>just now</dd>
+      <dt>Valid until</dt><dd>31 Jan 2027</dd>
+    </dl>
+  </section>
+
+  
+  <section class="card">
+    <h2>Recent payments</h2>
+    <div class="rows">
+      
+      <div class="row">
+        <span class="who"><b>₦6,000.00</b><small>04 Dec 2026 · Transfer</small></span>
+        <span class="pill paid">approved</span>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <div class="panel-actions">
+    <a class="btn view full" href="/brim/admin/admin/people/2/">Open full page (role, history)</a>
+    
+    <button class="btn orange" type="button" data-modal="ms-2">Suspend account</button>
+    <button class="btn danger" type="button" data-modal="md-2">Delete account</button>
+    
+  </div>
+</template>
+
+
+<template id="ms-2">
+  <div class="modal warn-modal" role="dialog" aria-modal="true">
+    
+    <h3>Suspend Chalce's account?</h3>
+    <p>Chalce Sokomba is signed out and can't sign in until you restore them. Nothing is deleted.</p>
+    
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/2/status">
+      <input type="hidden" name="status" value="suspended">
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn orange" type="submit">Suspend</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<template id="md-2">
+  <div class="modal danger-modal" role="dialog" aria-modal="true">
+    <h3>Delete Chalce Sokomba?</h3>
+    <p>This removes the account and every payment, report and message that belongs to it. It can't be undone; they would have to register again from the start.</p>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/2/delete" style="display:grid;gap:10px">
+      <div class="field">
+        <label for="cn-2">To confirm, type <span class="typeto">Chalce Sokomba</span></label>
+        <input id="cn-2" name="confirm_name" autocomplete="off" data-typeto="Chalce Sokomba">
+      </div>
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn danger" type="submit" data-needs-typeto disabled>Delete for good</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+
+
+
+
+<template id="pp-3">
+  <div class="ident">
+    <span class="avatar lg">AO</span>
+    <span><b>Ada Obi</b><small>No. 0003 · Resident</small></span>
+  </div>
+  <p style="margin:0 0 14px">
+<span class="pill paid">active · 28d left</span></p>
+
+  <section class="card">
+    <h2>Payments made</h2>
+    <div data-seg-scope>
+      <div class="segs" data-segs>
+        <button type="button" value="week">Week</button>
+        <button type="button" value="month" class="on">Month</button>
+        <button type="button" value="year">Year</button>
+        <button type="button" value="all">All time</button>
+      </div>
+      <div class="totals">
+        
+        <div data-when="week" hidden><span>Last 7 days</span><b>₦2,000.00</b></div>
+        
+        <div data-when="month" ><span>This month</span><b>₦2,000.00</b></div>
+        
+        <div data-when="year" hidden><span>This year</span><b>₦2,000.00</b></div>
+        
+        <div data-when="all" hidden><span>Since joining</span><b>₦2,000.00</b></div>
+        
+        <div><span>Payments approved</span><b>1</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="kv">
+      <dt>House address</dt><dd>Flat A1, Gwarinpa, Abuja</dd>
+      <dt>Phone</dt><dd>08030000002</dd>
+      <dt>Email</dt><dd>ada@example.com</dd>
+      <dt>Username</dt><dd>ada</dd>
+      <dt>Account created</dt><dd>04 Dec 2026, 04:16</dd>
+      <dt>Last active</dt><dd>never</dd>
+      <dt>Valid until</dt><dd>01 Jan 2027</dd>
+    </dl>
+  </section>
+
+  
+  <section class="card">
+    <h2>Recent payments</h2>
+    <div class="rows">
+      
+      <div class="row">
+        <span class="who"><b>₦2,000.00</b><small>04 Dec 2026 · Transfer</small></span>
+        <span class="pill paid">approved</span>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <div class="panel-actions">
+    <a class="btn view full" href="/brim/admin/admin/people/3/">Open full page (role, history)</a>
+    
+    <button class="btn orange" type="button" data-modal="ms-3">Suspend account</button>
+    <button class="btn danger" type="button" data-modal="md-3">Delete account</button>
+    
+  </div>
+</template>
+
+
+<template id="ms-3">
+  <div class="modal warn-modal" role="dialog" aria-modal="true">
+    
+    <h3>Suspend Ada's account?</h3>
+    <p>Ada Obi is signed out and can't sign in until you restore them. Nothing is deleted.</p>
+    
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/3/status">
+      <input type="hidden" name="status" value="suspended">
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn orange" type="submit">Suspend</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<template id="md-3">
+  <div class="modal danger-modal" role="dialog" aria-modal="true">
+    <h3>Delete Ada Obi?</h3>
+    <p>This removes the account and every payment, report and message that belongs to it. It can't be undone; they would have to register again from the start.</p>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/3/delete" style="display:grid;gap:10px">
+      <div class="field">
+        <label for="cn-3">To confirm, type <span class="typeto">Ada Obi</span></label>
+        <input id="cn-3" name="confirm_name" autocomplete="off" data-typeto="Ada Obi">
+      </div>
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn danger" type="submit" data-needs-typeto disabled>Delete for good</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+
+
+
+
+<template id="pp-4">
+  <div class="ident">
+    <span class="avatar lg">MB</span>
+    <span><b>Musa Bello</b><small>No. 0004 · Resident</small></span>
+  </div>
+  <p style="margin:0 0 14px">
+<span class="pill paid">active · 5d left</span></p>
+
+  <section class="card">
+    <h2>Payments made</h2>
+    <div data-seg-scope>
+      <div class="segs" data-segs>
+        <button type="button" value="week">Week</button>
+        <button type="button" value="month" class="on">Month</button>
+        <button type="button" value="year">Year</button>
+        <button type="button" value="all">All time</button>
+      </div>
+      <div class="totals">
+        
+        <div data-when="week" hidden><span>Last 7 days</span><b>₦2,000.00</b></div>
+        
+        <div data-when="month" ><span>This month</span><b>₦2,000.00</b></div>
+        
+        <div data-when="year" hidden><span>This year</span><b>₦2,000.00</b></div>
+        
+        <div data-when="all" hidden><span>Since joining</span><b>₦2,000.00</b></div>
+        
+        <div><span>Payments approved</span><b>1</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="kv">
+      <dt>House address</dt><dd>Flat A2, Gwarinpa, Abuja</dd>
+      <dt>Phone</dt><dd>08030000003</dd>
+      <dt>Email</dt><dd>musa@example.com</dd>
+      <dt>Username</dt><dd>musa</dd>
+      <dt>Account created</dt><dd>04 Dec 2026, 04:16</dd>
+      <dt>Last active</dt><dd>never</dd>
+      <dt>Valid until</dt><dd>09 Dec 2026</dd>
+    </dl>
+  </section>
+
+  
+  <section class="card">
+    <h2>Recent payments</h2>
+    <div class="rows">
+      
+      <div class="row">
+        <span class="who"><b>₦2,000.00</b><small>04 Dec 2026 · Transfer</small></span>
+        <span class="pill pending">pending</span>
+      </div>
+      
+      <div class="row">
+        <span class="who"><b>₦2,000.00</b><small>04 Dec 2026 · Transfer</small></span>
+        <span class="pill paid">approved</span>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <div class="panel-actions">
+    <a class="btn view full" href="/brim/admin/admin/people/4/">Open full page (role, history)</a>
+    
+    <button class="btn orange" type="button" data-modal="ms-4">Suspend account</button>
+    <button class="btn danger" type="button" data-modal="md-4">Delete account</button>
+    
+  </div>
+</template>
+
+
+<template id="ms-4">
+  <div class="modal warn-modal" role="dialog" aria-modal="true">
+    
+    <h3>Suspend Musa's account?</h3>
+    <p>Musa Bello is signed out and can't sign in until you restore them. Nothing is deleted.</p>
+    
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/4/status">
+      <input type="hidden" name="status" value="suspended">
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn orange" type="submit">Suspend</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<template id="md-4">
+  <div class="modal danger-modal" role="dialog" aria-modal="true">
+    <h3>Delete Musa Bello?</h3>
+    <p>This removes the account and every payment, report and message that belongs to it. It can't be undone; they would have to register again from the start.</p>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/4/delete" style="display:grid;gap:10px">
+      <div class="field">
+        <label for="cn-4">To confirm, type <span class="typeto">Musa Bello</span></label>
+        <input id="cn-4" name="confirm_name" autocomplete="off" data-typeto="Musa Bello">
+      </div>
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn danger" type="submit" data-needs-typeto disabled>Delete for good</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+
+
+
+
+<template id="pp-5">
+  <div class="ident">
+    <span class="avatar lg">NE</span>
+    <span><b>Ngozi Eze</b><small>No. 0005 · Resident</small></span>
+  </div>
+  <p style="margin:0 0 14px">
+<span class="pill paid">active · 88d left</span></p>
+
+  <section class="card">
+    <h2>Payments made</h2>
+    <div data-seg-scope>
+      <div class="segs" data-segs>
+        <button type="button" value="week">Week</button>
+        <button type="button" value="month" class="on">Month</button>
+        <button type="button" value="year">Year</button>
+        <button type="button" value="all">All time</button>
+      </div>
+      <div class="totals">
+        
+        <div data-when="week" hidden><span>Last 7 days</span><b>₦6,000.00</b></div>
+        
+        <div data-when="month" ><span>This month</span><b>₦6,000.00</b></div>
+        
+        <div data-when="year" hidden><span>This year</span><b>₦6,000.00</b></div>
+        
+        <div data-when="all" hidden><span>Since joining</span><b>₦6,000.00</b></div>
+        
+        <div><span>Payments approved</span><b>1</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="kv">
+      <dt>House address</dt><dd>Flat B1, Gwarinpa, Abuja</dd>
+      <dt>Phone</dt><dd>08030000004</dd>
+      <dt>Email</dt><dd>ngozi@example.com</dd>
+      <dt>Username</dt><dd>ngozi</dd>
+      <dt>Account created</dt><dd>04 Dec 2026, 04:16</dd>
+      <dt>Last active</dt><dd>never</dd>
+      <dt>Valid until</dt><dd>02 Mar 2027</dd>
+    </dl>
+  </section>
+
+  
+  <section class="card">
+    <h2>Recent payments</h2>
+    <div class="rows">
+      
+      <div class="row">
+        <span class="who"><b>₦6,000.00</b><small>04 Dec 2026 · Transfer</small></span>
+        <span class="pill paid">approved</span>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <div class="panel-actions">
+    <a class="btn view full" href="/brim/admin/admin/people/5/">Open full page (role, history)</a>
+    
+    <button class="btn orange" type="button" data-modal="ms-5">Suspend account</button>
+    <button class="btn danger" type="button" data-modal="md-5">Delete account</button>
+    
+  </div>
+</template>
+
+
+<template id="ms-5">
+  <div class="modal warn-modal" role="dialog" aria-modal="true">
+    
+    <h3>Suspend Ngozi's account?</h3>
+    <p>Ngozi Eze is signed out and can't sign in until you restore them. Nothing is deleted.</p>
+    
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/5/status">
+      <input type="hidden" name="status" value="suspended">
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn orange" type="submit">Suspend</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<template id="md-5">
+  <div class="modal danger-modal" role="dialog" aria-modal="true">
+    <h3>Delete Ngozi Eze?</h3>
+    <p>This removes the account and every payment, report and message that belongs to it. It can't be undone; they would have to register again from the start.</p>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/5/delete" style="display:grid;gap:10px">
+      <div class="field">
+        <label for="cn-5">To confirm, type <span class="typeto">Ngozi Eze</span></label>
+        <input id="cn-5" name="confirm_name" autocomplete="off" data-typeto="Ngozi Eze">
+      </div>
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn danger" type="submit" data-needs-typeto disabled>Delete for good</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+
+
+
+
+<template id="pp-6">
+  <div class="ident">
+    <span class="avatar lg">TA</span>
+    <span><b>Tunde Afolabi</b><small>No. 0006 · Resident</small></span>
+  </div>
+  <p style="margin:0 0 14px">
+<span class="pill owing">expired 6d</span></p>
+
+  <section class="card">
+    <h2>Payments made</h2>
+    <div data-seg-scope>
+      <div class="segs" data-segs>
+        <button type="button" value="week">Week</button>
+        <button type="button" value="month" class="on">Month</button>
+        <button type="button" value="year">Year</button>
+        <button type="button" value="all">All time</button>
+      </div>
+      <div class="totals">
+        
+        <div data-when="week" hidden><span>Last 7 days</span><b>₦2,000.00</b></div>
+        
+        <div data-when="month" ><span>This month</span><b>₦2,000.00</b></div>
+        
+        <div data-when="year" hidden><span>This year</span><b>₦2,000.00</b></div>
+        
+        <div data-when="all" hidden><span>Since joining</span><b>₦2,000.00</b></div>
+        
+        <div><span>Payments approved</span><b>1</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="kv">
+      <dt>House address</dt><dd>Flat B2, Gwarinpa, Abuja</dd>
+      <dt>Phone</dt><dd>08030000005</dd>
+      <dt>Email</dt><dd>tunde@example.com</dd>
+      <dt>Username</dt><dd>tunde</dd>
+      <dt>Account created</dt><dd>04 Dec 2026, 04:16</dd>
+      <dt>Last active</dt><dd>never</dd>
+      <dt>Valid until</dt><dd>28 Nov 2026</dd>
+    </dl>
+  </section>
+
+  
+  <section class="card">
+    <h2>Recent payments</h2>
+    <div class="rows">
+      
+      <div class="row">
+        <span class="who"><b>₦2,000.00</b><small>04 Dec 2026 · Transfer</small></span>
+        <span class="pill paid">approved</span>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <div class="panel-actions">
+    <a class="btn view full" href="/brim/admin/admin/people/6/">Open full page (role, history)</a>
+    
+    <button class="btn orange" type="button" data-modal="ms-6">Suspend account</button>
+    <button class="btn danger" type="button" data-modal="md-6">Delete account</button>
+    
+  </div>
+</template>
+
+
+<template id="ms-6">
+  <div class="modal warn-modal" role="dialog" aria-modal="true">
+    
+    <h3>Suspend Tunde's account?</h3>
+    <p>Tunde Afolabi is signed out and can't sign in until you restore them. Nothing is deleted.</p>
+    
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/6/status">
+      <input type="hidden" name="status" value="suspended">
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn orange" type="submit">Suspend</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<template id="md-6">
+  <div class="modal danger-modal" role="dialog" aria-modal="true">
+    <h3>Delete Tunde Afolabi?</h3>
+    <p>This removes the account and every payment, report and message that belongs to it. It can't be undone; they would have to register again from the start.</p>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/6/delete" style="display:grid;gap:10px">
+      <div class="field">
+        <label for="cn-6">To confirm, type <span class="typeto">Tunde Afolabi</span></label>
+        <input id="cn-6" name="confirm_name" autocomplete="off" data-typeto="Tunde Afolabi">
+      </div>
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn danger" type="submit" data-needs-typeto disabled>Delete for good</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+
+
+
+
+<template id="pp-7">
+  <div class="ident">
+    <span class="avatar lg">HY</span>
+    <span><b>Halima Yusuf</b><small>No. 0007 · Resident</small></span>
+  </div>
+  <p style="margin:0 0 14px">
+<span class="pill no_cycle">never paid</span></p>
+
+  <section class="card">
+    <h2>Payments made</h2>
+    <div data-seg-scope>
+      <div class="segs" data-segs>
+        <button type="button" value="week">Week</button>
+        <button type="button" value="month" class="on">Month</button>
+        <button type="button" value="year">Year</button>
+        <button type="button" value="all">All time</button>
+      </div>
+      <div class="totals">
+        
+        <div data-when="week" hidden><span>Last 7 days</span><b>₦0.00</b></div>
+        
+        <div data-when="month" ><span>This month</span><b>₦0.00</b></div>
+        
+        <div data-when="year" hidden><span>This year</span><b>₦0.00</b></div>
+        
+        <div data-when="all" hidden><span>Since joining</span><b>₦0.00</b></div>
+        
+        <div><span>Payments approved</span><b>0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="kv">
+      <dt>House address</dt><dd>Flat C3, Gwarinpa, Abuja</dd>
+      <dt>Phone</dt><dd>08030000006</dd>
+      <dt>Email</dt><dd>halima@example.com</dd>
+      <dt>Username</dt><dd>halima</dd>
+      <dt>Account created</dt><dd>04 Dec 2026, 04:16</dd>
+      <dt>Last active</dt><dd>never</dd>
+      <dt>Valid until</dt><dd>Never paid</dd>
+    </dl>
+  </section>
+
+  
+
+  <div class="panel-actions">
+    <a class="btn view full" href="/brim/admin/admin/people/7/">Open full page (role, history)</a>
+    
+    <button class="btn orange" type="button" data-modal="ms-7">Suspend account</button>
+    <button class="btn danger" type="button" data-modal="md-7">Delete account</button>
+    
+  </div>
+</template>
+
+
+<template id="ms-7">
+  <div class="modal warn-modal" role="dialog" aria-modal="true">
+    
+    <h3>Suspend Halima's account?</h3>
+    <p>Halima Yusuf is signed out and can't sign in until you restore them. Nothing is deleted.</p>
+    
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/7/status">
+      <input type="hidden" name="status" value="suspended">
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn orange" type="submit">Suspend</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<template id="md-7">
+  <div class="modal danger-modal" role="dialog" aria-modal="true">
+    <h3>Delete Halima Yusuf?</h3>
+    <p>This removes the account and every payment, report and message that belongs to it. It can't be undone; they would have to register again from the start.</p>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/people/7/delete" style="display:grid;gap:10px">
+      <div class="field">
+        <label for="cn-7">To confirm, type <span class="typeto">Halima Yusuf</span></label>
+        <input id="cn-7" name="confirm_name" autocomplete="off" data-typeto="Halima Yusuf">
+      </div>
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn danger" type="submit" data-needs-typeto disabled>Delete for good</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+
+
+
+
+<script>
+(function () {
+  var q = "", f = "";
+  var input = document.getElementById("peoplesearch");
+  function apply() {
+    var shown = 0;
+    document.querySelectorAll("#peopletable tbody tr").forEach(function (tr) {
+      var hit = (!q || tr.dataset.search.indexOf(q) !== -1) && (!f || tr.dataset.standing === f);
+      tr.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    document.getElementById("noresults").hidden = shown !== 0;
+  }
+  if (input) input.addEventListener("input", function () { q = input.value.trim().toLowerCase(); apply(); });
+  document.querySelectorAll("[data-filter]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      f = b.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      apply();
+    });
+  });
+})();
+</script>
+
+</main>
+
+
+
+<script>
+(function () {
+  // The drawer: phones and tablets only; on desktop the sidebar just sits there.
+  var side = document.getElementById("sidebar");
+  var scrim = document.querySelector(".scrim");
+  function set(open) {
+    document.body.classList.toggle("drawer-open", open);
+    scrim.hidden = !open;
+    document.querySelectorAll("[aria-controls=sidebar]").forEach(function (b) {
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-drawer-open]").forEach(function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); set(true); });
+  });
+  document.querySelectorAll("[data-drawer-close]").forEach(function (el) {
+    el.addEventListener("click", function () { set(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+})();
+</script>
+
+
+
+
+<script src="/brim/static/js/tour.js" defer></script>
+<script>
+// The page tint deepens as you scroll, a little: from a faint wash at the
+// top to a clearly tinted one at the bottom, never neutral and never dark.
+(function () {
+  var root = document.body, ticking = false;
+  function set() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var t = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+    root.style.setProperty("--scroll", t.toFixed(3));
+    ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+  addEventListener("resize", set);
+  set();
+})();
+</script>
+
+</body>
+</html>

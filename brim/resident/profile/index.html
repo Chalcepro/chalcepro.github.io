@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7fbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#e4eef1" media="(prefers-color-scheme: dark)">
+<title>Your profile · Brim</title>
+<link rel="icon" href="/brim/static/img/logo.png" type="image/png">
+<link rel="manifest" href="/brim/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/brim/static/img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/brim/static/css/tokens.css">
+<link rel="stylesheet" href="/brim/static/css/app.css">
+<link rel="stylesheet" href="/brim/static/css/shell.css">
+<link rel="stylesheet" href="/brim/static/css/brim.css">
+<meta name="wb-rendered" content="2026-12-04T02:17:02Z">
+<script src="/brim/static/js/ui.js" defer></script>
+<script src="/brim/static/js/offline.js" defer></script>
+
+<script>
+  // Install the app shell as a service worker where the browser allows it
+  // (https or localhost). Over a plain-http LAN address it silently no-ops,
+  // and "Add to Home Screen" still works from the manifest.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+</script>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body class="" style="--page: #5b4fb0">
+
+
+
+
+
+
+<header class="topbar">
+  <a class="brand wordmark" href="/brim/resident/dashboard/" style="color:#fff">Brim.</a>
+  <span class="navtitle">Your profile</span>
+  <nav class="topnav" aria-label="Main">
+    <a href="/brim/resident/dashboard/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a>
+    <a href="/brim/resident/pay/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9H3Zm0 4.5h18v6.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Zm3 4h5v2H6Z"/></svg><span>Pay</span></a>
+    <a href="/brim/resident/board/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm7.5 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM9 14c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Zm7.5.5c-.9 0-1.8.1-2.6.4 1.3.9 2.1 2 2.1 3.1V20H22v-1.8c0-2-3-3.7-5.5-3.7Z"/></svg><span>People</span></a>
+  </nav>
+  <div class="topright">
+    <a class="bell " href="/brim/resident/notifications/" data-inbox
+       data-tour="bell" aria-label="Messages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22Zm7-6.2v-5a7 7 0 0 0-5.3-6.8V3a1.7 1.7 0 0 0-3.4 0v1a7 7 0 0 0-5.3 6.8v5L3 17.8v.9h18v-.9Z"/></svg>
+      
+    </a>
+    <a class="account on" href="/brim/resident/profile/" data-tour="you" aria-label="Your profile">
+      <span class="avatar">CS</span>
+      <span class="account-name">Chalce</span>
+    </a>
+  </div>
+</header>
+
+<main class="page">
+  
+<div class="greeting">
+  <h1 class="pagename">Your profile</h1>
+</div>
+
+
+
+
+
+
+<div id="profileview">
+
+  
+  <section class="card profilecard">
+    <div class="pc-head">
+      <span class="avatar lg">CS</span>
+      <div class="pc-id">
+        <b class="pc-name">Chalce Sokomba</b>
+        <span class="pc-user">@chalce</span>
+        <span class="pill paid">
+          Active account
+        </span>
+      </div>
+      <button class="iconbtn" type="button" data-edit-open aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5l-4-4L4 16Zm2-3.2 8.5-8.5 1.2 1.2L7.2 18H6ZM17.8 4.2l1.4-1.4a1 1 0 0 1 1.4 0l1.2 1.2a1 1 0 0 1 0 1.4L21.4 6.8Z"/></svg></button>
+    </div>
+    <dl class="pc-meta">
+      <div><dt>Email</dt><dd>chalce@example.com</dd></div>
+      <div><dt>Phone</dt><dd>08030000001</dd></div>
+      <div><dt>Flat / house</dt><dd>B4</dd></div>
+      <div>
+        <dt>Standing</dt>
+        <dd>58 days left</dd>
+      </div>
+    </dl>
+  </section>
+
+  
+  <section class="standing compact paid">
+    
+      <p class="figure">Active account</p>
+      <p class="sub">Valid until 31 January 2027</p>
+    
+    
+  
+  
+  
+
+<div class="runway ok" role="img"
+     aria-label="58 days of cover left">
+  <i style="width: 4%"></i>
+</div>
+  </section>
+
+  
+  <div class="actionstack">
+    <button class="rowaction" type="button" data-modal="newhere">
+      <span>New here? Take the tour</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 4.6 8 12l7.4 7.4L14 20.8 5.2 12 14 3.2Z"/></svg>
+    </button>
+    <button class="rowaction" type="button" data-edit-open>
+      <span>Edit profile</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5l-4-4L4 16Zm2-3.2 8.5-8.5 1.2 1.2L7.2 18H6ZM17.8 4.2l1.4-1.4a1 1 0 0 1 1.4 0l1.2 1.2a1 1 0 0 1 0 1.4L21.4 6.8Z"/></svg>
+    </button>
+    <a class="rowaction" href="/brim/resident/logout/">
+      <span>Sign out</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5v-2H6V6h4Zm6.6 3.4L15.2 8.8 17.4 11H9v2h8.4l-2.2 2.2 1.4 1.4L21.2 12Z"/></svg>
+    </a>
+  </div>
+
+  <section class="card" style="border-color:rgba(192,57,43,0.35)">
+    <h2 style="color:var(--danger)">Leaving Peace Estate?</h2>
+    <p style="margin:0 0 12px;font-size:0.88rem;color:var(--text-muted)">
+      You can leave the community. Your admin keeps your payment record for their
+      books, but you'll be taken off the resident lists and signed out. If you ever
+      come back, you'll register fresh with a new invite link.
+    </p>
+    <button class="btn danger" type="button" data-modal="leave">Leave the community</button>
+  </section>
+
+</div>
+
+
+<div id="editprofile" hidden>
+  <button class="backlink" type="button" data-edit-close>← Done</button>
+
+  <section class="card">
+    <h2>Your details</h2>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/profile" style="display:grid;gap:14px">
+      <div class="two">
+        <div class="field">
+          <label for="first_name">First name</label>
+          <input id="first_name" name="first_name" value="Chalce" required>
+        </div>
+        <div class="field">
+          <label for="surname">Surname</label>
+          <input id="surname" name="surname" value="Sokomba" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="middle_name">Middle name <span style="font-weight:400">(optional)</span></label>
+        <input id="middle_name" name="middle_name" value="">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="flat_no">Flat / house no.</label>
+          <input id="flat_no" name="flat_no" value="B4">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" value="08030000001" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email <span style="font-weight:400">(optional)</span></label>
+        <input id="email" name="email" type="email" inputmode="email" autocapitalize="none" value="chalce@example.com">
+      </div>
+      <button class="btn" type="submit">Save details</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Username</h2>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/profile/username" style="display:grid;gap:12px">
+      <div class="field">
+        <label for="username">What you sign in with</label>
+        <input id="username" name="username" value="chalce" autocapitalize="none" autocomplete="username"
+               minlength="3" maxlength="50" pattern="[A-Za-z0-9._\-]+" required>
+        <span style="font-size:0.78rem;color:var(--text-muted)">Letters, numbers, dots, dashes and underscores. You can also sign in with your phone number.</span>
+      </div>
+      <button class="btn ghost" type="submit">Change username</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Change password</h2>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/profile/password" style="display:grid;gap:14px">
+      <div class="field">
+        <label for="current">Current password</label>
+        <input id="current" name="current" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="field">
+        <label for="new">New password</label>
+        <input id="new" name="new" type="password" autocomplete="new-password" minlength="8" required>
+        <span style="font-size:0.78rem;color:var(--text-muted)">At least 8 characters.</span>
+      </div>
+      <button class="btn ghost" type="submit">Update password</button>
+    </form>
+  </section>
+</div>
+
+
+<template id="newhere">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3>A quick walk-through?</h3>
+    <p>We'll go round the main screen — paying, meter tokens, reporting a problem. It takes about a minute.</p>
+    <div class="modal-btns">
+      <button class="btn ghost light" type="button" data-modal-close>Not now</button>
+      <button class="btn" type="button" data-tour-start="dashboard">Start the tour</button>
+    </div>
+  </div>
+</template>
+
+
+<template id="leave">
+  <div class="modal danger-modal" role="dialog" aria-modal="true">
+    <h3>Leave the community?</h3>
+    <p>Your record stays with your admin, but you'll be signed out and taken off the resident lists.</p>
+    <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/profile/delete" style="display:grid;gap:10px">
+      <div class="field">
+        <label for="lv-reason">Why are you leaving?</label>
+        <select id="lv-reason" name="reason" required>
+          <option value="" selected disabled>Choose a reason…</option>
+          
+          <option value="moving">Moving out of the community</option>
+          
+          <option value="travelling">Travelling / away for a while</option>
+          
+          <option value="no_longer">No longer using the borehole</option>
+          
+          <option value="testing">Was just testing the app</option>
+          
+          <option value="other">Another reason</option>
+          
+        </select>
+      </div>
+      <div class="field">
+        <label for="lv-note">Anything to add? <span style="font-weight:400">(optional)</span></label>
+        <input id="lv-note" name="reason_note" maxlength="160" autocomplete="off" placeholder="A word for your admin">
+      </div>
+      <div class="field">
+        <label for="lv-name">Type your username, <span class="typeto">chalce</span></label>
+        <input id="lv-name" name="confirm_username" autocomplete="off" autocapitalize="none" data-typeto="chalce">
+      </div>
+      <div class="field">
+        <label for="lv-pw">Your password</label>
+        <input id="lv-pw" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="modal-btns">
+        <button class="btn ghost light" type="button" data-modal-close>Cancel</button>
+        <button class="btn danger" type="submit" data-needs-typeto disabled>Leave community</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<script>
+(function () {
+  // Edit mode swaps the whole profile view for the forms — nothing of the normal
+  // page (actions, standing, Leave) stays on screen, so there's no scrolling to
+  // find what just appeared. "Done" brings the view back.
+  var view = document.getElementById("profileview");
+  var edit = document.getElementById("editprofile");
+  function show(editing) {
+    view.hidden = editing;
+    edit.hidden = !editing;
+    window.scrollTo(0, 0);
+    if (editing) {
+      var f = edit.querySelector("input:not([type=hidden])");
+      if (f) f.focus({ preventScroll: true });
+    }
+  }
+  document.querySelectorAll("[data-edit-open]").forEach(function (b) {
+    b.addEventListener("click", function () { show(true); });
+  });
+  document.querySelectorAll("[data-edit-close]").forEach(function (b) {
+    b.addEventListener("click", function () { show(false); });
+  });
+})();
+</script>
+
+</main>
+
+<nav class="tabbar four" aria-label="Main">
+  <a href="/brim/resident/dashboard/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a>
+  <a href="/brim/resident/pay/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9H3Zm0 4.5h18v6.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Zm3 4h5v2H6Z"/></svg><span>Pay</span></a>
+  <a href="/brim/resident/board/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm7.5 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM9 14c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Zm7.5.5c-.9 0-1.8.1-2.6.4 1.3.9 2.1 2 2.1 3.1V20H22v-1.8c0-2-3-3.7-5.5-3.7Z"/></svg><span>People</span></a>
+  <a href="/brim/resident/profile/" class="on" aria-current="page" data-tour="you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4 0-8 2-8 4.5V21h16v-2.5c0-2.5-4-4.5-8-4.5Z"/></svg><span>You</span></a>
+</nav>
+
+
+
+
+
+<button class="pumpdock bad" id="pumpdock" type="button" data-modal="pumpmodal"
+        aria-label="Pump status, a pump is at fault">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5 10.3 5 15a7 7 0 0 0 14 0c0-4.7-7-12.5-7-12.5Z"/></svg>
+  <span class="pd-count">1</span>
+</button>
+<template id="pumpmodal">
+  <div class="modal pumpmodal bad" role="dialog" aria-modal="true">
+    <div class="pm-head">
+      <span class="pm-dot" aria-hidden="true"></span>
+      <div>
+        <b>A pump needs attention</b>
+        <small>2 community pumps</small>
+      </div>
+    </div>
+    <div class="pumplist">
+      
+      
+      
+      <div class="pumprow bad">
+        <span class="pd-led" aria-hidden="true"></span>
+        <div class="pd-body">
+          <b>Backup pump</b>
+          <small>Not working — your admin is on it</small>
+          <small class="pd-when">Checked 02 Dec, 12:16</small>
+        </div>
+      </div>
+      
+      
+      
+      <div class="pumprow ok">
+        <span class="pd-led" aria-hidden="true"></span>
+        <div class="pd-body">
+          <b>Main borehole</b>
+          <small>Working — water is pumping</small>
+          <small class="pd-when">Checked 04 Dec, 06:16</small>
+        </div>
+      </div>
+      
+    </div>
+    <p class="pd-help">Something not right? <a href="/brim/resident/report/">Report it</a> and your admin sees it straight away.</p>
+    <p class="pd-dismiss">Tap anywhere to close</p>
+  </div>
+</template>
+<script>
+(function () {
+  var dock = document.getElementById("pumpdock");
+  if (!dock) return;
+  var KEY = "wb-pumpdock-pos";
+
+  // Place it: a saved spot, clamped into view, or the CSS default (bottom-right).
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function place(pos) {
+    var m = 8, w = dock.offsetWidth || 52, h = dock.offsetHeight || 52;
+    var top = clamp(pos.top, m, innerHeight - h - m);
+    dock.style.top = top + "px";
+    dock.style.bottom = "auto";
+    if (pos.side === "left") { dock.style.left = m + "px"; dock.style.right = "auto"; }
+    else { dock.style.right = m + "px"; dock.style.left = "auto"; }
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved.top === "number") place(saved);
+  } catch (e) {}
+
+  // Drag with a pointer; a real move suppresses the tap so the modal doesn't
+  // open, and on release the pill snaps to the nearer side and remembers it.
+  var dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  dock.addEventListener("pointerdown", function (e) {
+    dragging = true; moved = false;
+    var r = dock.getBoundingClientRect();
+    ox = r.left; oy = r.top; sx = e.clientX; sy = e.clientY;
+    dock.setPointerCapture(e.pointerId);
+    dock.classList.add("dragging");
+  });
+  dock.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+    dock.style.left = (ox + dx) + "px";
+    dock.style.right = "auto";
+    dock.style.top = (oy + dy) + "px";
+    dock.style.bottom = "auto";
+  });
+  dock.addEventListener("pointerup", function (e) {
+    if (!dragging) return;
+    dragging = false;
+    dock.classList.remove("dragging");
+    try { dock.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (!moved) return;                       // a tap: let the click open the modal
+    var r = dock.getBoundingClientRect();
+    var side = (r.left + r.width / 2) < innerWidth / 2 ? "left" : "right";
+    var pos = { side: side, top: r.top };
+    place(pos);
+    try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch (err) {}
+  });
+  // Swallow the click that follows a drag so the modal stays shut.
+  dock.addEventListener("click", function (e) {
+    if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; }
+  }, true);
+
+  // The pump modal closes on a tap anywhere — the dark backdrop already does,
+  // this adds the card itself — except on a real control (the Report link), so
+  // reading it then tapping away just dismisses it.
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".pumpmodal")) return;
+    if (e.target.closest("a, button, input, select, textarea")) return;
+    if (window.WBUI) window.WBUI.closeModal();
+  });
+})();
+</script>
+
+
+
+
+
+<script src="/brim/static/js/tour.js" defer></script>
+<script>
+// The page tint deepens as you scroll, a little: from a faint wash at the
+// top to a clearly tinted one at the bottom, never neutral and never dark.
+(function () {
+  var root = document.body, ticking = false;
+  function set() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var t = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+    root.style.setProperty("--scroll", t.toFixed(3));
+    ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+  addEventListener("resize", set);
+  set();
+})();
+</script>
+
+</body>
+</html>

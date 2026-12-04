@@ -1,5 +1,14 @@
 // Made by tools/build_data.py -- edit the list there, not here.
 const FEATURED = ["ryder", "rey", "emerald"];
+const LIVE = [
+ {
+  "id": "brim",
+  "title": "Brim",
+  "kind": "Web app · UI/UX",
+  "line": "Community borehole billing for Nigerian estates. Click through the whole app with sample data.",
+  "href": "brim/"
+ }
+];
 const PROJECTS = [
  {
   "id": "emerald",

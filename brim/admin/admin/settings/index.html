@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7fbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#e4eef1" media="(prefers-color-scheme: dark)">
+<title>Settings · Peace Estate</title>
+<link rel="icon" href="/brim/static/img/logo.png" type="image/png">
+<link rel="manifest" href="/brim/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/brim/static/img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/brim/static/css/tokens.css">
+<link rel="stylesheet" href="/brim/static/css/app.css">
+<link rel="stylesheet" href="/brim/static/css/shell.css">
+<link rel="stylesheet" href="/brim/static/css/brim.css">
+<meta name="wb-rendered" content="2026-12-04T02:17:02Z">
+<script src="/brim/static/js/ui.js" defer></script>
+<script src="/brim/static/js/offline.js" defer></script>
+
+<script>
+  // Install the app shell as a service worker where the browser allows it
+  // (https or localhost). Over a plain-http LAN address it silently no-ops,
+  // and "Add to Home Screen" still works from the manifest.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+</script>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body class=" admin" style="--page: #4a5d78">
+
+
+
+<header class="topbar admin-top">
+  
+  <button class="iconbtn menubtn" type="button" aria-label="Open menu, 1 waiting" aria-controls="sidebar" aria-expanded="false" data-drawer-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3Zm0 5h18v2H3Zm0 5h18v2H3Z"/></svg><span class="navcount">1</span></button>
+  <a class="brand" href="/brim/admin/admin/">
+    <img src="/brim/static/img/logo.png" alt="Brim" width="34" height="34">
+  </a>
+  <span class="navtitle">Settings</span>
+  <span class="topspacer"></span>
+</header>
+
+<aside class="sidebar" id="sidebar" aria-label="Admin">
+  <div class="sidetop">
+    <a class="brand" href="/brim/admin/admin/">
+      <img src="/brim/static/img/logo.png" alt="Brim" width="34" height="34">
+    </a>
+    <button class="iconbtn drawer-close" type="button" aria-label="Close menu" data-drawer-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4Z"/></svg></button>
+  </div>
+  <p class="sidecommunity">Peace Estate</p>
+  <nav class="sidenav">
+  <p class="sidehead">Main</p>
+  <a href="/brim/admin/admin/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg><span>Overview</span></a>
+  <a href="/brim/admin/admin/people/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm7.5 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM9 14c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Zm7.5.5c-.9 0-1.8.1-2.6.4 1.3.9 2.1 2 2.1 3.1V20H22v-1.8c0-2-3-3.7-5.5-3.7Z"/></svg><span>Users</span></a>
+  <a href="/brim/admin/admin/payments/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9H3Zm0 4.5h18v6.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Zm3 4h5v2H6Z"/></svg><span>Payments</span><span class="navcount">1</span></a>
+  <a href="/brim/admin/admin/stats/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10Zm6.5 0V4h3v16ZM17 20v-7h3v7Z"/></svg><span>Statistics</span></a>
+  <a href="/brim/admin/admin/history/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm-1 3v5.4l4.3 2.6 1-1.7-3.3-2V7Z"/></svg><span>History</span></a>
+  <p class="sidehead">Community</p>
+  <a href="/brim/admin/admin/notify/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm3 5v2h10V9Zm0 4v2h7v-2Z"/></svg><span>Messages</span></a>
+  <a href="/brim/admin/admin/reports/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 20.5h21ZM11 9h2v6h-2Zm0 8h2v2h-2Z"/></svg><span>Reports</span></a>
+  <a href="/brim/admin/admin/maintenance/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 6.3 18 10l-4-4 3.7-3.7a6 6 0 0 0-7.9 7.5L2.6 17a2 2 0 0 0 2.8 2.9l7.2-7.2a6 6 0 0 0 7.5-7.9Z"/></svg><span>Maintenance</span></a>
+  <a href="/brim/admin/admin/pumps/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5 10.3 5 15a7 7 0 0 0 14 0c0-4.7-7-12.5-7-12.5Z"/></svg><span>Pumps</span></a>
+  <a href="/brim/admin/admin/tokens/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3Z"/></svg><span>Meter tokens</span></a>
+  <a href="/brim/admin/admin/invites/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 0 1.4 0l4-4a3 3 0 1 0-4.2-4.2L10 7l1.4 1.4 1.8-1.8a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 0 0 1.4Zm2.8-2.8a1 1 0 0 0-1.4 0l-4 4a3 3 0 1 0 4.2 4.2L14 17l-1.4-1.4-1.8 1.8a1 1 0 1 1-1.4-1.4l4-4a1 1 0 0 0 0-1.4Z"/></svg><span>Invite residents</span></a>
+  <a href="/brim/admin/admin/screen/" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v9h16V7Z"/></svg><span>Wall screen</span></a>
+</nav>
+  <nav class="sidenav sidefoot">
+    <a href="/brim/admin/admin/settings/" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 3.5-3.5 3.5 3.5 0 0 1-3.5 3.5Z"/></svg><span>Settings</span></a>
+    <a href="/brim/admin/logout/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5v-2H6V6h4Zm6.6 3.4L15.2 8.8 17.4 11H9v2h8.4l-2.2 2.2 1.4 1.4L21.2 12Z"/></svg><span>Sign out</span></a>
+  </nav>
+</aside>
+<div class="scrim" data-drawer-close hidden></div>
+
+<main class="page wide">
+  
+<div class="pagehead">
+  <div>
+    <h1>Settings</h1>
+    <p>How Peace Estate takes payments</p>
+  </div>
+</div>
+
+
+
+
+
+<form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/settings" class="grid2" style="align-items:start">
+  <div>
+    <section class="card">
+      <h2>Where residents send money</h2>
+      <div style="display:grid;gap:12px">
+        <div class="field"><label for="account_name">Account name</label>
+          <input id="account_name" name="account_name" value="Peace Estate Water Committee" placeholder="e.g. Sunrise Community Water Fund"></div>
+        <div class="two">
+          <div class="field"><label for="bank_name">Bank</label>
+            <input id="bank_name" name="bank_name" value="Zenith Bank" placeholder="e.g. Zenith Bank"></div>
+          <div class="field"><label for="account_number">Account number</label>
+            <input id="account_number" name="account_number" inputmode="numeric" value="1234567890" placeholder="10 digits"></div>
+        </div>
+        <p class="hint" style="margin:0">Shown on every resident's Pay page, with a copy button.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Community</h2>
+      <div style="display:grid;gap:12px">
+        <div class="field"><label for="name">Community name</label>
+          <input id="name" name="name" value="Peace Estate" required></div>
+        <div class="field"><label for="address">Address</label>
+          <input id="address" name="address" value="Gwarinpa, Abuja"></div>
+        <div class="two">
+          <div class="field"><label for="state_id">State</label>
+            <select id="state_id" name="state_id">
+              <option value="">Not set</option>
+              
+              <option value="3" >Abia</option>
+              
+              <option value="4" >Adamawa</option>
+              
+              <option value="5" >Akwa Ibom</option>
+              
+              <option value="6" >Anambra</option>
+              
+              <option value="7" >Bauchi</option>
+              
+              <option value="8" >Bayelsa</option>
+              
+              <option value="9" >Benue</option>
+              
+              <option value="10" >Borno</option>
+              
+              <option value="11" >Cross River</option>
+              
+              <option value="12" >Delta</option>
+              
+              <option value="13" >Ebonyi</option>
+              
+              <option value="14" >Edo</option>
+              
+              <option value="15" >Ekiti</option>
+              
+              <option value="16" >Enugu</option>
+              
+              <option value="1" selected>Federal Capital Territory</option>
+              
+              <option value="17" >Gombe</option>
+              
+              <option value="18" >Imo</option>
+              
+              <option value="19" >Jigawa</option>
+              
+              <option value="20" >Kaduna</option>
+              
+              <option value="21" >Kano</option>
+              
+              <option value="22" >Katsina</option>
+              
+              <option value="23" >Kebbi</option>
+              
+              <option value="24" >Kogi</option>
+              
+              <option value="25" >Kwara</option>
+              
+              <option value="2" >Lagos</option>
+              
+              <option value="26" >Nasarawa</option>
+              
+              <option value="27" >Niger</option>
+              
+              <option value="28" >Ogun</option>
+              
+              <option value="29" >Ondo</option>
+              
+              <option value="30" >Osun</option>
+              
+              <option value="31" >Oyo</option>
+              
+              <option value="32" >Plateau</option>
+              
+              <option value="33" >Rivers</option>
+              
+              <option value="34" >Sokoto</option>
+              
+              <option value="35" >Taraba</option>
+              
+              <option value="36" >Yobe</option>
+              
+              <option value="37" >Zamfara</option>
+              
+            </select></div>
+          <div class="field"><label for="lga_name">LGA</label>
+            <select id="lga_name" name="lga_name" data-chosen="Abuja Municipal">
+              <option value="">Pick a state first</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="contact_phone">Contact phone</label>
+          <input id="contact_phone" name="contact_phone" type="tel" value="08030000000"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Approvals</h2>
+      <label class="chip" style="display:inline-flex;align-items:center;gap:8px">
+        <input type="checkbox" name="auto_approve" value="1" >
+        Auto-approve payments
+      </label>
+      <p class="hint" style="margin:10px 0 0">When on, a resident's payment counts the
+        moment they submit it, instead of waiting in your queue — useful when you
+        can't check often. You still see every payment under Payments, and can
+        reject a bad one afterwards.</p>
+    </section>
+    <section class="card">
+      <h2>Joining</h2>
+      <label class="chip" style="display:inline-flex;align-items:center;gap:8px">
+        <input type="checkbox" name="findable" value="1" >
+        Let residents find us
+      </label>
+      <p class="hint" style="margin:10px 0 12px">Lists Peace Estate under its state and
+        LGA, so residents can ask to join without a link. Untick to stay off that list.
+        State and national overviews always see the community either way.</p>
+      <label class="chip" style="display:inline-flex;align-items:center;gap:8px">
+        <input type="checkbox" name="auto_approve_joins" value="1" >
+        Auto-approve join requests
+      </label>
+      <p class="hint" style="margin:10px 0 0">Off: people who ask to join wait under
+        Users → Join requests until you approve them. Invite links always join at once.</p>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <h2>Payment amounts</h2>
+      <div style="display:grid;gap:12px">
+        <div class="two">
+          <div class="field"><label for="sub_amount">Minimum payment (₦)</label>
+            <input id="sub_amount" name="sub_amount" inputmode="decimal" value="2000" required></div>
+          <div class="field"><label for="sub_period">…which buys</label>
+            <select id="sub_period" name="sub_period">
+              
+              <option value="weekly" >1 week</option>
+              
+              <option value="monthly" selected>1 month</option>
+              
+              <option value="bimonthly" >2 months</option>
+              
+              <option value="quarterly" >3 months</option>
+              
+              <option value="biannual" >6 months</option>
+              
+              <option value="yearly" >1 year</option>
+              
+            </select></div>
+        </div>
+        <div class="field">
+          <label for="max_amount">Maximum one payment can be (₦)</label>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input id="max_amount" name="max_amount" inputmode="decimal" value="" placeholder="No limit" style="flex:1"
+                   disabled>
+            <label class="chip" style="flex:none"><input type="checkbox" name="no_max" value="1" id="no_max" checked>No limit ∞</label>
+          </div>
+          <span class="hint" style="margin:0">Leave on No limit unless you have a reason; someone paying a whole year ahead should never be stopped.</span>
+        </div>
+      </div>
+
+      <p class="formhead" style="margin-top:18px">Quick options on the Pay page</p>
+      <p class="hint" style="margin:4px 0 10px">Three cards residents can tap instead of typing — like Plus / Pro / Max. Leave a box empty to hide that card.</p>
+      <div class="plans" id="planpreview">
+        <div class="plan"><span>Basic</span><b data-show="sub_amount">—</b><small data-dur="sub_amount"></small></div>
+        <div class="plan"><span class="flag">Most popular</span><span>Popular</span>
+          <input name="plan_popular" inputmode="decimal" value="" placeholder="e.g. 6000" aria-label="Popular plan amount"
+                 style="font:inherit;font-size:16px;font-weight:700;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-sunken);color:var(--text);width:100%">
+          <small data-dur="plan_popular"></small></div>
+        <div class="plan"><span>Max</span>
+          <input name="plan_top" inputmode="decimal" value="" placeholder="e.g. 12000" aria-label="Biggest plan amount"
+                 style="font:inherit;font-size:16px;font-weight:700;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-sunken);color:var(--text);width:100%">
+          <small data-dur="plan_top"></small></div>
+      </div>
+    </section>
+
+    <button class="btn" type="submit">Save settings</button>
+  </div>
+</form>
+
+<section class="card" style="max-width:520px;margin-top:18px">
+  <h2>Your password</h2>
+  <form onsubmit="alert('Demo only: nothing is saved.');return false" method="post" action="/admin/settings/password" style="display:grid;gap:12px">
+    <div class="field"><label for="current">Current password</label>
+      <input id="current" name="current" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label for="new">New password</label>
+      <input id="new" name="new" type="password" autocomplete="new-password" minlength="8" required>
+      <span class="hint" style="margin:0">At least 8 characters. Forgot the current one? Sign out and use "Forgot password?".</span></div>
+    <button class="btn ghost" type="submit">Update password</button>
+  </form>
+</section>
+
+
+<script>
+(function () {
+  var DAYS = {"biannual": 182, "bimonthly": 60, "monthly": 30, "quarterly": 91, "weekly": 7, "yearly": 365};
+  var f = document.querySelector("form[action='/admin/settings']");
+  function num(name) {
+    var el = f.elements[name]; if (!el) return null;
+    var v = parseFloat(String(el.value).replace(/[,₦\s]/g, ""));
+    return isFinite(v) && v > 0 ? v : null;
+  }
+  function dur(days) {
+    if (days >= 360) { var y = Math.round(days / 365 * 10) / 10; return y + (y === 1 ? " year" : " years"); }
+    if (days >= 28) { var m = Math.round(days / 30 * 10) / 10; return m + (m === 1 ? " month" : " months"); }
+    var w = Math.round(days / 7 * 10) / 10; return w + (w === 1 ? " week" : " weeks");
+  }
+  function update() {
+    var min = num("sub_amount"), per = DAYS[f.elements.sub_period.value] || 30;
+    var show = document.querySelector("[data-show=sub_amount]");
+    show.textContent = min ? "₦" + min.toLocaleString("en-NG") : "—";
+    document.querySelectorAll("[data-dur]").forEach(function (el) {
+      var v = num(el.dataset.dur);
+      el.textContent = v && min ? "buys about " + dur(v / min * per) : "";
+    });
+  }
+  f.addEventListener("input", update);
+  f.addEventListener("change", update);
+  var noMax = document.getElementById("no_max"), maxIn = document.getElementById("max_amount");
+  noMax.addEventListener("change", function () { maxIn.disabled = noMax.checked; if (!noMax.checked) maxIn.focus(); });
+  update();
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.querySelector(btn.dataset.copy);
+      input.select(); input.setSelectionRange(0, 99999);
+      try {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(input.value);
+        else document.execCommand("copy");
+        var was = btn.textContent; btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = was; }, 1500);
+      } catch (e) {}
+    });
+  });
+})();
+</script>
+
+<script>
+// The LGA list follows the state: 774 names, shown 8 to 44 at a time.
+(function () {
+  var LGAS = {"1": ["Abaji", "Abuja", "Abuja Municipal", "Bwari", "Gwagwalada", "Kuje", "Kwali"], "10": ["Abadam", "Askira/Uba", "Bama", "Bayo", "Biu", "Chibok", "Damboa", "Dikwa", "Gubio", "Guzamala", "Gwoza", "Hawul", "Jere", "Kaga", "Kala/Balge", "Konduga", "Kukawa", "Kwaya Kusar", "Mafa", "Magumeri", "Maiduguri", "Marte", "Mobbar", "Monguno", "Ngala", "Nganzai", "Shani"], "11": ["Abi", "Akamkpa", "Akpabuyo", "Bakassi", "Bekwarra", "Biase", "Boki", "Calabar Municipal", "Calabar South", "Etung", "Ikom", "Obanliku", "Obubra", "Obudu", "Odukpani", "Ogoja", "Yakurr", "Yala"], "12": ["Aniocha North", "Aniocha South", "Bomadi", "Burutu", "Ethiope East", "Ethiope West", "Ika North East", "Ika South", "Isoko North", "Isoko South", "Ndokwa East", "Ndokwa West", "Okpe", "Oshimili North", "Oshimili South", "Patani", "Sapele", "Udu", "Ughelli North", "Ughelli South", "Ukwuani", "Uvwie", "Warri North", "Warri South", "Warri South West"], "13": ["Abakaliki", "Afikpo North", "Afikpo South", "Ebonyi", "Ezza North", "Ezza South", "Ikwo", "Ishielu", "Ivo", "Izzi", "Ohaozara", "Ohaukwu", "Onicha"], "14": ["Akoko Edo", "Egor", "Esan Central", "Esan North East", "Esan South East", "Esan West", "Etsako Central", "Etsako East", "Etsako West", "Igueben", "Ikpoba Okha", "Oredo", "Orhionmwon", "Ovia North East", "Ovia South West", "Owan East", "Owan West", "Uhunmwonde"], "15": ["Ado-Ekiti", "Efon", "Ekiti East", "Ekiti South West", "Ekiti West", "Emure", "Gbonyin", "Ido-Osi", "Ijero", "Ikere", "Ikole", "Ilejemeje", "Irepodun/Ifelodun", "Ise/Orun", "Moba", "Oye"], "16": ["Aninri", "Awgu", "Enugu East", "Enugu North", "Enugu South", "Ezeagu", "Igbo Etiti", "Igbo Eze North", "Igbo Eze South", "Isi-Uzo", "Nkanu East", "Nkanu West", "Nsukka", "Oji-River", "Udenu", "Udi", "Uzo-Uwani"], "17": ["Akko", "Balanga", "Billiri", "Dukku", "Funakaye", "Gombe", "Kaltungo", "Kwami", "Nafada", "Shongom", "Yamaltu/Deba"], "18": ["Aboh Mbaise", "Ahiazu Mbaise", "Ehime Mbano", "Ezinihitte Mbaise", "Ideato North", "Ideato South", "Ihitte/Uboma", "Ikeduru", "Isiala Mbano", "Isu", "Mbaitoli", "Ngor Okpala", "Njaba", "Nkwerre", "Nwangele", "Obowo", "Oguta", "Ohaji/Egbema", "Okigwe", "Onuimo", "Orlu", "Orsu", "Oru East", "Oru West", "Owerri Municipal", "Owerri North", "Owerri West"], "19": ["Auyo", "Babura", "Biriniwa", "Birnin Kudu", "Buji", "Dutse", "Gagarawa", "Garki", "Gumel", "Guri", "Gwaram", "Gwiwa", "Hadejia", "Jahun", "Kafin Hausa", "Kaugama", "Kazaure", "Kiri Kasama", "Kiyawa", "Maigatari", "Malam Madori", "Miga", "Ringim", "Roni", "Sule Tankarkar", "Taura", "Yankwashi"], "2": ["Agege", "Ajeromi-Ifelodun", "Alimosho", "Amuwo-Odofin", "Apapa", "Badagry", "Epe", "Eti-Osa", "Ibeju-Lekki", "Ifako-Ijaiye", "Ikeja", "Ikorodu", "Kosofe", "Lagos Island", "Lagos Mainland", "Mushin", "Ojo", "Oshodi-Isolo", "Somolu", "Surulere"], "20": ["Birnin Gwari", "Chikun", "Giwa", "Igabi", "Ikara", "Jaba", "Jema\u0027a", "Kachia", "Kaduna North", "Kaduna South", "Kagarko", "Kajuru", "Kaura", "Kauru", "Kubau", "Kudan", "Lere", "Makarfi", "Sabon Gari", "Sanga", "Soba", "Zangon Kataf", "Zaria"], "21": ["Ajingi", "Albasu", "Bagwai", "Bebeji", "Bichi", "Bunkure", "Dala", "Dambatta", "Dawakin Kudu", "Dawakin Tofa", "Doguwa", "Fagge", "Gabasawa", "Garko", "Garun Malam", "Gaya", "Gezawa", "Gwale", "Gwarzo", "Kabo", "Kano Municipal", "Karaye", "Kibiya", "Kiru", "Kunchi", "Kura", "Madobi", "Makoda", "Minjibir", "Nasarawa", "Rano", "Rimin Gado", "Rogo", "Shanono", "Sumaila", "Takai", "Tarauni", "Tofa", "Tsanyawa", "Tudun Wada", "Ungogo", "Warawa", "Wudil", "kumbotso"], "22": ["Bakori", "Batagarawa", "Batsari", "Baure", "Bindawa", "Charanchi", "Dan Musa", "DanDume", "Danja", "Daura", "Dutsi", "Dutsin-Ma", "Faskari", "Funtua", "Ingawa", "Jibia", "Kafur", "Kaita", "Kankara", "Kankia", "Katsina", "Kurfi", "Kusada", "Mai\u0027Adua", "Malumfashi", "Mani", "Mashi", "Matazu", "Musawa", "Rimi", "Sabuwa", "Safana", "Sandamu", "Zango"], "23": ["Aliero", "Arewa Dandi", "Argungu", "Augie", "Bagudo", "Birnin Kebbi", "Bunza", "Dandi", "Danko-Wasagu", "Fakai", "Gwandu", "Jega", "Kalgo", "Koko/Besse", "Maiyama", "Ngaski", "Sakaba", "Shanga", "Suru", "Yauri", "Zuru"], "24": ["Adavi", "Ajaokuta", "Ankpa", "Bassa", "Dekina", "Ibaji", "Idah", "Igalamela Odolu", "Ijumu", "Kabba/Bunu", "Kogi", "Lokoja", "Mopa-Muro", "Ofu", "Ogori/Magongo", "Okehi", "Okene", "Olamaboro", "Omala", "Yagba East", "Yagba West"], "25": ["Asa", "Baruten", "Edu", "Ekiti", "Ifelodun", "Ilorin East", "Ilorin South", "Ilorin West", "Irepodun", "Isin", "Kaiama", "Moro", "Offa", "Oke-Ero", "Oyun", "Pategi"], "26": ["Akwanga", "Awe", "Doma", "Karu", "Keana", "Keffi", "Kokona", "Lafia", "Nasarawa", "Nasarawa Egon", "Obi", "Toto", "Wamba"], "27": ["Agaie", "Agwara", "Bida", "Borgu", "Bosso", "Chanchaga", "Edati", "Gbako", "Gurara", "Katcha", "Kontagora", "Lapai", "Lavun", "Magama", "Mariga", "Mashegu", "Mokwa", "Munya", "Paikoro", "Rafi", "Rijau", "Shiroro", "Suleja", "Tafa", "Wushishi"], "28": ["Abeokuta North", "Abeokuta South", "Ado-Odo/Ota", "Ewekoro", "Ifo", "Ijebu East", "Ijebu North", "Ijebu North East", "Ijebu Ode", "Ikenne", "Imeko Afon", "Ipokia", "Obafemi Owode", "Odeda", "Odogbolu", "Ogun Waterside", "Remo North", "Shagamu", "Yewa North", "Yewa South"], "29": ["Akoko North East", "Akoko North West", "Akoko South East", "Akoko South West", "Akure North", "Akure South", "Ese Odo", "Idanre", "Ifedore", "Ilaje", "Ile Oluji/Okeigbo", "Irele", "Odigbo", "Okitipupa", "Ondo East", "Ondo West", "Ose", "Owo"], "3": ["Aba North", "Aba South", "Arochukwu", "Bende", "Ikwuano", "Isiala Ngwa North", "Isiala Ngwa South", "Isuikwuato", "Obi Ngwa", "Ohafia", "Osisioma", "Ugwunagbo", "Ukwa East", "Ukwa West", "Umu-Nneochi", "Umuahia North", "Umuahia South"], "30": ["Aiyedire", "Atakunmosa East", "Atakunmosa West", "Ayedaade", "Boluwaduro", "Boripe", "Ede North", "Ede South", "Egbedore", "Ejigbo", "Ife Central", "Ife East", "Ife North", "Ife South", "Ifedayo", "Ifelodun", "Ila", "Ilesa East", "Ilesa West", "Irepodun", "Irewole", "Isokan", "Iwo", "Obokun", "Odo-Otin", "Ola-Oluwa", "Olorunda", "Oriade", "Orolu", "Osogbo"], "31": ["Afijio", "Akinyele", "Atiba", "Atisbo", "Egbeda", "Ibadan North", "Ibadan North East", "Ibadan North West", "Ibadan South East", "Ibadan South West", "Ibarapa Central", "Ibarapa East", "Ibarapa North", "Ido", "Irepo", "Iseyin", "Itesiwaju", "Iwajowa", "Kajola", "Lagelu", "Ogbomosho North", "Ogbomosho South", "Ogo Oluwa", "Olorunsogo", "Oluyole", "Ona Ara", "Oorelope", "Ori Ire", "Oyo East", "Oyo West", "Saki East", "Saki West", "Surulere"], "32": ["Barkin Ladi", "Bassa", "Bokkos", "Jos East", "Jos North", "Jos South", "Kanam", "Kanke", "Langtang North", "Langtang South", "Mangu", "Mikang", "Pankshin", "Qua\u0027an Pan", "Riyom", "Shendam", "Wase"], "33": ["Abua-Odual", "Ahoada East", "Ahoada West", "Akuku-Toru", "Andoni", "Asari-Toru", "Bonny", "Degema", "Eleme", "Emohua", "Etche", "Gokana", "Ikwerre", "Khana", "Obio/Akpor", "Ogba/Egbema/Ndoni", "Ogu/Bolo", "Okrika", "Omuma", "Opobo/Nkoro", "Oyigbo", "Port Harcourt", "Tai"], "34": ["Binji", "Bodinga", "Dange/Shuni", "Gada", "Goronyo", "Gudu", "Gwadabawa", "Illela", "Isa", "Kebbe", "Kware", "Rabah", "Sabon Birni", "Shagari", "Silame", "Sokoto North", "Sokoto South", "Tambuwal", "Tangaza", "Tureta", "Wamako", "Wurno", "Yabo"], "35": ["Ardo Kola", "Bali", "Donga", "Gashaka", "Gassol", "Ibi", "Jalingo", "Karim Lamido", "Kurmi", "Lau", "Sardauna", "Takum", "Ussa", "Wukari", "Yorro", "Zing"], "36": ["Bade", "Bursari", "Damaturu", "Fika", "Fune", "Geidam", "Gujba", "Gulani", "Jakusko", "Karasuwa", "Machina", "Nangere", "Nguru", "Potiskum", "Tarmuwa", "Yunusari", "Yusufari"], "37": ["Anka", "Bakura", "Birnin Magaji/Kiyaw", "Bukkuyum", "Bungudu", "Gummi", "Gusau", "Kaura Namoda", "Maradun", "Maru", "Shinkafi", "Talata Mafara", "Tsafe", "Zurmi"], "4": ["Demsa", "Fufore", "Ganye", "Girei", "Gombi", "Guyuk", "Hong", "Jada", "Lamurde", "Madagali", "Maiha", "Mayo Belwa", "Michika", "Mubi North", "Mubi South", "Numan", "Shelleng", "Song", "Toungo", "Yola North", "Yola South"], "5": ["Abak", "Eastern Obolo", "Eket", "Esit Eket", "Essien Udim", "Etim Ekpo", "Etinan", "Ibeno", "Ibesikpo Asutan", "Ibiono Ibom", "Ika", "Ikono", "Ikot Abasi", "Ikot Ekpene", "Ini", "Itu", "Mbo", "Mkpat Enin", "Nsit Atai", "Nsit Ibom", "Nsit Ubium", "Obot Akara", "Okobo", "Onna", "Oron", "Oruk Anam", "Udung Uko", "Ukanafun", "Uruan", "Urue Offong/Oruko", "Uyo"], "6": ["Aguata", "Anambra East", "Anambra West", "Anaocha", "Awka North", "Awka South", "Ayamelum", "Dunukofia", "Ekwusigo", "Idemili North", "Idemili South", "Ihiala", "Njikoka", "Nnewi North", "Nnewi South", "Ogbaru", "Onitsha North", "Onitsha South", "Orumba North", "Orumba South", "Oyi"], "7": ["Alkaleri", "Bauchi", "Bogoro", "Damban", "Darazo", "Dass", "Gamawa", "Ganjuwa", "Giade", "Itas/Gadau", "Jama\u0027are", "Katagum", "Kirfi", "Misau", "Ningi", "Shira", "Tafawa Balewa", "Toro", "Warji", "Zaki"], "8": ["Brass", "Ekeremor", "Kolokuma/Opokuma", "Nembe", "Ogbia", "Sagbama", "Southern Ijaw", "Yenagoa"], "9": ["Ado", "Agatu", "Apa", "Buruku", "Gboko", "Guma", "Gwer East", "Gwer West", "Katsina Ala", "Konshisha", "Kwande", "Logo", "Makurdi", "Obi", "Ogbadibo", "Ohimini", "Oju", "Okpokwu", "Otukpo", "Tarka", "Ukum", "Ushongo", "Vandeikya"]};
+  var state = document.getElementById("state_id"), lga = document.getElementById("lga_name");
+  function fill() {
+    var names = LGAS[state.value] || [], keep = lga.value || lga.dataset.chosen;
+    lga.innerHTML = "";
+    var first = document.createElement("option");
+    first.value = ""; first.textContent = state.value ? "Not sure yet" : "Pick a state first";
+    lga.appendChild(first);
+    names.forEach(function (n) {
+      var o = document.createElement("option");
+      o.value = o.textContent = n;
+      if (n === keep) o.selected = true;
+      lga.appendChild(o);
+    });
+    lga.disabled = !state.value;
+  }
+  state.addEventListener("change", function () { lga.value = ""; lga.dataset.chosen = ""; fill(); });
+  fill();
+})();
+</script>
+
+</main>
+
+
+
+<script>
+(function () {
+  // The drawer: phones and tablets only; on desktop the sidebar just sits there.
+  var side = document.getElementById("sidebar");
+  var scrim = document.querySelector(".scrim");
+  function set(open) {
+    document.body.classList.toggle("drawer-open", open);
+    scrim.hidden = !open;
+    document.querySelectorAll("[aria-controls=sidebar]").forEach(function (b) {
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-drawer-open]").forEach(function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); set(true); });
+  });
+  document.querySelectorAll("[data-drawer-close]").forEach(function (el) {
+    el.addEventListener("click", function () { set(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+})();
+</script>
+
+
+
+
+<script src="/brim/static/js/tour.js" defer></script>
+<script>
+// The page tint deepens as you scroll, a little: from a faint wash at the
+// top to a clearly tinted one at the bottom, never neutral and never dark.
+(function () {
+  var root = document.body, ticking = false;
+  function set() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var t = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+    root.style.setProperty("--scroll", t.toFixed(3));
+    ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+  addEventListener("resize", set);
+  set();
+})();
+</script>
+
+</body>
+</html>

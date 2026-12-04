@@ -110,6 +110,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ── sections ── */
 .section { padding: clamp(72px, 10vw, 140px) var(--gutter) 0; }
 .section__head { margin-bottom: 40px; }
+
+/* live projects: demos a visitor can open */
+.live { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.live__card {
+  display: flex; flex-direction: column; gap: 10px; padding: 28px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: border-color .25s, transform .25s var(--ease);
+}
+.live__card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.live__title { font: 400 clamp(32px, 4vw, 48px)/1 var(--display); text-transform: uppercase; margin: 4px 0 0; }
+.live__card p { margin: 0; color: var(--ink-2); flex: 1; }
+.live__go { font: 500 14px/1 var(--sans); color: var(--accent); }
 .section__head--row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 
 /* ── tiles (shared) ── */

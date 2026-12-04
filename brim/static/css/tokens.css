@@ -1,0 +1,103 @@
+/* Brim design tokens.
+ *
+ * The two brand colours are sampled straight from the logo artwork, which uses
+ * exactly two: a deep teal and a sky blue. Everything else here is derived from
+ * them. The old build declared --primary: #3498db and never used the brand at
+ * all; this file is the single source of truth so that never happens again.
+ */
+
+:root {
+  /* Brand ------------------------------------------------------------- */
+  --teal-900: #0a2c38;
+  --teal-800: #10404f;
+  --teal-700: #165c74; /* logo deep teal */
+  --teal-600: #1d7a99;
+  --sky-500: #31c3f3; /* logo sky blue */
+  --sky-400: #5bd0f6;
+  --sky-300: #8adef9;
+  --sky-100: #e4f6fd;
+
+  --brand: var(--teal-700);
+  --brand-accent: var(--sky-500);
+  /* A selected / highlighted surface, and the ink that sits on it. Separate
+   * from --sky-100 because that pale blue is unreadable in dark mode. */
+  --tint: var(--sky-100);
+  --tint-ink: var(--teal-700);
+  /* Navigation: a curated white (never #fff) with deep-teal ink, so the
+   * two-colour logo stands out instead of melting into a teal bar. */
+  --nav-bg: #f7fbfc;
+  --nav-ink: #0f3d4c;
+  --nav-muted: #5b7683;
+  --nav-border: #dbe8ee;
+  --nav-hover: #e6f3f8;
+
+  /* Surfaces ---------------------------------------------------------- */
+  --bg: #f4f9fc;
+  --surface: #ffffff;
+  --surface-sunken: #eef5f9;
+  --border: #d9e6ee;
+
+  /* Text -------------------------------------------------------------- */
+  --text: #12303d;
+  --text-muted: #5b7683;
+  --text-on-brand: #ffffff;
+
+  /* Status ------------------------------------------------------------ */
+  --ok: #1a8f5f;
+  --ok-bg: #e3f5ec;
+  --warn: #b7791f;
+  --warn-bg: #fdf3e0;
+  --danger: #c0392b;
+  --danger-bg: #fdeceb;
+
+  /* Shape and depth ---------------------------------------------------- */
+  --radius-sm: 7px;
+  --radius: 12px;    /* tighter than the old 14 — less bubbly, more deliberate */
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(18, 48, 61, 0.06);
+  --shadow: 0 4px 16px rgba(18, 48, 61, 0.08);
+
+  /* Spacing ------------------------------------------------------------ */
+  --gutter: 16px;
+  --nav-height: 64px;
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1d25;
+    --surface: #123039;
+    --surface-sunken: #0f2831;
+    --border: #1e4553;
+    --text: #e8f4f9;
+    --text-muted: #9ab6c2;
+    --brand: var(--sky-500);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --tint: rgba(49, 195, 243, 0.14);
+    --tint-ink: var(--sky-300);
+    /* Still white in dark mode, as asked, but softened a step so it doesn't
+     * glare against the dark page. */
+    --nav-bg: #e4eef1;
+    --nav-border: #c9dbe1;
+    --nav-hover: #d5e6ec;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0c1d25;
+  --surface: #123039;
+  --surface-sunken: #0f2831;
+  --border: #1e4553;
+  --text: #e8f4f9;
+  --text-muted: #9ab6c2;
+  --brand: var(--sky-500);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --tint: rgba(49, 195, 243, 0.14);
+  --tint-ink: var(--sky-300);
+  /* Still white in dark mode, as asked, but softened a step so it doesn't
+   * glare against the dark page. */
+  --nav-bg: #e4eef1;
+  --nav-border: #c9dbe1;
+  --nav-hover: #d5e6ec;
+}
