@@ -1,0 +1,48 @@
+/* The hub (front door). Light on purpose: it's the open sky before the darker portfolio. */
+:root {
+  --ink: #16222b;
+  --ink-2: #5a6b76;
+  --line: #dfe6ea;
+  --bg: #f6f8f9;
+  --card: #ffffff;
+  --accent: #2b8fd6;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+a { color: inherit; }
+
+/* front door */
+.door { position: relative; height: 100svh; min-height: 560px; overflow: hidden; display: grid; align-items: end; }
+.door__layer { position: absolute; inset: -24px; background: center / cover no-repeat; will-change: transform; }
+.door__light { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; }
+.door__text { position: relative; padding: 0 clamp(20px, 6vw, 80px) clamp(40px, 9vh, 96px); color: #fff; text-shadow: 0 1px 18px rgba(10, 40, 70, .35); }
+.door__name { margin: 0; font-size: clamp(40px, 7vw, 96px); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.door__line { margin: 10px 0 24px; font-size: clamp(17px, 2vw, 22px); opacity: .92; }
+.door__enter {
+  display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .55);
+  backdrop-filter: blur(8px); text-shadow: none; transition: background .25s;
+}
+.door__enter:hover { background: rgba(255, 255, 255, .32); }
+
+/* sections */
+.band { padding: clamp(56px, 9vw, 112px) clamp(20px, 6vw, 80px) 0; }
+.band__title { margin: 0 0 24px; font-size: clamp(26px, 3.2vw, 40px); letter-spacing: -.015em; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.cards--big { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.card {
+  display: flex; flex-direction: column; gap: 6px; padding: 20px; text-decoration: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(22, 34, 43, .08); }
+.card__img { aspect-ratio: 16 / 10; margin: -20px -20px 8px; border-radius: 16px 16px 0 0; background: center / cover; }
+.card__kind { font-size: 13px; color: var(--ink-2); }
+.card__title { font-size: 22px; font-weight: 650; }
+.card__line { color: var(--ink-2); }
+
+.foot { display: flex; gap: 24px; flex-wrap: wrap; padding: 72px clamp(20px, 6vw, 80px) 48px; color: var(--ink-2); font-size: 14px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--accent); }

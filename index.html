@@ -1,208 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chalcedony Sokomba | 3D Artist, Animator & Designer</title>
-<meta name="description" content="Portfolio of Chalcedony Sokomba (ThatNewGuy): 3D, character, animation, branding and web design.">
-<meta name="theme-color" content="#121211">
-<meta property="og:title" content="Chalcedony Sokomba | The All In One">
-<meta property="og:description" content="3D artist, animator and designer in Abuja: characters, motion, branding and web design.">
-<meta property="og:image" content="https://chalcepro.github.io/assets/img/neon%20racecarHD.jpg">
-<meta property="og:url" content="https://chalcepro.github.io/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<title>Chalcedony Sokomba</title>
+<meta name="description" content="Projects, case studies and the portfolio of Chalcedony Sokomba: 3D artist, designer and builder, Abuja.">
+<link rel="stylesheet" href="hub.css">
 </head>
 <body>
 
-<div class="page" id="page">
-
-  <nav class="nav">
-    <a href="index.html" class="nav__mark">ALL IN ONE</a>
-    <div class="nav__links">
-      <a href="#work">Work</a>
-      <a href="#index">Index</a>
-      <a href="#about">About</a>
-      <a href="chalcedony_cv.html" class="nav__cv">CV</a>
-      <button class="nav__music" id="music" aria-label="Play background music" aria-pressed="false">
-        <span></span><span></span><span></span>
-      </button>
-      <audio id="bgMusic" src="assets/audio/loop.MP3" loop preload="none"></audio>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="hero__img" role="img" aria-label="Neon race car render"></div>
-    <h1 class="hero__title">THE ALL IN ONE</h1>
-    <p class="hero__name">by <b>Chalcedony Sokomba</b></p>
-    <div class="hero__bar">
-      <span>3D · Character · Motion · Design</span>
-      <span>3D artist · Animator · Designer</span>
-      <span>Abuja, Nigeria</span>
-    </div>
-  </header>
-
-  <section class="section" id="work">
-    <div class="section__head">
-      <span class="eyebrow">01 · Featured</span>
-      <h2 class="display">Selected work</h2>
-    </div>
-    <div class="featured" id="featured"></div>
-  </section>
-
-  <section class="section" id="live" hidden>
-    <div class="section__head">
-      <span class="eyebrow">Try it in your browser</span>
-      <h2 class="display">Live projects</h2>
-    </div>
-    <div class="live" id="liveGrid"></div>
-  </section>
-
-  <section class="section" id="vault">
-    <div class="section__head section__head--row">
-      <div>
-        <span class="eyebrow">02 · The Vault</span>
-        <h2 class="display">Always changing</h2>
-      </div>
-      <div class="vault__ctl">
-        <span class="mono" id="vaultCount"></span>
-        <button class="chip" id="vaultPause" aria-pressed="false">Pause</button>
-      </div>
-    </div>
-    <div class="vault" id="vaultGrid"></div>
-    <div class="vault__progress"><div id="vaultBar"></div></div>
-  </section>
-
-  <section class="section" id="index">
-    <div class="section__head section__head--row">
-      <div>
-        <span class="eyebrow">03 · Index</span>
-        <h2 class="display">Everything</h2>
-      </div>
-      <div class="filters" id="filters" role="tablist"></div>
-    </div>
-    <div class="index" id="indexGrid"></div>
-    <!-- projects:start -->
-<noscript><ul>
-    <li><b>Emerald Ring</b> (3D Product): A cut emerald in a worn silver band, lit low across an oak table.</li>
-    <li><b>Ryder</b> (Character): A post-apocalyptic scavenger, drawn years ago and finally built in 3D.</li>
-    <li><b>Metal Sonic</b> (Character): Built entirely by me, in a cel-shaded look.</li>
-    <li><b>Ryder&#x27;s Ride</b> (3D Scene): The vehicle I designed for Ryder, flat out.</li>
-    <li><b>Rewrite</b> (Animation): Janky, wild and still playful, like a 90s rubber-hose cartoon.</li>
-    <li><b>Lord X</b> (Character): Rewrite&#x27;s other form, built and posed in Blender.</li>
-    <li><b>Malware</b> (Character): A female character made in response to Rewrite.</li>
-    <li><b>Rey</b> (Character): The red guy with glasses, made for a comic I haven&#x27;t finished.</li>
-    <li><b>Night Run</b> (Illustration): My cel-shaded character on a silhouette city.</li>
-    <li><b>NOIR Technologies</b> (Branding): Identity, social posts and motion for a software studio.</li>
-    <li><b>Briz</b> (Motion): Pay like a breeze: the intro, the shop scene and the small pieces around them.</li>
-    <li><b>Hardsurface</b> (Web Design): A place to build 3D models and show them online.</li>
-    <li><b>Portfolio, Click</b> (Web Design): An attempt at a more dynamic portfolio.</li>
-    <li><b>CHALCE</b> (Web Design): Another portfolio attempt, with the emerald up front.</li>
-    <li><b>Play Button</b> (Branding): The music button from an older portfolio.</li>
-    <li><b>Yale School of Art</b> (Web Design): A loud, patterned redesign, for a 30-day design challenge.</li>
-    <li><b>Every Flaw, Seen.</b> (Web Design): Built from the challenge&#x27;s own Figma brief, desktop and mobile.</li>
-    <li><b>Assurance</b> (Web Design): BH&#x27;s famously plain website, redesigned.</li>
-    <li><b>Volt Run</b> (Web Design): Speed is biological: a running-gear site, walked through.</li>
-    <li><b>PentaCon</b> (Web Design): A security-audit landing page, light and dark.</li>
-    <li><b>Roboledger</b> (Web Design): A brutalist command portal.</li>
-    <li><b>Autonomous Robotics</b> (Web Design): A robotics company site in motion.</li>
-    <li><b>CoolCode</b> (App Design): A creator hub: channels, podcasts and friends, from wireframe to final.</li>
-    <li><b>Item To Go</b> (App Design): An app redesign that keeps the brand&#x27;s feel.</li>
-    <li><b>Smart Home Brochure</b> (Print): A brochure built in 3D.</li>
-    <li><b>Lughole</b> (Motion): The intro for an animated series with my friend.</li>
-    <li><b>Teddy</b> (3D Product): A client job: a teddy copied from a reference, fur and all.</li>
-    <li><b>Controllers</b> (3D Product): A PlayStation pad from years ago, and the one on my desk.</li>
-    <li><b>Squidward&#x27;s House</b> (3D Product): Squidward&#x27;s house, 100% Blender.</li>
-    <li><b>Concert Grand</b> (3D Product): A piano, made entirely in Blender.</li>
-    <li><b>Bottles</b> (3D Product): A bottle my family actually had, modelled from scratch.</li>
-    <li><b>Cups</b> (3D Product): Old, simple, and the depth of field does a lot.</li>
-    <li><b>Rusted Vessel</b> (Lookdev): Gritty, rusted orange metal.</li>
-    <li><b>Material Studies</b> (Lookdev): Jade, wood and lacquer.</li>
-    <li><b>Arches</b> (3D Scene): Three arches on a mirror floor.</li>
-    <li><b>ThatNewGuy23</b> (3D Scene): A knot in a field with the sun behind it.</li>
-    <li><b>Monolith</b> (3D Scene): A tower in grass under a brown-to-blue sky.</li>
-    <li><b>Red Cube</b> (3D Scene): A red cube with bulging spheres and a blue torus.</li>
-    <li><b>Cactus</b> (Illustration): My first try at a toon shader.</li>
-    <li><b>Game Jolt Friend</b> (Character): Someone&#x27;s Game Jolt design, built in 3D as a gift.</li>
-    <li><b>Marks</b> (Branding): Logos and app icons.</li>
-    <li><b>Flat Studies</b> (Illustration): Small flat pieces.</li>
-    <li><b>Short Loops</b> (Animation): Little animations that loop.</li>
-</ul></noscript>
-    <!-- projects:end -->
-  </section>
-
-  <section class="section about" id="about">
-    <img src="assets/img/chimp.jpg" alt="Flat illustration of a green cactus on orange" class="about__img" loading="lazy">
-    <div class="about__text">
-      <span class="eyebrow">04 · About</span>
-      <h2 class="display">Crafting beyond the screen</h2>
-      <p>I'm Chalcedony Sokomba, a 3D artist and animator in Abuja. I model, rig and animate characters, render products, and design the brands and websites they live in.</p>
-      <div class="about__actions">
-        <a class="btn btn--solid" href="chalcedony_cv.html" download>Download CV</a>
-        <a class="btn" href="https://wa.me/2347013948480" target="_blank" rel="noopener">Get in touch</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <h2 class="footer__title">THE ALL IN ONE</h2>
-    <div class="footer__cols">
-      <div>
-        <span class="eyebrow">Location</span>
-        <p>Abuja, Nigeria</p>
-      </div>
-      <div>
-        <span class="eyebrow">Contact</span>
-        <p><a href="https://wa.me/2347013948480" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:chalceswork@gmail.com">chalceswork@gmail.com</a></p>
-      </div>
-      <div>
-        <span class="eyebrow">Elsewhere</span>
-        <p class="footer__links">
-          <a href="https://instagram.com/chalcedonysokomba/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.youtube.com/@ThatNewGuy2024" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://facebook.com/chalcedony.sokomba" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://wa.me/2347013948480" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://t.me/ThatNewGuy" target="_blank" rel="noopener">Telegram</a>
-          <a href="https://discord.com/users/thatnewguy23" target="_blank" rel="noopener">Discord</a>
-          <a href="https://gamejolt.com/@ThatNewGuy23" target="_blank" rel="noopener">GameJolt</a>
-        </p>
-      </div>
-    </div>
-    <p class="mono footer__fine">© Chalcedony Sokomba</p>
-  </footer>
-</div>
-
-<!-- Project panel: pushes the page over on wide screens, slides up on phones -->
-<aside class="panel" id="panel" aria-hidden="true" aria-label="Project details">
-  <div class="panel__top">
-    <span class="mono" id="panelCount"></span>
-    <button class="icon-btn" id="panelClose" aria-label="Close panel">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+<!-- FRONT DOOR. Placeholder until the Blender layers exist: drop them in as
+     door/1-back.png, door/2-arch.png, door/3-front.png and list them below.
+     data-depth = how far a layer drifts with the cursor (0 = still). -->
+<header class="door" id="door">
+  <div class="door__layer" data-depth="6"  style="background-image:url('portfolio/assets/img/Not%20anime.jpg')"></div>
+  <div class="door__light" id="light" aria-hidden="true"></div>
+  <div class="door__text">
+    <p class="door__name">Chalcedony Sokomba</p>
+    <p class="door__line">I design, build and render things.</p>
+    <a class="door__enter" href="#highlights">Step through</a>
   </div>
-  <div class="panel__body" id="panelBody"></div>
-</aside>
+</header>
 
-<!-- Fullscreen viewer: zoom + pan -->
-<div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-label="Fullscreen viewer">
-  <div class="viewer__stage" id="stage"><div class="viewer__media" id="stageMedia"></div></div>
-  <div class="viewer__caption" id="viewerCaption"></div>
-  <div class="viewer__tools">
-    <button class="icon-btn" id="vPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="icon-btn" id="vNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <span class="viewer__sep"></span>
-    <button class="icon-btn" id="vOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-    <button class="viewer__zoom mono" id="vReset" aria-label="Reset zoom">100%</button>
-    <button class="icon-btn" id="vIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-    <span class="viewer__sep"></span>
-    <button class="icon-btn" id="vClose" aria-label="Close viewer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-</div>
+<main>
+  <section class="band" id="highlights">
+    <h2 class="band__title">Check these out</h2>
+    <div class="cards cards--big" id="hl"></div>
+  </section>
 
-<script src="data.js"></script>
-<script src="site.js"></script>
+  <section class="band" id="portfolio">
+    <h2 class="band__title">Portfolio</h2>
+    <div class="cards" data-group="portfolio"></div>
+  </section>
+
+  <section class="band" id="cases">
+    <h2 class="band__title">Case studies</h2>
+    <div class="cards" data-group="case"></div>
+  </section>
+
+  <section class="band" id="projects">
+    <h2 class="band__title">Major projects</h2>
+    <div class="cards" data-group="project"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Abuja, Nigeria</span>
+  <a href="chalcedony_cv.html">CV</a>
+  <a href="mailto:chalceswork@gmail.com">chalceswork@gmail.com</a>
+</footer>
+
+<script src="hub.js"></script>
+<script>
+(() => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const live = HUB.filter(p => p.href);
+  const card = p => `
+    <a class="card" href="${esc(p.href)}">
+      ${p.img ? `<span class="card__img" style="background-image:url('${esc(p.img)}')"></span>` : ''}
+      <span class="card__kind">${esc(p.kind)}</span>
+      <span class="card__title">${esc(p.title)}</span>
+      <span class="card__line">${esc(p.line)}</span>
+    </a>`;
+  document.getElementById('hl').innerHTML =
+    HIGHLIGHTS.map(id => live.find(p => p.id === id)).filter(Boolean).map(card).join('');
+  document.querySelectorAll('[data-group]').forEach(box => {
+    const items = live.filter(p => p.group === box.dataset.group);
+    box.innerHTML = items.map(card).join('');
+    if (!items.length) box.closest('section').hidden = true;
+  });
+
+  // front door: layers drift against each other, a very faint light follows the cursor
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const door = document.getElementById('door'), light = document.getElementById('light');
+  const layers = [...door.querySelectorAll('.door__layer')];
+  let tx = 0, ty = 0, x = 0, y = 0, running = false;
+  function frame() {
+    x += (tx - x) * .06; y += (ty - y) * .06;        // ease, so it glides
+    for (const l of layers) {
+      const d = +l.dataset.depth;
+      l.style.transform = `translate3d(${-x * d}px, ${-y * d}px, 0) scale(1.04)`;
+    }
+    light.style.background = `radial-gradient(600px circle at ${(tx + .5) * 100}% ${(ty + .5) * 100}%, rgba(255,255,255,.07), transparent 70%)`;
+    // stop once it has caught up with the cursor, so nothing runs while the mouse is still
+    running = Math.abs(tx - x) + Math.abs(ty - y) > .001;
+    if (running) requestAnimationFrame(frame);
+  }
+  door.addEventListener('pointermove', e => {
+    const r = door.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - .5;
+    ty = (e.clientY - r.top) / r.height - .5;
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  });
+})();
+</script>
 </body>
 </html>

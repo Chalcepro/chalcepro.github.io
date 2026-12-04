@@ -87,18 +87,6 @@
     featured.append(t);
   });
 
-  // ── live projects: plain links to demos a visitor can open in the browser ──
-  if (typeof LIVE !== 'undefined' && LIVE.length) {
-    $('#liveGrid').innerHTML = LIVE.map(l => `
-      <a class="live__card" href="${esc(l.href)}">
-        <span class="mono">${esc(l.kind)}</span>
-        <h3 class="live__title">${esc(l.title)}</h3>
-        <p>${esc(l.line)}</p>
-        <span class="live__go">Open →</span>
-      </a>`).join('');
-    $('#live').hidden = false;
-  }
-
   // ── vault ──
   const vault = $('#vaultGrid'), bar = $('#vaultBar'), pauseBtn = $('#vaultPause');
   const SWAP_MS = 9000;      // slow enough to take a piece in
@@ -395,4 +383,8 @@
 
   fillVault();
   requestAnimationFrame(tick);
+
+  // deep link: /portfolio/#ryder opens that project (the hub's highlights use this)
+  const deep = byId[decodeURIComponent(location.hash.slice(1))];
+  if (deep) openPanel(deep);
 })();

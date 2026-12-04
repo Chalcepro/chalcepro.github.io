@@ -109,16 +109,6 @@ PROJECTS = [
     ("loops", "Short Loops", "Animation", "Little animations that loop.", "", "Blender", ["0001-0200 (2).mp4", "Pose1.mp4", "Skull face.mp4", "intro.mp4"]),
 ]
 FEATURED = ["ryder", "rey", "emerald"]
-# "Live projects": things a visitor can open and use in the browser.
-# href is a folder in this repo (e.g. "brim/") or a full URL. Only entries with an href are shown.
-LIVE = [
-    {"id": "brim", "title": "Brim", "kind": "Web app · UI/UX",
-     "line": "Community borehole billing for Nigerian estates. Click through the whole app with sample data.", "href": "brim/"},
-    {"id": "hex", "title": "Hex", "kind": "Game engine",
-     "line": "A node-based game engine, built from scratch. Docs, screenshots and how it works.", "href": ""},
-    {"id": "3d", "title": "3D Viewer", "kind": "Blender · Three.js",
-     "line": "Spin my Blender work around yourself, right in the browser.", "href": ""},
-]
 # live sites, shown as a link in the project panel
 LINKS = {"noir": "https://noirtech.digital", "briz": "https://paywithbriz.com"}
 
@@ -146,7 +136,6 @@ print("not shown:", left)
 with open(os.path.join(ROOT, "data.js"), "w", encoding="utf-8") as fh:
     fh.write("// Made by tools/build_data.py -- edit the list there, not here.\n")
     fh.write("const FEATURED = " + json.dumps(FEATURED) + ";\n")
-    fh.write("const LIVE = " + json.dumps([l for l in LIVE if l["href"]], indent=1, ensure_ascii=False) + ";\n")
     fh.write("const PROJECTS = " + json.dumps(out, indent=1, ensure_ascii=False) + ";\n")
 
 import html, re
