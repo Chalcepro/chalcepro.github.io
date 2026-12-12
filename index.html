@@ -5,93 +5,287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chalcedony Sokomba</title>
 <meta name="description" content="Projects, case studies and the portfolio of Chalcedony Sokomba: 3D artist, designer and builder, Abuja.">
-<link rel="stylesheet" href="hub.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=11">
 </head>
 <body>
 
-<!-- FRONT DOOR. Placeholder until the Blender layers exist: drop them in as
-     door/1-back.png, door/2-arch.png, door/3-front.png and list them below.
-     data-depth = how far a layer drifts with the cursor (0 = still). -->
-<header class="door" id="door">
-  <div class="door__layer" data-depth="6"  style="background-image:url('portfolio/assets/img/Not%20anime.jpg')"></div>
-  <div class="door__light" id="light" aria-hidden="true"></div>
-  <div class="door__text">
-    <p class="door__name">Chalcedony Sokomba</p>
-    <p class="door__line">I design, build and render things.</p>
-    <a class="door__enter" href="#highlights">Step through</a>
+<!-- SIDESCROLL. Layers, back to front, on every panel:
+     1 giant title (spans the width)  2 content container  3 images/characters,
+     which overlap the title and the container. Characters go in door/ as
+     transparent PNGs; a missing file just shows an empty slot. -->
+<div class="scroller" id="scroller">
+  <div class="stage">
+    <div class="grain" aria-hidden="true"></div>
+    <nav class="dots" id="dots" aria-label="Sections"></nav>
+    <p class="count" id="count" aria-hidden="true"></p>
+    <div class="track" id="track">
+
+      <!-- 1. DOORWAY -->
+      <section class="panel door" data-id="doorway" data-name="Doorway">
+        <h1 class="giant giant--door" data-depth="-.25" aria-hidden="true"><span id="doorword">Doorway</span></h1>
+        <div class="door__intro" data-depth=".05">
+          <h1 class="door__name">Chalcedony Sokomba</h1>
+          <p class="door__place">Abuja, Nigeria</p>
+        </div>
+        <!-- characters poking in from the screen edges -->
+        <img class="edge edge--tl" data-depth=".55" alt="" src="door/edge-1.webp" onerror="this.onerror=null;this.classList.add('empty');this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
+        <img class="edge edge--bl" data-depth=".8"  alt="" src="door/edge-2.webp" onerror="this.onerror=null;this.classList.add('empty');this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
+        <img class="edge edge--tr" data-depth=".4"  alt="" src="door/edge-3.png" onerror="this.onerror=null;this.classList.add('empty');this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
+        <img class="edge edge--br" data-depth=".7"  alt="" src="door/edge-4.webp" onerror="this.onerror=null;this.classList.add('empty');this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
+        <!-- the three quick-showcase cards, fanned -->
+        <div class="fan" id="fan" data-depth=".15"></div>
+        <p class="giant giant--door giant--ghost" data-depth="-.25" aria-hidden="true"><span id="doorghost">Doorway</span></p>
+      </section>
+
+      <section class="panel album" data-id="featured" data-name="Featured"></section>
+      <section class="panel hero" data-id="design"   data-name="Design"></section>
+      <section class="panel hero" data-id="case"     data-name="Case studies"></section>
+      <section class="panel hero" data-id="projects" data-name="Projects"></section>
+
+    </div>
   </div>
-</header>
-
-<main>
-  <section class="band" id="highlights">
-    <h2 class="band__title">Check these out</h2>
-    <div class="cards cards--big" id="hl"></div>
-  </section>
-
-  <section class="band" id="portfolio">
-    <h2 class="band__title">Portfolio</h2>
-    <div class="cards" data-group="portfolio"></div>
-  </section>
-
-  <section class="band" id="cases">
-    <h2 class="band__title">Case studies</h2>
-    <div class="cards" data-group="case"></div>
-  </section>
-
-  <section class="band" id="projects">
-    <h2 class="band__title">Major projects</h2>
-    <div class="cards" data-group="project"></div>
-  </section>
-</main>
+</div>
 
 <footer class="foot">
-  <span>Abuja, Nigeria</span>
   <a href="chalcedony_cv.html">CV</a>
   <a href="mailto:chalceswork@gmail.com">chalceswork@gmail.com</a>
+  <span>© Chalcedony Sokomba</span>
 </footer>
 
-<script src="hub.js"></script>
+<script src="hub.js?v=12"></script>
 <script>
 (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const live = HUB.filter(p => p.href);
-  const card = p => `
-    <a class="card" href="${esc(p.href)}">
-      ${p.img ? `<span class="card__img" style="background-image:url('${esc(p.img)}')"></span>` : ''}
-      <span class="card__kind">${esc(p.kind)}</span>
-      <span class="card__title">${esc(p.title)}</span>
-      <span class="card__line">${esc(p.line)}</span>
-    </a>`;
-  document.getElementById('hl').innerHTML =
-    HIGHLIGHTS.map(id => live.find(p => p.id === id)).filter(Boolean).map(card).join('');
-  document.querySelectorAll('[data-group]').forEach(box => {
-    const items = live.filter(p => p.group === box.dataset.group);
-    box.innerHTML = items.map(card).join('');
-    if (!items.length) box.closest('section').hidden = true;
+  const byId = Object.fromEntries(HUB.map(p => [p.id, p]));
+  const imgStyle = p => p.img ? ` style="background-image:url('${esc(p.img)}')"` : '';
+
+  // doorway fan: three quick links
+  document.getElementById('fan').innerHTML = FAN.map(id => byId[id]).filter(Boolean).map((p, i) => `
+    <a class="fan__card" style="--i:${i - 1}" href="${esc(p.href || '#')}"${p.href ? '' : ' aria-disabled="true"'}>
+      <span class="fan__label"><span class="fan__kind">${esc(p.kind)}</span><span class="fan__title">${esc(p.title)}</span></span>
+      <span class="fan__img"${imgStyle(p)}></span>
+    </a>`).join('');
+
+  const link = (p, label) => p.href
+    ? `<a class="cta" href="${esc(p.href)}">${esc(label || p.cta || 'View')} <span aria-hidden="true">→</span></a>`
+    : `<span class="cta cta--soon">Coming soon</span>`;
+
+  // colour washes: one soft glow per panel, painted on the moving row itself so
+  // each panel's colour bleeds into its neighbours
+  const tints = {};
+  function paintWash() {
+    const ids = [...document.querySelectorAll('.panel')].map(p => p.dataset.id);
+    document.getElementById('track').style.backgroundImage = ids.map((id, i) => tints[id]
+      ? `radial-gradient(70vw 80vh at ${i * 100 + 50}vw 60%, color-mix(in srgb, ${tints[id]} 17%, transparent), transparent 75%)`
+      : null).filter(Boolean).join(',') || 'none';
+  }
+  const tint = (id, c) => { tints[id] = c; paintWash(); };
+
+  // FEATURED: picture-only cards side by side, overlapping a little; one is "on" at a time.
+  // It moves on by itself every few seconds; pointing at a card picks it after a short pause.
+  const album = document.querySelector('.album');
+  const feat = FEATURED.map(id => byId[id]).filter(Boolean);
+  album.innerHTML = `
+    <h2 class="giant giant--left" data-depth="-.3">Featured</h2>
+    <div class="album__words" data-depth=".05"></div>
+    <div class="row3" data-depth=".15">${feat.map((p, i) => `
+      <a class="shot" style="--k:${i}" href="${esc(p.href || '#')}" aria-label="${esc(p.title)}"${p.href ? '' : ' aria-disabled="true"'}><span class="shot__img"${imgStyle(p)}></span></a>`).join('')}
+    </div>
+    <p class="giant giant--left giant--ghost" data-depth="-.3" aria-hidden="true">Featured</p>`;
+  const shots = [...album.querySelectorAll('.shot')], albumWords = album.querySelector('.album__words');
+  let on = -1, hoverTimer = 0, paused = false;
+  function show(k) {
+    if (k === on) return;
+    on = k;
+    shots.forEach((s, i) => s.classList.toggle('on', i === k));
+    const p = feat[k];
+    albumWords.innerHTML = `<h3 class="words__title">${esc(p.title)}</h3>
+      <p class="words__kind">${esc(p.kind)}</p><p class="words__line">${esc(p.line)}</p>`;
+    albumWords.classList.remove('in'); void albumWords.offsetWidth; albumWords.classList.add('in');
+    tint('featured', p.color || '#5a6470');
+  }
+  shots.forEach((s, i) => {
+    s.addEventListener('pointerenter', () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => show(i), 320); });
+    s.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    s.addEventListener('focus', () => show(i));
+  });
+  const row3 = album.querySelector('.row3');
+  row3.addEventListener('pointerenter', () => paused = true);
+  row3.addEventListener('pointerleave', () => paused = false);
+  show(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setInterval(() => { if (!paused && !document.hidden) show((on + 1) % feat.length); }, 4500);
+
+  // DESIGN / CASE STUDIES / PROJECTS: one hero picture, one title, one line, one link
+  document.querySelectorAll('.hero').forEach(sec => {
+    const p = byId[HERO[sec.dataset.id]]; if (!p) return;
+    sec.innerHTML = `
+      <h2 class="giant giant--cover" data-depth="-.3">${esc(sec.dataset.name)}</h2>
+      <div class="frame" data-depth=".2"><span class="frame__img"${imgStyle(p)}></span></div>
+      <p class="giant giant--cover giant--ghost" data-depth="-.3" aria-hidden="true">${esc(sec.dataset.name)}</p>
+      <p class="hero__kind" data-depth=".2">${esc(p.kind)}</p>
+      <h3 class="words__title hero__title" data-depth=".08">${esc(p.title)}</h3>
+      <p class="words__line hero__line" data-depth=".05">${esc(p.line)}</p>
+      <div class="hero__cta" data-depth=".3">${link(p)}</div>`;
+    sec.style.setProperty('--tint', p.color || '#5a6470');
+    tint(sec.dataset.id, p.color || '#5a6470');
   });
 
-  // front door: layers drift against each other, a very faint light follows the cursor
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const door = document.getElementById('door'), light = document.getElementById('light');
-  const layers = [...door.querySelectorAll('.door__layer')];
-  let tx = 0, ty = 0, x = 0, y = 0, running = false;
+  // ---- the sideways camera ----
+  const scroller = document.getElementById('scroller'), track = document.getElementById('track');
+  const panels = [...track.children], N = panels.length;
+  const dots = document.getElementById('dots'), count = document.getElementById('count');
+  dots.innerHTML = panels.map((p, i) => `<a href="#${p.dataset.id}" data-i="${i}">${esc(p.dataset.name)}</a>`).join('');
+  const wide = matchMedia('(min-width: 800px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layers = panels.map(p => [...p.querySelectorAll('[data-depth]')]);
+
+  let pos = 0, target = 0, running = false;
   function frame() {
-    x += (tx - x) * .06; y += (ty - y) * .06;        // ease, so it glides
-    for (const l of layers) {
-      const d = +l.dataset.depth;
-      l.style.transform = `translate3d(${-x * d}px, ${-y * d}px, 0) scale(1.04)`;
-    }
-    light.style.background = `radial-gradient(600px circle at ${(tx + .5) * 100}% ${(ty + .5) * 100}%, rgba(255,255,255,.07), transparent 70%)`;
-    // stop once it has caught up with the cursor, so nothing runs while the mouse is still
-    running = Math.abs(tx - x) + Math.abs(ty - y) > .001;
+    pos += (target - pos) * (still ? 1 : .1);
+    track.style.transform = `translate3d(${-pos * 100}vw,0,0)`;
+    panels.forEach((p, i) => {
+      const d = i - pos;
+      if (Math.abs(d) > 1.3) return;
+      p.style.setProperty('--d', d.toFixed(4));
+      // each layer slides at its own speed: negative = lags behind (far), positive = races ahead (near)
+      for (const l of layers[i]) { l._tx = d * l.dataset.depth * .45 * innerWidth; l.style.translate = `${l._tx}px 0`; }
+    });
+    const cur = Math.round(pos);
+    dots.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === cur));
+    count.innerHTML = `0${cur + 1}<small> / 0${N}</small>`;
+    running = Math.abs(target - pos) > .0005;
     if (running) requestAnimationFrame(frame);
   }
-  door.addEventListener('pointermove', e => {
-    const r = door.getBoundingClientRect();
-    tx = (e.clientX - r.left) / r.width - .5;
-    ty = (e.clientY - r.top) / r.height - .5;
+  function update() {
+    if (!wide.matches) { track.style.transform = ''; layers.flat().forEach(l => l.style.translate = ''); return; }
+    const max = scroller.offsetHeight - innerHeight;
+    const run = max - innerHeight * .7;               // the last 70vh of scroll is a rest stop on Projects
+    target = run > 0 ? Math.min(1, Math.max(0, -scroller.getBoundingClientRect().top / run)) * (N - 1) : 0;
     if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  dots.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a || !wide.matches) return;
+    e.preventDefault();
+    const max = scroller.offsetHeight - innerHeight;
+    scrollTo({ top: scroller.offsetTop + (max - innerHeight * .7) * (+a.dataset.i) / (N - 1), behavior: still ? 'auto' : 'smooth' });
   });
+  // stretch DOORWAY to fill its block exactly (width and height separately)
+  const word = document.getElementById('doorword');
+  function fitDoor() {
+    word.style.transform = document.getElementById('doorghost').style.transform = '';
+    if (!wide.matches) return;
+    const box = word.parentElement.getBoundingClientRect(), w = word.getBoundingClientRect();
+    // Anton's caps fill ~72% of the line box; scale so the letters themselves touch top and bottom
+    const capTop = w.height * .17, capH = w.height * .72;
+    const sy = box.height / capH;
+    word.style.transform = `translateY(${-capTop * sy}px) scale(${box.width / w.width}, ${sy})`;
+    document.getElementById('doorghost').style.transform = word.style.transform;   // the outline copy on top
+  }
+  document.fonts.ready.then(() => { fitDoor(); signs.measure(); });
+  addEventListener('resize', () => { fitDoor(); signs.measure(); });
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  wide.addEventListener('change', update);
+
+  // ---- bus-sign tickers: rows of LED text drifting across every panel. Faint everywhere,
+  // full white only where they pass through the panel's big word. One canvas per panel,
+  // drawn only while that panel is on screen. ----
+  const signs = (() => {
+    const lists = TICKER, dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+    const units = panels.map(p => {
+      const c = document.createElement('canvas'); c.className = 'sign'; c.setAttribute('aria-hidden', 'true');
+      p.prepend(c);
+      const words = lists[p.dataset.id] || lists.doorway;
+      return { p, c, ctx: c.getContext('2d'), led: document.createElement('canvas'), tmp: document.createElement('canvas'),
+               mask: document.createElement('canvas'), giant: p.querySelector('.giant:not(.giant--ghost)'),
+               words: shuffle(words), next: 0, items: [], wait: 0 };
+    });
+    let dot = null, W = 0, H = 0, fs = 0;
+    function measure() {
+      if (!wide.matches) return;
+      W = innerWidth; H = innerHeight; fs = Math.round(H * .034);
+      // the LED grid: a soft dot every few pixels
+      const g = document.createElement('canvas'), step = Math.max(3, Math.round(fs / 7)) * dpr;
+      g.width = g.height = step; const gc = g.getContext('2d');
+      gc.fillStyle = '#fff'; gc.beginPath(); gc.arc(step / 2, step / 2, step * .36, 0, 7); gc.fill();
+      for (const u of units) {
+        for (const cv of [u.c, u.led, u.tmp]) { cv.width = W * dpr; cv.height = H * dpr; }
+        dot = u.led.getContext('2d').createPattern(g, 'repeat');
+        // the big word's letters, in panel coordinates, with the camera's tilt and drift taken off
+        const m = u.mask, mc = m.getContext('2d'); m.width = W * dpr; m.height = H * dpr;
+        if (!u.giant) continue;
+        const keepP = u.p.style.transform, keepG = u.giant.style.translate;
+        u.p.style.transform = 'none'; u.giant.style.translate = '0 0';
+        const node = [...u.giant.querySelectorAll('*'), u.giant].map(e => [...e.childNodes].find(n => n.nodeType === 3 && n.textContent.trim())).find(Boolean);
+        const range = document.createRange(); range.selectNodeContents(node);
+        const r = range.getBoundingClientRect(), pr = u.p.getBoundingClientRect();
+        const cs = getComputedStyle(node.parentElement), text = node.textContent.trim().toUpperCase();
+        mc.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; mc.letterSpacing = cs.letterSpacing;
+        const mt = mc.measureText(text), asc = mt.fontBoundingBoxAscent, desc = mt.fontBoundingBoxDescent;
+        mc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mc.translate(r.left - pr.left, r.top - pr.top);
+        mc.scale(r.width / mt.width, r.height / (asc + desc));
+        mc.fillStyle = '#fff'; mc.fillText(text, 0, asc);
+        u.p.style.transform = keepP; u.giant.style.translate = keepG;
+      }
+    }
+    function draw(u, t) {
+      const { ctx, led, tmp, mask } = u, lc = led.getContext('2d'), tc = tmp.getContext('2d');
+      lc.setTransform(dpr, 0, 0, dpr, 0, 0); lc.clearRect(0, 0, W, H); lc.globalCompositeOperation = 'source-over';
+      lc.font = `700 ${fs}px Archivo, sans-serif`; lc.fillStyle = '#fff'; lc.textBaseline = 'middle';
+      // a few messages at a time: each gets its own lane, crosses the whole screen, then a pause
+      const LANES = 12, MAX = 4, gap = H / LANES, dt = Math.min(.1, t - (u.t ?? t)); u.t = t;
+      u.wait -= dt;
+      if (u.items.length < MAX && u.wait <= 0) {
+        const free = [...Array(LANES).keys()].filter(l => !u.items.some(it => it.lane === l));
+        const lane = free[Math.floor(Math.random() * free.length)], dir = Math.random() < .5 ? 1 : -1;
+        const text = u.words[u.next++ % u.words.length].toUpperCase(), w = lc.measureText(text).width;
+        // the very first ones start already part-way across, so the page never opens empty
+        const x = u.started ? (dir > 0 ? -w : W) : Math.random() * (W - w);
+        u.items.push({ lane, text, w, dir, speed: 55 + Math.random() * 45, x });
+        if (u.items.length >= 2) u.started = true;
+        u.wait = u.started ? 1.2 + Math.random() * 2.4 : 0;                  // a breath before the next one
+      }
+      u.items = u.items.filter(it => {
+        it.x += it.dir * it.speed * dt;
+        lc.fillText(it.text, it.x, gap * (it.lane + .5));
+        return it.dir > 0 ? it.x < W : it.x > -it.w;
+      });
+      lc.setTransform(1, 0, 0, 1, 0, 0);
+      lc.globalCompositeOperation = 'destination-in'; lc.fillStyle = dot; lc.fillRect(0, 0, led.width, led.height);
+      // bright copy: only inside the big word (moved by its own parallax drift)
+      tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, tmp.width, tmp.height);
+      tc.drawImage(mask, (u.giant?._tx || 0) * dpr, 0);
+      tc.globalCompositeOperation = 'source-in'; tc.drawImage(led, 0, 0);
+      ctx.clearRect(0, 0, u.c.width, u.c.height);
+      ctx.globalAlpha = .075; ctx.drawImage(led, 0, 0);
+      ctx.globalAlpha = 1; ctx.drawImage(tmp, 0, 0);
+    }
+    let last = 0;
+    function loop(now) {
+      requestAnimationFrame(loop);
+      if (!wide.matches || document.hidden || now - last < 33) return;   // ~30 fps is plenty for a sign
+      last = now;
+      units.forEach((u, i) => { if (Math.abs(i - pos) < 1.05) draw(u, now / 1000); });
+    }
+    requestAnimationFrame(loop);
+    return { measure };
+  })();
+
+  // a link like /#design opens on that panel (after the CSS has made the scroller tall)
+  addEventListener('load', () => {
+    const start = panels.findIndex(p => '#' + p.dataset.id === location.hash);
+    if (start > 0 && wide.matches) {
+      scrollTo(0, scroller.offsetTop + (scroller.offsetHeight - innerHeight * 1.7) * start / (N - 1));
+      pos = start; update();
+    }
+  });
+  update();
 })();
 </script>
 </body>

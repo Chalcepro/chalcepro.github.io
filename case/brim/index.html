@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brim: a case study · Chalcedony Sokomba</title>
+<meta name="description" content="Brim is a subscription water billing platform for Nigerian communities that share one borehole. Who it is for, how it is meant to be used, and why it is built the way it is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../case.css?v=2">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<nav class="bar"><a href="../../#case">← Back to the hub</a><a href="../../brim/">Try the demo</a></nav>
+
+<!-- 0. HERO -->
+<header class="sec hero">
+  <p class="big" aria-hidden="true">Brim</p>
+  <div class="hero__phone"><div class="phone"><img src="img/r-pay.webp" alt="Brim's Pay screen on a phone: 58 days left, bank details to copy, and a form to submit a payment for approval."></div></div>
+  <div class="inner rv">
+    <p class="kicker">Case study · Web app · UI/UX</p>
+    <h1>A subscription water billing platform for communities that share one borehole.</h1>
+    <ul class="facts">
+      <li><b>Role</b>Design, build, everything</li>
+      <li><b>Built with</b>FastAPI · SQLite · plain HTML/CSS</li>
+      <li><b>Runs on</b>Phones first, works offline</li>
+      <li><b>Status</b>Live on the web, being tested</li>
+    </ul>
+  </div>
+</header>
+
+<!-- 1. WHAT IT IS -->
+<section class="sec" id="what" style="--gx:15%">
+  <p class="big" aria-hidden="true">What</p>
+  <div class="inner">
+    <p class="kicker rv">First, what it is</p>
+    <h2 class="rv">A subscription, not a bill.</h2>
+    <p class="lead rv">Many Nigerian communities get their water from one shared borehole. Keeping its pump running costs money every month, mostly electricity on someone's prepaid meter, plus fuel and repairs. Everyone who drinks from it chips in.</p>
+    <p class="rv"><strong>Brim turns that chipping-in into a subscription.</strong> Each resident pays ahead, and what they pay becomes time: the community sets a monthly rate (about ₦2,000), and every naira buys days of cover. Brim keeps one date per person: <strong>"covered until"</strong>. Pay more, the date moves further out. Let it run down, and your status turns from active to expired for everyone to see.</p>
+    <div class="meter rv" aria-label="Examples at ₦2,000 a month">
+      <div class="meter__row"><span class="meter__pay">₦1,000</span><span class="meter__track"><i class="meter__fill" style="--w:16.6%"></i></span><span class="meter__get">about 2 weeks</span></div>
+      <div class="meter__row"><span class="meter__pay">₦2,000</span><span class="meter__track"><i class="meter__fill" style="--w:33.3%"></i></span><span class="meter__get">1 month</span></div>
+      <div class="meter__row"><span class="meter__pay">₦6,000</span><span class="meter__track"><i class="meter__fill" style="--w:100%"></i></span><span class="meter__get">3 months</span></div>
+    </div>
+    <p class="soft rv">Small instalments and big lump sums both work. There is no fixed billing day to miss.</p>
+  </div>
+</section>
+
+<!-- 2. WHO IT IS FOR -->
+<section class="sec" id="who" style="--gx:70%">
+  <p class="big" aria-hidden="true">Who</p>
+  <p class="big big--ghost" aria-hidden="true">Who</p>
+  <div class="inner">
+    <p class="kicker rv">Who it is for, exactly</p>
+    <h2 class="rv">Three people. One pump.</h2>
+    <div class="people">
+      <article class="person rv">
+        <span class="tag">The resident</span>
+        <h3>Anyone who drinks from the borehole</h3>
+        <p>Often not comfortable with apps. They need one answer at a glance: <strong>am I covered, and for how long?</strong> They pay, send in proof, and can see the same list as everyone else.</p>
+      </article>
+      <article class="person rv">
+        <span class="tag">The community admin</span>
+        <h3>The person who holds it together</h3>
+        <p>Usually a chosen leader. They receive the money into the <strong>community account</strong>, approve payments, take cash in person, punch meter tokens into the pump's meter, and report back at community meetings.</p>
+      </article>
+      <article class="person rv">
+        <span class="tag">The one with no phone</span>
+        <h3>Still counted</h3>
+        <p>Some residents have no smartphone or bank account. They pay the admin in cash, and <strong>the admin records it for them</strong>. Nobody is left off the list because of a device.</p>
+      </article>
+    </div>
+
+    <ol class="steps">
+      <li class="rv"><div><b>The resident pays the community, not the app.</b><p>A bank transfer to the community account, or cash handed to the admin. Brim shows the account details to copy.</p></div></li>
+      <li class="rv"><div><b>They tell Brim what they paid.</b><p>Amount, method, and the receipt their bank already gave them. A cash payer says "this is what I'm dropping".</p></div></li>
+      <li class="rv"><div><b>The admin checks it and approves.</b><p>Got it all, a different amount, or decline. The approval is the receipt. Communities that trust each other can switch on auto-approve.</p></div></li>
+      <li class="rv"><div><b>The date moves, and everyone sees it.</b><p>The resident's "covered until" jumps forward, and the shared People list updates. No one has to ask who has paid.</p></div></li>
+      <li class="rv"><div><b>Power tokens travel the same road.</b><p>The bank texts a prepaid meter PIN to whoever bought it. They type it into Brim, and the admin enters it into the physical meter on their next visit. Its amount counts as that person's payment.</p></div></li>
+    </ol>
+
+    <div class="not rv">
+      <h3>What Brim is not</h3>
+      <ul>
+        <li><strong>Not a payment gateway.</strong> No money passes through it. It is the shared record of money that moved the normal way.</li>
+        <li><strong>Not paying for water from a company.</strong> The community already owns the pump. Brim splits the cost of keeping it running.</li>
+        <li><strong>Not a lockout.</strong> Expired means expired on the list, nothing more. Neighbours sort the rest out as neighbours.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHY -->
+<section class="sec" id="why" style="--gx:25%">
+  <p class="big" aria-hidden="true">Why</p>
+  <div class="inner">
+    <p class="kicker rv">Why it exists</p>
+    <h2 class="rv">A WhatsApp list, every month.</h2>
+    <div class="split">
+      <div>
+        <p class="lead rv">Before Brim, residents typed their names into a WhatsApp group when they paid, and the admin compiled the list by hand at the end of each month.</p>
+        <p class="rv">Names got buried under chat. Nobody could see at a glance who was up to date, so arguments started from memory, and the admin spent their evenings doing bookkeeping for free. When the pump failed, there was no record of how often, or what the repairs cost.</p>
+        <p class="quote rv">One list <span>everyone</span> can read. Nobody keeping score by hand.</p>
+        <p class="rv soft">The name came later. It was first called WaterBill, and a friend read that as paying for water from a pump the community already owns. Brim, as in "full to the brim", is about the level instead: each resident's share is a tank that drains day by day.</p>
+      </div>
+      <div class="phone rv" style="max-width:340px;justify-self:end"><img src="img/r-board.webp" alt="Brim's People screen: 4 of 6 active, search and status filters, and the list of residents with their status."></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DECISIONS -->
+<section class="sec" id="how" style="--gx:60%">
+  <p class="big" aria-hidden="true">How</p>
+  <div class="inner">
+    <p class="kicker rv">The decisions, and the reasons</p>
+    <h2 class="rv">Every choice answers a person.</h2>
+    <div class="calls">
+      <div class="call rv"><h3>Payments stay manual</h3><p>Brim records money; it never moves it.</p><p class="why">There is no licence or bank API to lean on, and cash is real. Everything is shaped so a proper gateway can plug in later without changing how people use it.</p></div>
+      <div class="call rv"><h3>Money becomes days</h3><p>The home screen shows days left and a bar that fills as cover is used up.</p><p class="why">Nobody should have to do date maths. Green, amber, red says "do I need to act?" before any words are read.</p></div>
+      <div class="call rv"><h3>One list for everyone</h3><p>Every resident sees the same People list, with search and status filters.</p><p class="why">Openness ends the arguments. Two people called Peter can still find themselves by flat.</p></div>
+      <div class="call rv"><h3>Colour means status, only</h3><p>Green, amber and red are never used for decoration.</p><p class="why">If red only ever means "expired" or "pump fault", people learn the language in a day.</p></div>
+      <div class="call rv"><h3>No "pick your bill" menus</h3><p>The app never asks a resident to choose a bill type.</p><p class="why">Even a clear "Water / Electricity" choice gets picked wrong by someone. The admin's records decide instead.</p></div>
+      <div class="call rv"><h3>It works with bad signal</h3><p>Pages are saved on the phone and shown with a calm "this is from earlier" note.</p><p class="why">Networks drop. A blank error screen makes people think the app is broken, or worse, that their payment vanished.</p></div>
+      <div class="call rv"><h3>The admin can act for anyone</h3><p>Record a cash payment, a token, or a note on someone's behalf.</p><p class="why">The resident without a phone is part of the community too.</p></div>
+      <div class="call rv"><h3>Money first, for the admin</h3><p>The admin dashboard leads with naira collected and who is paid up.</p><p class="why">That is the question asked at every community meeting. There is also a read-only wall screen for a hall TV.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SCREENS -->
+<section class="sec" id="look" style="--gx:40%">
+  <p class="big" aria-hidden="true">Look</p>
+  <p class="big big--ghost" aria-hidden="true">Look</p>
+  <div class="inner">
+    <p class="kicker rv">The screens</p>
+    <h2 class="rv">Resident on the phone. Admin on anything.</h2>
+    <div class="screens rv">
+      <div class="screens__desk"><img src="img/a-dashboard.webp" alt="The admin overview: what needs attention, and revenue collected this month and all time."></div>
+      <div class="screens__phone phone"><img src="img/r-dashboard.webp" alt="The resident home screen: 58 days left in their share, with a message from the admin."></div>
+      <div class="screens__phone phone"><img src="img/r-pay.webp" alt="The Pay screen."></div>
+      <div class="screens__phone phone"><img src="img/r-token.webp" alt="The meter token screen: forward a prepaid PIN to the admin."></div>
+    </div>
+    <p class="cap rv">Admin overview, then the resident's home, pay and meter-token screens. All data shown is sample data.</p>
+  </div>
+</section>
+
+<!-- 6. TRY IT + NEXT -->
+<section class="sec" id="next" style="--gx:75%">
+  <p class="big" aria-hidden="true">Next</p>
+  <div class="inner">
+    <p class="kicker rv">See it for yourself</p>
+    <h2 class="rv">Click through the real thing.</h2>
+    <p class="lead rv">The demo is the actual app, frozen with a made-up community, so you can be a resident or the admin.</p>
+    <p class="rv"><a class="cta" href="../../brim/">Open the demo <span aria-hidden="true">→</span></a><a class="cta cta--line" href="../../#case">Back to the hub</a></p>
+    <div class="next">
+      <div class="rv"><b>Tank sensors</b><p>A level sensor on the tank, so "full to the brim" is a real reading, not a metaphor.</p></div>
+      <div class="rv"><b>Messages by SMS</b><p>Reminders for residents who never open the app.</p></div>
+      <div class="rv"><b>Above one community</b><p>Every pump failure is logged, so whole areas can be compared, and the ones that keep breaking down get noticed.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <a href="../../chalcedony_cv.html">CV</a>
+  <a href="mailto:chalceswork@gmail.com">chalceswork@gmail.com</a>
+  <span>© Chalcedony Sokomba</span>
+</footer>
+
+<script>
+// sections slide in once as you reach them
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
