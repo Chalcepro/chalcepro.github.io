@@ -97,8 +97,10 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
 
 /* Brim: the app on a phone, standing on the landing page */
 .job__pic--brim { position: relative; }
-.job__pic--brim .phone { position: absolute; right: 6%; top: 9%; width: 15%; height: auto !important; aspect-ratio: auto !important; object-fit: contain; border: 3px solid var(--ink); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
-.job:hover .job__pic--brim .phone { transform: translateY(-3%); }
+.job__pic--brim .phone, .job__pic--brim .admin { position: absolute; height: auto !important; aspect-ratio: auto !important; object-fit: contain; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+.job__pic--brim .phone { right: 6%; top: 14%; width: 14%; border: 3px solid var(--ink); border-radius: 10px; }
+.job__pic--brim .admin { left: 4%; top: 22%; width: 31%; border: 1px solid #cfd8dc; border-radius: 6px; }
+.job:hover .job__pic--brim .phone, .job:hover .job__pic--brim .admin { transform: translateY(-3%); }
 /* before / after */
 .ba { position: relative; }
 .ba img { aspect-ratio: 16/10; }
@@ -148,7 +150,7 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
     <p class="sub">First screens for products that need to be understood fast. Most were made for Gary Simon’s 100-day design challenge.</p>
     <div class="work">
       <a class="job" href="../case/brim/">
-        <div class="job__pic job__pic--brim"><img src="brim.webp" alt="Brim's landing page: the word Brim, 'Know who paid for water', and water along the bottom." loading="lazy"><img class="phone" src="../case/brim/img/r-dashboard.webp" alt="The resident's dashboard in the Brim app on a phone." loading="lazy"></div>
+        <div class="job__pic job__pic--brim"><img src="brim.webp" alt="Brim's landing page: the word Brim, 'Know who paid for water', and water along the bottom." loading="lazy"><img class="admin" src="brim-admin.webp" alt="The estate admin's dashboard in Brim, on desktop." loading="lazy"><img class="phone" src="brim-phone.webp" alt="The resident's dashboard in the Brim app on a phone." loading="lazy"></div>
         <h3>Brim</h3><p>A water-billing app for communities that share one borehole. The landing page says what it does in four words, then gets out of the way.</p>
         <span class="tag">Read the case study</span>
       </a>
@@ -161,8 +163,13 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
         <h3>CHALCE</h3><p>A luxury first screen: a serif wordmark, one emerald, one button.</p><a class="tag" href="../portfolio/#chalce">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466800648328732673/" target="_blank" rel="noopener">On LinkedIn</a>
       </div>
       <div class="job">
-        <a href="../portfolio/#yale"><div class="job__pic"><img src="yale.webp" alt="Yale School of Art landing page design." loading="lazy"></div></a>
-        <h3>Yale School of Art</h3><p>A loud, patterned redesign of an art school that lives as a wiki: more structure and readability, same identity.</p><a class="tag" href="../portfolio/#yale">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466615391067361280/" target="_blank" rel="noopener">The process, on LinkedIn</a>
+        <div class="job__pic ba" style="--x:50%">
+          <img src="yale.webp" alt="After: the Yale School of Art redesign." loading="lazy">
+          <img class="ba__before" src="yale-before.webp" alt="Before: the real Yale School of Art homepage, a wiki of loose boxes." loading="lazy">
+          <span class="ba__tag ba__tag--l">Before</span><span class="ba__tag ba__tag--r">After</span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+        </div>
+        <h3>Yale School of Art <small>before / after</small></h3><p>The real site is a wiki of loose boxes. The redesign keeps its loud identity but adds structure, so it reads. Drag to compare.</p><a class="tag" href="../portfolio/#yale">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466615391067361280/" target="_blank" rel="noopener">The process, on LinkedIn</a>
       </div>
       <div class="job">
         <div class="job__pic ba" style="--x:50%">
