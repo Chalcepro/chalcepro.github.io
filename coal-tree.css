@@ -10,19 +10,20 @@
 .coalt svg { flex: 1; min-height: 0; width: 100%; padding: .4rem .6rem 0; overflow: hidden; }
 .coalt path { fill: none; stroke: var(--o); stroke-width: 6; stroke-linejoin: miter; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .coalt path.dead { stroke-dasharray: .03 .025; stroke-dashoffset: 0; opacity: 0; }
-.coalt .cn { opacity: 0; cursor: default; outline: none; }
-.coalt .cn rect { fill: var(--o); stroke: var(--o); stroke-width: 5; }
-.coalt .cn.dead rect, .coalt .cn.half rect:first-child { fill: #0e0e0e; }
+.coalt .cn { opacity: 0; cursor: pointer; outline: none; }
+.coalt .cn .hit { fill: transparent; stroke: none; }
+.coalt .cn rect.sq, .coalt .cn .fill { fill: var(--o); stroke: var(--o); stroke-width: 5; }
+.coalt .cn.dead .sq, .coalt .cn.half .sq { fill: #0e0e0e; }
 .coalt .cn.half .fill { fill: var(--o); stroke: none; }
 .coalt .cn text { fill: #e8e2da; font: inherit; font-size: 40px; }
 .coalt .cn.dead text:not(.cn__d) { fill: #8c857d; text-decoration: line-through; }
 .coalt .cn .cn__d { fill: var(--o); font-size: 28px; }
-.coalt .cn:hover rect:first-child, .coalt .cn:focus rect:first-child { fill: #e8e2da; stroke: #e8e2da; }
+.coalt .cn:hover .sq, .coalt .cn:focus .sq { fill: #e8e2da; stroke: #e8e2da; }
 /* growing: each piece switches on as the camera reaches its height */
 .coalt path.on { stroke-dashoffset: 0; transition: stroke-dashoffset .45s steps(6); }
 .coalt path.dead.on, .coalt .cn.on { opacity: 1; transition: opacity .01s .3s; }
 /* "now" blinks once the camera has pulled back */
-.coalt.done .cn.now rect { animation: coalNow 1s steps(1) infinite; }
+.coalt.done .cn.now .sq { animation: coalNow 1s steps(1) infinite; }
 @keyframes coalNow { 50% { fill: #0e0e0e; } }
 .coalt.done path { stroke-dashoffset: 0; } .coalt.done path.dead, .coalt.done .cn { opacity: 1; }
 .coalt__say { margin: 0; padding: .5em .9em; border-top: 2px solid var(--o); color: #e8e2da; min-height: 4.6em; text-transform: none; font-weight: 500; }
@@ -35,3 +36,8 @@
 @keyframes coalBlink { 50% { opacity: 0; } }
 @media (max-width: 799px) { .frame:has(.coalt) { height: 75vh; } }
 @media (prefers-reduced-motion: reduce) { .coalt path { stroke-dashoffset: 0; } .coalt path.dead, .coalt .cn { opacity: 1; } .coalt .cn.now rect { animation: none; } }
+.coalt svg { cursor: grab; touch-action: none; } .coalt svg.drag { cursor: grabbing; }
+.coalt__zoom { display: flex; gap: .4em; align-items: center; margin: 0; padding: .35em .9em; border-top: 2px solid var(--o); }
+.coalt__zoom button { font: inherit; color: #0e0e0e; background: var(--o); border: 0; padding: .15em .7em; cursor: pointer; }
+.coalt__zoom button:hover { background: #e8e2da; }
+.coalt__zoom span { margin-left: auto; color: #8c857d; font-weight: 500; }

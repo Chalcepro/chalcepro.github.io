@@ -59,8 +59,8 @@
       return `<path d="M${p.x} ${p.y}V${midY}H${c.x}V${c.y}" pathLength="1" data-d="${c.d}" class="${n[2] === 0 ? 'dead' : ''}"/>`; }).join('');
     const nodes = COAL_TREE.map((n, i) => { const t = at[n[0]], big = n[0] === NOW || n[0] === 'root', r = big ? 22 : 15;
       const cls = ['cn', ['dead', 'ok', 'half'][n[2]], n[0] === NOW ? 'now' : ''].join(' ');
-      return `<g class="${cls}" data-i="${i}" data-d="${t.d}" tabindex="0">
-        <rect x="${t.x - r}" y="${t.y - r}" width="${r * 2}" height="${r * 2}"/>${n[2] === 2 ? `<rect class="fill" x="${t.x - r}" y="${t.y}" width="${r * 2}" height="${r}"/>` : ''}
+      return `<g class="${cls}" data-i="${i}" data-d="${t.d}" tabindex="0"><rect class="hit" x="${t.x - 40}" y="${t.y - 80}" width="${GAP - 20}" height="160"/>
+        <rect class="sq" x="${t.x - r}" y="${t.y - r}" width="${r * 2}" height="${r * 2}"/>${n[2] === 2 ? `<rect class="fill" x="${t.x - r}" y="${t.y}" width="${r * 2}" height="${r}"/>` : ''}
         ${label(t, r, n)}</g>`; }).join('');
     return `<div class="coalt"><p class="coalt__top">COAL.EXE <span>FAMILY TREE \u00b7 2026</span><span class="coalt__key">\u25a0 WORKED \u25e7 HALF \u25a1 DEAD END</span></p>
       <svg viewBox="${FULL.join(' ')}" preserveAspectRatio="xMidYMid meet" aria-label="Coal's development tree, ${COAL_TREE.length} stages">${lines}${nodes}</svg>
@@ -80,40 +80,64 @@
   window.coalSay = coalSay;
 
   // ---- the intro: one square fills a quarter of the view, the camera walks the trunk up to now,
-  // branches grow as it passes, then it pulls back to the whole tree and "now" starts blinking.
+  // branches grow as it passes, then it settles on the recent stages (readable) and "now" blinks.
+  // After that: drag to look around, + / - to zoom, ALL for the whole tree.
   const trunk = []; for (let t = at[NOW]; t; t = t.row[1] && at[t.row[1]]) trunk.unshift(t);
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const HOLD = 1400, WALK = 11000, SETTLE = 2600, END = 1900;   // END: final view width   // ms, ms, ms, first and final view widths
+  const s17 = at.s17, last = trunk[trunk.length - 1];
+  const endAt = { x: (s17.x + last.x) / 2 + 150, y: (s17.y + last.y) / 2 - 40 };   // the recent branches
+  function cam(svg) {   // keeps the view the same shape as the box, so the centre really is the centre
+    const r = svg.getBoundingClientRect(), ar = r.width / Math.max(r.height, 1);
+    return (x, y, w) => { const h = w / ar; svg.dataset.v = [x, y, w]; svg.setAttribute('viewBox', `${x - w / 2} ${y - h / 2} ${w} ${h}`); };
+  }
   function grow(box) {
     if (box.dataset.grown) return; box.dataset.grown = 1;
-    const svg = box.querySelector('svg'), parts = [...svg.querySelectorAll('path, .cn')];
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.classList.add('done'); return; }
+    const svg = box.querySelector('svg'), parts = [...svg.querySelectorAll('path, .cn')], view = cam(svg);
+    const finish = () => { parts.forEach(p => p.classList.add('on')); view(endAt.x, endAt.y, END); box.classList.remove('growing'); box.classList.add('done'); controls(box); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
     box.classList.add('growing');
-    const WALK = 5200, PULL = 1600, START = 136;          // ms walking the trunk, ms pulling back, first view width
-    const view = (x, y, w) => { const h = w * FULL[3] / FULL[2]; svg.setAttribute('viewBox', `${x - w / 2} ${y - h / 2} ${w} ${h}`); };
+    const r0 = svg.getBoundingClientRect(), START = 44 / .25 * r0.width / Math.max(r0.height, 1);   // first square = a quarter of the box's height
     const t0 = performance.now();
     (function frame(now) {
-      const ms = Math.max(0, now - t0);   // the first frame time can be a hair before t0
+      const ms = Math.max(0, now - t0 - HOLD);              // first: just the one square, held still
       if (ms < WALK) {
         const f = ms / WALK * (trunk.length - 1), i = Math.min(Math.floor(f), trunk.length - 2), k = ease(f - i);
         const a = trunk[i], b = trunk[i + 1];
-        const w = START * Math.pow(9, ms / WALK);            // widens steadily as it climbs
-        view(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, w);
-        const reach = maxD * ms / WALK;                      // how far up the tree has grown
+        view(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, START * Math.pow(END / START, ms / WALK));
+        const reach = maxD * ms / WALK;
         parts.forEach(p => p.classList.toggle('on', +p.dataset.d <= reach + .6));
         return requestAnimationFrame(frame);
       }
-      const k = ease(Math.min((ms - WALK) / PULL, 1)), last = trunk[trunk.length - 1], w0 = START * 9;
-      const cx = FULL[0] + FULL[2] / 2, cy = FULL[1] + FULL[3] / 2;
-      view(last.x + (cx - last.x) * k, last.y + (cy - last.y) * k, w0 + (FULL[2] - w0) * k);
+      const k = ease(Math.min((ms - WALK) / SETTLE, 1));
+      view(last.x + (endAt.x - last.x) * k, last.y + (endAt.y - last.y) * k, END);
       parts.forEach(p => p.classList.add('on'));
       if (k < 1) return requestAnimationFrame(frame);
-      svg.setAttribute('viewBox', FULL.join(' ')); box.classList.remove('growing'); box.classList.add('done');
+      finish();
     })(t0);
   }
+  // drag to pan, buttons to zoom, ALL to see everything
+  function controls(box) {
+    if (box.querySelector('.coalt__zoom')) return;
+    const svg = box.querySelector('svg'), view = cam(svg), v = () => svg.dataset.v.split(',').map(Number);
+    box.insertAdjacentHTML('beforeend', '<p class="coalt__zoom"><button data-z=".7">+</button><button data-z="1.4">−</button><button data-z="all">ALL</button><button data-z="now">NOW</button><span>DRAG TO LOOK AROUND</span></p>');
+    box.querySelector('.coalt__zoom').addEventListener('click', e => { const z = e.target.dataset.z; if (!z) return; const [x, y, w] = v();
+      if (z === 'all') view(FULL[0] + FULL[2] / 2, FULL[1] + FULL[3] / 2, FULL[2]);
+      else if (z === 'now') view(endAt.x, endAt.y, END);
+      else view(x, y, Math.min(Math.max(w * z, 500), FULL[2] * 1.2)); });
+    let drag = null;
+    svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, v: v() }; svg.setPointerCapture(e.pointerId); svg.classList.add('drag'); });
+    svg.addEventListener('pointermove', e => { if (!drag) return; const s = drag.v[2] / svg.getBoundingClientRect().width;
+      view(drag.v[0] - (e.clientX - drag.x) * s, drag.v[1] - (e.clientY - drag.y) * s, drag.v[2]); });
+    svg.addEventListener('pointerup', () => { drag = null; svg.classList.remove('drag'); });
+  }
   window.coalGrow = grow;
-  // start when the tree's panel goes live (hub) or scrolls into view (case page)
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (!e.target.closest('.panel') || e.target.closest('.live'))) grow(e.target); }), { threshold: .35 });
-  new MutationObserver(() => document.querySelectorAll('.coalt:not([data-seen])').forEach(b => { b.dataset.seen = 1; io.observe(b); coalSay(null); }))
+  // start only once the whole tree is on screen, so the first square really is in the middle
+  const whole = b => { const r = b.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); return r.width > 0 && seen >= r.height * .9; };
+  const ready = b => (!b.closest('.panel') || b.closest('.live')) && whole(b);
+  const check = () => document.querySelectorAll('.coalt[data-seen]:not([data-grown])').forEach(b => ready(b) && grow(b));
+  new MutationObserver(() => document.querySelectorAll('.coalt:not([data-seen])').forEach(b => { b.dataset.seen = 1; coalSay(null); }))
     .observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener('transitionend', () => document.querySelectorAll('.live .coalt').forEach(b => { const r = b.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) grow(b); }));
+  ['scroll', 'transitionend', 'resize'].forEach(ev => addEventListener(ev, () => setTimeout(check, 150), { passive: true, capture: true }));
+  setInterval(check, 500);
 })();
