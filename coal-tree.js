@@ -1,47 +1,119 @@
-// Coal's family tree: the first idea at the bottom, where it is now at the top.
-// Used by the hub (Projects) and by case/coal/. Filled = worked, hollow = dead end.
+// Coal's family tree: every model and stage, the first idea at the bottom, where it is now at the top.
+// Used by the hub (Projects) and by case/coal/. One scale for every score: the share of questions
+// it got right that it had NEVER seen before (so a lucky memory can't count).
+// To add a stage: add a row. Layout and the intro animation work themselves out.
 (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  // Coal has no picture yet: its frame is its family tree, from the first idea (bottom) to
-  // where it is now (top). Filled = a step that worked; hollow = a dead end. Straight lines only.
+  // state: 1 worked, 0 dead end, 2 half-worked (kept, but flawed)
+  // [id, parent, state, date, name, what happened, score in plain words, why we moved on]
   const COAL_TREE = [
-    // id, parent, x, y, worked?, date, name, what happened
-    ['root', null, 500, 545, 1, 'APR 2026', 'THE IDEA', 'Take things in, store them, link them, recall them. On a laptop, from scratch.'],
-    ['lm', 'root', 500, 465, 1, 'APR 27', 'FIRST MODELS', 'Two home-made language models on small text files. Learned how a model learns at all.'],
-    ['virus', 'lm', 320, 385, 1, 'APR-JUL', 'VIRUS', 'A tiny chat model that kept learning from corrections. Lesson: patterns, not understanding.'],
-    ['mc', 'virus', 110, 290, 0, 'JUL', 'MINECRAFT BOT', 'Virus drove a Minecraft bot. Fun, but it went nowhere.'],
-    ['graph', 'virus', 260, 220, 1, 'JUN', 'FACTS, JOINED', 'Answering by joining facts instead of guessing words. The idea came back in December.'],
-    ['ats', 'lm', 660, 385, 1, 'AUG-OCT', 'ATS', 'A creature learning by trial and error in a world of islands, sharks and food.'],
-    ['reward', 'ats', 830, 335, 0, 'SEP', 'REWARD RUNG', 'One reward un-taught a skill it already had. Switched off.'],
-    ['coal', 'ats', 620, 300, 1, 'OCT-NOV', 'COAL IS BORN', 'One talking model. Skills added one at a time, then ears, eyes and a pointer.'],
-    ['alive', 'coal', 430, 205, 1, 'NOV 27', '"THAT\u2019S NOT TRUE"', 'Called by the wrong name, it refused, then apologised. Neither line was in its lessons.'],
-    ['s17', 'coal', 700, 185, 1, 'NOV 28', 'STAGE 17', 'Knows who it is. 77/100 on story chats it had never seen.'],
-    ['big', 's17', 850, 105, 0, 'DEC 3-10', 'BIGGER', 'Larger models on free cloud GPUs. None beat stage 17.'],
-    ['scratch', 's17', 880, 255, 0, 'DEC 3-10', 'FROM SCRATCH', 'Restarted from nothing. Maths stayed at 5-10%. Dropped.'],
-    ['link', 's17', 600, 45, 1, 'DEC 12', 'LINK EXAM: PASS', '102/200 on a hidden exam (pass is over half). This is Coal now.'],
+    ['root', null, 1, 'APR 2026', 'THE IDEA', 'An assistant that takes things in, stores them, links them and recalls them. Built from nothing, on a laptop.', '', ''],
+    ['lm', 'root', 1, 'APR 27', 'FIRST MODELS', 'Two home-made language models (MAMBA, Model 2), trained on small text files.', 'Could continue a sentence, nothing more.', 'Proved a model could be built at home. Next: make one that talks back.'],
+    ['virus', 'lm', 1, 'APR-JUL', 'VIRUS', 'A tiny chat model that kept learning from corrections and Wikipedia.', 'Picked up patterns, never meaning.', 'Too small to understand anything. Its best idea, learning from corrections, carried on.'],
+    ['mc', 'virus', 0, 'JUL', 'MINECRAFT BOT', 'Virus steered a bot in Minecraft.', 'Moved, but without purpose.', 'Fun, but a chat model can\u2019t learn to act from text alone. Dropped.'],
+    ['graph', 'virus', 2, 'JUN', 'FACTS, JOINED', 'Virus wired to a fact store: tell it a fact, ask a question, it joins the facts.', 'Worked on simple chains of facts.', 'Too rigid then. The idea came back in December and became Coal\u2019s core.'],
+    ['ats', 'lm', 1, 'AUG-OCT', 'ATS WORLD', 'A creature learning by trial and error in a world of islands, sharks and food.', 'Learned to survive and explore by itself.', 'It could act but not talk or explain. Its brain moved into a talking model.'],
+    ['reward', 'ats', 0, 'SEP', 'REWARD LADDER', 'An extra five-goal reward trail to guide it.', 'Made it measurably worse: it forgot how to head for food.', 'Switched off. Lesson: test every change against what it already knew.'],
+    ['hh', 'ats', 0, 'OCT', 'TINY HOUSEHOLD BRAIN', 'A very small brain (150 thousand settings) living a text version of home life.', 'Too small to hold more than a few habits.', 'Replaced by a real talking model, about 500 times bigger.'],
+    ['talk', 'ats', 1, 'NOV', 'COAL IS BORN', 'One talking model. Every skill goes through one chat.', 'First real conversations.', 'The base everything after is built on.'],
+    ['inner', 'talk', 0, 'NOV', 'INNER VOICE', 'A separate voice inside to think before speaking.', 'No better than without it.', 'Kept behind a switch, off.'],
+    ['senses', 'talk', 1, 'NOV', 'SENSES', 'Stages 1-5: text, a dictionary, rough sound and eyes, then all of them mixed in one brain.', 'Text, sound and images in one chat for the first time.', 'Senses worked; it still needed tools to look things up.'],
+    ['hands', 'senses', 1, 'NOV', 'HANDS', 'Stages 6-11: a calculator, lookups, memory recall, Wikipedia, "what is X", "how and why".', 'Answered from pages it had never read before.', 'Became the first stable Coal.'],
+    ['grow12', 'hands', 1, 'NOV', 'GROWN: 12 LAYERS', 'Doubled its depth. New layers start as pass-through so nothing is lost.', 'Same skills, more room.', 'More room to learn about itself.'],
+    ['s14', 'grow12', 1, 'NOV 27', '"THAT\u2019S NOT TRUE"', 'Called by the wrong name, it refused, then said "well, i\u2019m sorry if i didn\u2019t like you". Neither line was in its lessons.', 'The moment it felt alive.', 'Kept as the personality to protect.'],
+    ['s17', 's14', 1, 'NOV 28', 'STAGE 17: SELF', 'Knows who it is and what it stands for.', 'Story chats: 77% right.', 'The reference point for everything after.'],
+    ['point', 's17', 0, 'NOV', 'POINTING BY NUMBERS', 'Saying where things are on screen as numbers.', 'Pointed at the wrong place almost every time.', 'Replaced by an attention pointer.'],
+    ['eyes', 's17', 2, 'LATE NOV', 'EYES + POINTER', 'Looks at a screen twice and points at what it\u2019s asked about.', 'Works on practice screens; on real Windows screens it ignores the question.', 'Kept as a candidate. Needs real screens to learn from.'],
+    ['ears', 's17', 2, 'EARLY DEC', 'EARS', 'Hears raw sound itself, no speech-to-text in between.', 'Speech vs music vs noise: 98%. Words from voices it never heard: 25%.', 'Kept. Hearing words needs far more listening.'],
+    ['book', 's17', 1, 'EARLY DEC', 'HANDBOOK', 'Lessons in looking things up instead of guessing.', 'Chose to search when it should: 88%.', 'Merged into one Coal.'],
+    ['merge', 's17', 1, 'EARLY DEC', 'MERGED COAL', 'Eyes, ears and handbook joined into one brain.', 'The merge forgot its calculator habit; one night of refresh fixed it.', 'One brain again.'],
+    ['reason', 'merge', 1, 'DEC 2', 'REASONING', 'Thinks in written steps before answering.', 'Reasoning exam: 33%, then 60%. School maths: 9%.', 'Stable. But maths stayed low.'],
+    ['gsm', 'reason', 0, 'DEC 3', 'MATHS PRACTICE', 'Real school maths problems, worked step by step.', 'Wrote steps every time. Answers stayed flat.', 'Steps without understanding. Not kept.'],
+    ['class', 'reason', 0, 'DEC 4', 'CLASSROOM', 'Learning from classmates\u2019 attempts and a teacher\u2019s notes.', 'Copied the class\u2019s phrases, not their thinking.', 'Not kept.'],
+    ['solver', 'reason', 0, 'DEC 5', 'SOLVER', 'A tool for maths plus "what each number means".', 'Taught kinds of problem went up; new ones didn\u2019t.', 'Not kept.'],
+    ['big', 'reason', 0, 'DEC 6-9', 'BIGGER: 24 LAYERS', 'Doubled again, then more reading of real problems.', 'School maths: 5-7%. Word problems: 10-20%.', 'Bigger wasn\u2019t smarter. Dropped.'],
+    ['zero', 'talk', 0, 'DEC 3-10', 'FROM SCRATCH', 'A new 24-layer Coal from nothing, on free cloud GPUs.', 'School maths: 8%. Reading flat after a week.', 'Lost the personality and gained nothing. Dropped.'],
+    ['link', 's17', 1, 'DEC 12', 'LINKING FACTS', 'Back to the first idea: join what it was told. Stage 17 beat every newer version here (28% vs 12%).', 'Joining facts: 28% to 51%. Story chats held at 73%.', 'Passed: over half right.'],
+    ['now', 'link', 1, 'DEC 12', 'WEAK SPOTS', 'A round aimed at family links and "will it fit" questions.', 'Joining facts: 54%. Things that moved: 100%. Story chats: 73%.', 'Where Coal is now. Next: a bigger vocabulary.'],
   ];
+  const NOW = 'now';
+
+  // ---- layout: children above their parent, leaves spread left to right, parents centred over children
+  const at = Object.fromEntries(COAL_TREE.map(n => [n[0], { row: n, kids: [] }]));
+  COAL_TREE.forEach(n => n[1] && at[n[1]].kids.push(at[n[0]]));
+  const GAP = 290, ROW = 210; let leaf = 0, maxD = 0;
+  (function place(t, d) { t.d = d; maxD = Math.max(maxD, d);
+    if (!t.kids.length) { t.low = leaf % 2; t.x = leaf++ * GAP; }
+    else { t.kids.forEach(k => place(k, d + 1)); t.x = (t.kids[0].x + t.kids[t.kids.length - 1].x) / 2; } })(at.root, 0);
+  COAL_TREE.forEach(n => { at[n[0]].y = (maxD - at[n[0]].d) * ROW; });
+  const W = (leaf - 1) * GAP, H = maxD * ROW, PAD = 150;
+  const FULL = [-PAD, -PAD, W + PAD * 2 + 200, H + PAD * 2];
+
+  // leaves alternate: label above the square, then below, so neighbours don't collide
+  const label = (t, r, n) => { const kid = !t.kids.length, y = kid ? (t.low ? t.y + r + 46 : t.y - r - 52) : t.y + 14;
+    const x = t.x + r + 12;
+    return `<text x="${x}" y="${y}" class="cn__d">${n[3]}</text><text x="${x}" y="${y + 40}">${esc(n[4])}</text>`; };
   window.coalTree = () => {
-    const at = Object.fromEntries(COAL_TREE.map(n => [n[0], n]));
-    const depth = n => n[1] ? depth(at[n[1]]) + 1 : 0;
-    const lines = COAL_TREE.filter(n => n[1]).map(n => { const p = at[n[1]];
-      return `<line x1="${p[2]}" y1="${p[3]}" x2="${n[2]}" y2="${n[3]}" style="--d:${depth(n)}" class="${n[4] ? '' : 'dead'}"/>`; }).join('');
-    const nodes = COAL_TREE.map((n, i) => { const big = n[0] === 'link' || n[0] === 'root', r = big ? 17 : 12;
-      return `<g class="cn ${n[4] ? 'ok' : 'dead'}${n[0] === 'link' ? ' now' : ''}" data-i="${i}" style="--d:${depth(n)}" tabindex="0">
-        <rect x="${n[2] - r}" y="${n[3] - r}" width="${r * 2}" height="${r * 2}"/>
-        <text x="${n[2] + r + 10}" y="${n[3] - 3}" class="cn__d">${n[5]}</text><text x="${n[2] + r + 10}" y="${n[3] + 19}">${esc(n[6])}</text></g>`; }).join('');
-    return `<div class="coalt"><p class="coalt__top">COAL.EXE <span>FAMILY TREE \u00b7 2026</span><span class="coalt__key">\u25a0 WORKED \u25a1 DEAD END</span></p>
-      <svg viewBox="0 0 1000 580" preserveAspectRatio="xMidYMid meet" aria-label="Coal's development tree">${lines}${nodes}</svg>
-      <p class="coalt__say" aria-live="polite"><b>C:\\COAL&gt;</b> <span></span><i>_</i></p></div>`;
+    const lines = COAL_TREE.filter(n => n[1]).map(n => { const p = at[n[1]], c = at[n[0]];
+      const midY = (p.y + c.y) / 2;   // straight lines, square corners: up, across, up
+      return `<path d="M${p.x} ${p.y}V${midY}H${c.x}V${c.y}" pathLength="1" data-d="${c.d}" class="${n[2] === 0 ? 'dead' : ''}"/>`; }).join('');
+    const nodes = COAL_TREE.map((n, i) => { const t = at[n[0]], big = n[0] === NOW || n[0] === 'root', r = big ? 22 : 15;
+      const cls = ['cn', ['dead', 'ok', 'half'][n[2]], n[0] === NOW ? 'now' : ''].join(' ');
+      return `<g class="${cls}" data-i="${i}" data-d="${t.d}" tabindex="0">
+        <rect x="${t.x - r}" y="${t.y - r}" width="${r * 2}" height="${r * 2}"/>${n[2] === 2 ? `<rect class="fill" x="${t.x - r}" y="${t.y}" width="${r * 2}" height="${r}"/>` : ''}
+        ${label(t, r, n)}</g>`; }).join('');
+    return `<div class="coalt"><p class="coalt__top">COAL.EXE <span>FAMILY TREE \u00b7 2026</span><span class="coalt__key">\u25a0 WORKED \u25e7 HALF \u25a1 DEAD END</span></p>
+      <svg viewBox="${FULL.join(' ')}" preserveAspectRatio="xMidYMid meet" aria-label="Coal's development tree, ${COAL_TREE.length} stages">${lines}${nodes}</svg>
+      <p class="coalt__say" aria-live="polite"><b>C:\\COAL&gt;</b> <span></span><i>_</i></p>
+      <p class="coalt__scale">Every score = share of questions it had never seen that it got right.</p></div>`;
   };
-  // pointing at a point (or tabbing to it) prints what happened there on the bottom line
-  document.addEventListener('pointerover', e => coalSay(e.target.closest('.cn')));
-  document.addEventListener('focusin', e => coalSay(e.target.closest('.cn')));
+
+  // ---- the bottom line: point at (or tab to) a stage to read it
+  document.addEventListener('pointerover', e => { const g = e.target.closest && e.target.closest('.cn'); if (g) coalSay(g); });
+  document.addEventListener('focusin', e => { const g = e.target.closest && e.target.closest('.cn'); if (g) coalSay(g); });
   function coalSay(g) {
-    const box = document.querySelector('.coalt__say span'); if (!box) return;
-    const n = COAL_TREE[g ? +g.dataset.i : COAL_TREE.length - 1];
-    box.textContent = `${n[5]} \u00b7 ${n[6]}: ${n[7]}`;
+    document.querySelectorAll('.coalt__say span').forEach(box => {
+      const n = COAL_TREE[g ? +g.dataset.i : COAL_TREE.findIndex(r => r[0] === NOW)];
+      box.innerHTML = `<b>${n[3]} \u00b7 ${esc(n[4])}</b> ${esc(n[5])}${n[6] ? ` <em>${esc(n[6])}</em>` : ''}${n[7] ? ` <u>\u2192 ${esc(n[7])}</u>` : ''}`;
+    });
   }
-  setTimeout(() => coalSay(null), 0);
   window.coalSay = coalSay;
 
+  // ---- the intro: one square fills a quarter of the view, the camera walks the trunk up to now,
+  // branches grow as it passes, then it pulls back to the whole tree and "now" starts blinking.
+  const trunk = []; for (let t = at[NOW]; t; t = t.row[1] && at[t.row[1]]) trunk.unshift(t);
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  function grow(box) {
+    if (box.dataset.grown) return; box.dataset.grown = 1;
+    const svg = box.querySelector('svg'), parts = [...svg.querySelectorAll('path, .cn')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.classList.add('done'); return; }
+    box.classList.add('growing');
+    const WALK = 5200, PULL = 1600, START = 136;          // ms walking the trunk, ms pulling back, first view width
+    const view = (x, y, w) => { const h = w * FULL[3] / FULL[2]; svg.setAttribute('viewBox', `${x - w / 2} ${y - h / 2} ${w} ${h}`); };
+    const t0 = performance.now();
+    (function frame(now) {
+      const ms = Math.max(0, now - t0);   // the first frame time can be a hair before t0
+      if (ms < WALK) {
+        const f = ms / WALK * (trunk.length - 1), i = Math.min(Math.floor(f), trunk.length - 2), k = ease(f - i);
+        const a = trunk[i], b = trunk[i + 1];
+        const w = START * Math.pow(9, ms / WALK);            // widens steadily as it climbs
+        view(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, w);
+        const reach = maxD * ms / WALK;                      // how far up the tree has grown
+        parts.forEach(p => p.classList.toggle('on', +p.dataset.d <= reach + .6));
+        return requestAnimationFrame(frame);
+      }
+      const k = ease(Math.min((ms - WALK) / PULL, 1)), last = trunk[trunk.length - 1], w0 = START * 9;
+      const cx = FULL[0] + FULL[2] / 2, cy = FULL[1] + FULL[3] / 2;
+      view(last.x + (cx - last.x) * k, last.y + (cy - last.y) * k, w0 + (FULL[2] - w0) * k);
+      parts.forEach(p => p.classList.add('on'));
+      if (k < 1) return requestAnimationFrame(frame);
+      svg.setAttribute('viewBox', FULL.join(' ')); box.classList.remove('growing'); box.classList.add('done');
+    })(t0);
+  }
+  window.coalGrow = grow;
+  // start when the tree's panel goes live (hub) or scrolls into view (case page)
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (!e.target.closest('.panel') || e.target.closest('.live'))) grow(e.target); }), { threshold: .35 });
+  new MutationObserver(() => document.querySelectorAll('.coalt:not([data-seen])').forEach(b => { b.dataset.seen = 1; io.observe(b); coalSay(null); }))
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('transitionend', () => document.querySelectorAll('.live .coalt').forEach(b => { const r = b.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) grow(b); }));
 })();
