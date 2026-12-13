@@ -27,6 +27,7 @@ a { color: inherit; text-decoration: none; }
     transform-origin: calc(50% - var(--d, 0) * 50%) 50%; }
 }
 .panel { position: relative; overflow: visible; }
+.panel.door { z-index: 2; }  /* its corner art stays above the next panel's giant word */
 [data-depth] { will-change: translate; }
 .sign { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 @media (max-width: 799px) { .sign { display: none; } }
