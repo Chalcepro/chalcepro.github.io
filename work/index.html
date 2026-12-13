@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chalcedony Sokomba · Landing page designer</title>
+<meta name="description" content="I design landing pages for founders launching a new app or product: a first screen that explains it in seconds and looks premium enough to trust.">
+<meta property="og:title" content="Chalcedony Sokomba · Landing page designer">
+<meta property="og:description" content="Landing pages that explain your product in seconds.">
+<meta property="og:image" content="https://chalcepro.github.io/work/brim.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<style>
+/* The hire-me page. Monochrome like the portrait: warm grey paper, near-black type, sharp
+   edges. The work brings the colour; the only accent is the orange on "Send a brief". */
+:root { --paper: #e6e3de; --ink: #141414; --soft: #5f5b55; --line: #c9c4bc; --o: #ff6a00;
+  --display: "Anton", Impact, sans-serif; --body: "Archivo", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 5vw; }
+
+.top { display: flex; align-items: center; gap: 2rem; padding: 1.4rem 5vw; max-width: 1200px; margin: 0 auto; }
+.top b { font: 400 1.3rem var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.top nav { margin-left: auto; display: flex; gap: 1.6rem; font-weight: 600; font-size: .92rem; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+.btn { display: inline-block; padding: .9rem 1.4rem; font: 700 .9rem var(--body); letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; border: 2px solid var(--ink); cursor: pointer; background: none; color: var(--ink); }
+.btn--go { background: var(--o); border-color: var(--o); color: var(--ink); }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* hero: words left, portrait right, both full height of the first screen */
+.hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 4vw; align-items: center; min-height: calc(100vh - 5rem); padding-bottom: 4vh; }
+.eyebrow { margin: 0 0 1.2rem; font: 600 .8rem var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+h1 { margin: 0; font: 400 clamp(2.6rem, min(5.6vw, 11vh), 6.4rem)/.92 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+.lead { max-width: 50ch; margin: 1.2rem 0 1.6rem; font-size: 1.08rem; color: #2b2925; }
+.cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+.me { position: relative; align-self: stretch; min-height: 60vh; max-height: calc(100vh - 7rem); }
+.me img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.me figcaption { position: absolute; left: 0; bottom: -1.8rem; font: 600 .72rem var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+
+section { padding: 14vh 0 0; }
+h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display); text-transform: uppercase; }
+.sub { margin: 0 0 3rem; color: var(--soft); max-width: 60ch; }
+
+/* work: one big, three smaller */
+.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 2rem; }
+.job { text-decoration: none; display: block; }
+.job:first-child { grid-column: 1 / -1; }
+.job__pic { overflow: hidden; border: 1px solid var(--line); background: #d8d4cd; }
+.job__pic img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.job:first-child .job__pic img { aspect-ratio: 21/9; object-position: center; }
+.job:hover .job__pic img { transform: scale(1.03); }
+.job h3 { margin: 1rem 0 .2rem; font: 400 1.7rem var(--display); text-transform: uppercase; }
+.job p { margin: 0; color: var(--soft); font-size: .97rem; }
+.job .tag { display: inline-block; margin-top: .6rem; font: 600 .72rem var(--body); letter-spacing: .16em; text-transform: uppercase; border-bottom: 2px solid var(--o); }
+
+/* how it works: three numbered rules */
+.how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.how li { padding: 1.6rem 1.6rem 1.6rem 0; }
+.how li + li { padding-left: 1.6rem; border-left: 1px solid var(--line); }
+.how b { display: block; font: 400 3rem/1 var(--display); }
+.how h3 { margin: .6rem 0 .3rem; font: 700 1rem var(--body); text-transform: uppercase; letter-spacing: .04em; }
+.how p { margin: 0; color: var(--soft); font-size: .95rem; }
+
+/* the brief: opens the visitor's own email, already filled in */
+.brief { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; max-width: 900px; }
+.brief label { display: grid; gap: .35rem; font: 600 .78rem var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.brief .wide { grid-column: 1 / -1; }
+.brief input, .brief textarea, .brief select { font: 400 1rem var(--body); color: var(--ink); background: #f1efeb; border: 1px solid var(--line);
+  border-bottom: 2px solid var(--ink); padding: .75rem .8rem; border-radius: 0; }
+.brief textarea { min-height: 8rem; resize: vertical; }
+.brief input:focus, .brief textarea:focus, .brief select:focus { outline: none; border-bottom-color: var(--o); background: #fff; }
+.brief small { color: var(--soft); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.note { grid-column: 1 / -1; margin: 0; color: var(--soft); font-size: .92rem; }
+
+.foot { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; margin-top: 16vh; padding: 2.4rem 5vw; border-top: 2px solid var(--ink);
+  max-width: 1200px; margin-left: auto; margin-right: auto; font-weight: 600; }
+.foot span { margin-left: auto; color: var(--soft); font-weight: 400; }
+
+@media (max-width: 820px) {
+  .top nav a:not(.keep) { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 2vh; }
+  .me { min-height: 44vh; order: -1; margin-bottom: 0; }
+  .me figcaption { display: none; }
+  .work, .how, .brief { grid-template-columns: 1fr; }
+  .how li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .foot span { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>Chalcedony Sokomba</b>
+  <nav><a href="#work">Work</a><a href="#how">How it works</a><a href="../">Gallery</a><a class="keep" href="#brief">Send a brief</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Landing page designer · Abuja, Nigeria</p>
+      <h1>Landing pages that explain your product in seconds.</h1>
+      <p class="lead">I help founders launching a new app or product fix landing pages that lose visitors before they understand what the product does. I design the first screen people see so it explains the product fast, and looks premium enough to trust.</p>
+      <div class="cta"><a class="btn btn--go" href="#brief">Send a brief</a><a class="btn" href="#work">See the work</a></div>
+    </div>
+    <figure class="me" style="margin:0"><img src="me.webp" alt="Chalcedony Sokomba, black-and-white portrait." width="900" height="1352"><figcaption>Chalcedony Sokomba</figcaption></figure>
+  </div>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <p class="sub">First screens for products that need to be understood fast.</p>
+    <div class="work">
+      <a class="job" href="../case/brim/">
+        <div class="job__pic"><img src="brim.webp" alt="Brim's landing page: the word Brim, 'Know who paid for water', and water along the bottom." loading="lazy"></div>
+        <h3>Brim</h3><p>A water-billing app for communities that share one borehole. The landing page says what it does in four words, then gets out of the way.</p>
+        <span class="tag">Read the case study</span>
+      </a>
+      <a class="job" href="../portfolio/#pentacon">
+        <div class="job__pic"><img src="pentacon.webp" alt="PentaCon, a security-audit landing page." loading="lazy"></div>
+        <h3>PentaCon</h3><p>A security-audit landing page, in light and dark.</p><span class="tag">View</span>
+      </a>
+      <a class="job" href="../portfolio/#voltrun">
+        <div class="job__pic"><img src="voltrun.webp" alt="Volt Run, a running-gear site." loading="lazy"></div>
+        <h3>Volt Run</h3><p>Speed is biological: a running-gear site, walked through.</p><span class="tag">View</span>
+      </a>
+      <a class="job" href="../portfolio/#everyflaw">
+        <div class="job__pic"><img src="everyflaw.webp" alt="Every Flaw, Seen., a landing page on desktop." loading="lazy"></div>
+        <h3>Every Flaw, Seen.</h3><p>Built from a design challenge's own brief, desktop and mobile.</p><span class="tag">View</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Simple, and the same for everyone.</p>
+    <ol class="how">
+      <li><b>01</b><h3>Send a brief</h3><p>What the product is, who it is for, and when you need it. The form below takes two minutes.</p></li>
+      <li><b>02</b><h3>Get a fixed quote</h3><p>I read every brief and reply with one fixed price within 24 hours. Quotes are final, so there is no back and forth.</p></li>
+      <li><b>03</b><h3>Design starts</h3><p>Work begins after 50% payment. Anything outside the agreed scope is quoted separately.</p></li>
+    </ol>
+  </section>
+
+  <section id="brief">
+    <h2>Send a brief</h2>
+    <p class="sub">This opens your email with everything filled in. Nothing is sent until you press send there.</p>
+    <form class="brief" id="briefForm">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="wide">The product<small>What is it, in one or two lines?</small><textarea name="product" required></textarea></label>
+      <label>Who is it for?<input name="audience"></label>
+      <label>What do you need?<select name="need"><option>A new landing page</option><option>Redesign of an existing page</option><option>Just the first screen (hero)</option><option>Not sure yet</option></select></label>
+      <label>Deadline<input name="deadline" placeholder="e.g. end of January"></label>
+      <label>Budget <small>(optional)</small><input name="budget"></label>
+      <label class="wide">Links <small>(current site, references you like)</small><input name="links"></label>
+      <p class="note">I'll reply with a fixed quote within 24 hours. If you need it faster than that, I'm probably not the right fit.</p>
+      <div class="wide"><button class="btn btn--go" type="submit">Open my email to send</button></div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="mailto:chalceswork@gmail.com">chalceswork@gmail.com</a>
+  <a href="https://www.linkedin.com/in/chalcedony-somomba-715802374" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="../">Gallery</a>
+  <a href="../chalcedony_cv.html">CV</a>
+  <span>© Chalcedony Sokomba</span>
+</footer>
+
+<script>
+// the brief opens the visitor's own email app, filled in; nothing is sent from this page
+document.getElementById('briefForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), g = k => (f.get(k) || '').trim() || '-';
+  const body = [`Name: ${g('name')}`, `Email: ${g('email')}`, '', `Product: ${g('product')}`, `For: ${g('audience')}`,
+    `Need: ${g('need')}`, `Deadline: ${g('deadline')}`, `Budget: ${g('budget')}`, `Links: ${g('links')}`].join('\n');
+  location.href = 'mailto:chalceswork@gmail.com?subject=' + encodeURIComponent('Landing page brief: ' + g('name')) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
