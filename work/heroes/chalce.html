@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHALCE: hero, animated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage.css">
+<style>
+body { background: #0a0a0a; }
+.stage { background: #0a0a0a; color: #fff; font-family: 'Bodoni Moda', serif; }
+.logo { position: absolute; left: 85px; top: 35px; width: 90px; height: 85px; background: url(ch-logo.webp) 0 0/100% 100%; animation: fade 1.2s 2.2s both; }
+nav a { position: absolute; top: 62px; font-size: 22px; letter-spacing: .01em; animation: drop .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(2.3s + var(--i) * 90ms); }
+.tag { position: absolute; left: 0; right: 0; top: 213px; text-align: center; font-size: 21px; letter-spacing: .02em; animation: track 1.6s 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.title { position: absolute; left: 0; right: 0; top: 248px; text-align: center; font-size: 318px; line-height: 1; font-weight: 400; letter-spacing: -.005em; }
+.title span { display: inline-block; animation: letter 1.4s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.5s + var(--i) * 90ms); }
+.ring { position: absolute; left: 250px; top: 400px; width: 900px; height: 509px; background: url(ch-ring.webp) 0 0/100% 100%; transform-origin: 50% 100%; animation: ring 2.2s cubic-bezier(.16,1,.3,1) both; }
+.glint { position: absolute; width: 34px; height: 34px; translate: -50% -50%; background:
+  radial-gradient(circle, #fff 0 8%, transparent 30%), linear-gradient(90deg, transparent 48%, #fff 50%, transparent 52%), linear-gradient(0deg, transparent 48%, #fff 50%, transparent 52%);
+  mix-blend-mode: screen; filter: drop-shadow(0 0 6px #b8ffcf); opacity: 0; animation: glint 5s ease-in-out infinite; animation-delay: var(--d); }
+.btn { position: absolute; left: 1085px; top: 640px; width: 220px; height: 70px; background: #fff; color: #111; display: grid; place-items: center; font-size: 22px; clip-path: inset(0 100% 0 0); animation: wipe 1s 2.8s cubic-bezier(.7,0,.2,1) both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes track { from { opacity: 0; letter-spacing: .5em; } }
+@keyframes letter { from { opacity: 0; transform: translateY(18%) scaleY(1.25); filter: blur(14px); } }
+@keyframes ring { from { transform: translateY(70%) rotate(-4deg) scale(.9); filter: brightness(.3); } }
+@keyframes glint { 0%, 100% { opacity: 0; scale: .2 .2; rotate: 0deg; } 8% { opacity: 1; scale: 1 1; rotate: 45deg; } 16% { opacity: 0; scale: .2 .2; rotate: 90deg; } }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+</style></head>
+<body><div class="stage" id="stage">
+  <div class="logo"></div>
+  <nav><a style="left:450px;--i:0">HOME</a><a style="left:679px;--i:1">CLASSIRE</a><a style="left:949px;--i:2">ORIGINS</a><a style="left:1202px;--i:3">GALLERY</a></nav>
+  <p class="tag">WHERE DESIGNS BECOME LUXURIOUS</p>
+  <h1 class="title" id="title">CHALCE</h1>
+  <div class="ring"></div>
+  <i class="glint" style="left:560px;top:600px;--d:3.2s"></i><i class="glint" style="left:842px;top:560px;--d:4.6s"></i><i class="glint" style="left:700px;top:760px;--d:6s"></i>
+  <a class="btn">EXPLORE</a>
+</div>
+<script src="stage.js"></script>
+<script>splitLetters(document.getElementById('title'));</script>
+</body></html>

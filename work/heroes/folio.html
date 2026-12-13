@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Click: hero, animated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage.css">
+<style>
+body { background: #111; }
+.stage { background: #0c0c0c; }
+/* the picture arrives in two halves, split along its own diagonal */
+.half { position: absolute; inset: 0; background: url(f-plate.webp) 0 0/100% 100%; animation: 1.4s cubic-bezier(.16,1,.3,1) both; }
+.top { clip-path: polygon(0 0, 100% 0, 100% 32.7%, 0 66.9%); animation-name: inL; }
+.bot { clip-path: polygon(0 66.9%, 100% 32.7%, 100% 100%, 0 100%); animation-name: inR; animation-delay: .15s; }
+@keyframes inL { from { transform: translate(-18%, 9%); opacity: 0; } }
+@keyframes inR { from { transform: translate(18%, -9%); opacity: 0; } }
+.name { position: absolute; left: 88px; top: 78px; font: 100 48.5px/46px 'JetBrains Mono', monospace; color: #e9e9e9; white-space: pre; }
+.name span { opacity: 0; animation: type 1ms both; animation-delay: calc(1.5s + var(--i) * 45ms); }
+@keyframes type { to { opacity: 1; } }
+.caret { display: inline-block; width: .55em; height: .08em; background: #e9e9e9; vertical-align: -.1em; animation: blink .8s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.icons { position: absolute; left: 80px; top: 786px; width: 185px; height: 50px; background: url(f-icons.webp) 0 0/100% 100%; animation: pop .7s 2.9s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(20px); } }
+/* a slow light passing over the lower plane, so CLICK catches the eye */
+.shine { position: absolute; inset: 0; clip-path: polygon(0 66.9%, 100% 32.7%, 100% 100%, 0 100%); background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%) 0 0/300% 100%; mix-blend-mode: screen; animation: shine 4.5s 3.2s ease-in-out infinite; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+</style></head>
+<body><div class="stage" id="stage">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="shine"></div>
+  <div class="name" id="name">Chalcedony
+Sokomba
+Ariel</div>
+  <div class="icons"></div>
+</div>
+<script src="stage.js"></script>
+<script>
+const n = document.getElementById('name');
+n.innerHTML = [...n.textContent].map((c, i) => c === '\n' ? '\n' : `<span style="--i:${i}">${c}</span>`).join('') + '<i class="caret"></i>';
+</script>
+</body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hardsurface: hero, animated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage.css">
+<style>
+body { background: #07070a; }
+.plate { position: absolute; inset: 0; background: url(hs-plate.webp) center/100% 100%; transform-origin: 50% 60%; animation: rise 2.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { transform: translateY(9%) scale(1.12); filter: brightness(.2); } to { transform: none; filter: none; } }
+.flare { position: absolute; left: 50%; top: 54.5%; width: 60%; height: 22%; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,240,215,.45) 40%, transparent 75%);
+  mix-blend-mode: screen; animation: flare 2.6s .5s both, breathe 4s 3.1s ease-in-out infinite alternate; }
+@keyframes flare { 0% { opacity: 0; scale: .2 1; } 60% { opacity: 1; scale: 1.3 1.1; } 100% { opacity: .55; scale: 1; } }
+@keyframes breathe { to { opacity: .8; scale: 1.08 1.04; } }
+.title { position: absolute; left: 0; right: 0; top: 205px; text-align: center; font: 600 160px/1 'Barlow Semi Condensed', sans-serif; letter-spacing: .06em; color: #fff; padding-left: .07em; }
+.title span { display: inline-block; animation: letter 1.1s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(1s + var(--i) * 55ms); }
+@keyframes letter { from { opacity: 0; transform: translateY(40%); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+nav { position: absolute; left: 0; right: 0; top: 79px; display: flex; justify-content: center; gap: 0; font: 700 15px 'JetBrains Mono', monospace; color: #fff; letter-spacing: .03em; }
+nav a { position: absolute; top: 0; padding: 9px 17px; border: 1.5px solid transparent; border-radius: 20px; animation: drop .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(2s + var(--i) * 80ms); }
+nav a.on { border-color: #fff; }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
+.logo { position: absolute; left: 650px; top: 56px; width: 80px; height: 80px; border-radius: 50%; animation: spin 1.4s 1.8s cubic-bezier(.2,.8,.2,1) both; background: url(hs-plate.webp) -650px -56px / 1400px 909px; }
+@keyframes spin { from { transform: rotate(-180deg) scale(0); } }
+footer { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; background: #0c0c0e; display: flex; align-items: center; justify-content: space-between; padding: 0 29px; font: 700 14px 'JetBrains Mono', monospace; color: #fff; animation: fade 1s 2.6s both; }
+@keyframes fade { from { opacity: 0; } }
+.stars i { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: tw 3s ease-in-out infinite alternate; }
+@keyframes tw { from { opacity: .1; } to { opacity: 1; } }
+</style></head>
+<body><div class="stage" id="stage">
+  <div class="plate"></div>
+  <div class="stars" id="stars"></div>
+  <div class="flare"></div>
+  <div class="logo"></div>
+  <nav>
+    <a class="on" style="left:243px;--i:0">HOME</a><a style="left:351px;--i:1">EXPLORE</a><a style="left:473px;--i:2">CAREER</a>
+    <a style="left:822px;--i:3">COMMUNITY</a><a style="left:962px;--i:4">PROFILE</a><a style="left:1094px;--i:5">FAQs</a>
+  </nav>
+  <h1 class="title" id="title">HARDSURFACE</h1>
+  <footer><span>CAREER</span><span>- © COPYRIGHT RESERVED -</span><span>TESTIMONIALS</span></footer>
+</div>
+<script src="stage.js"></script>
+<script>
+splitLetters(document.getElementById('title'));
+const st = document.getElementById('stars');
+for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*45}%;animation-delay:${-Math.random()*3}s;animation-duration:${2+Math.random()*3}s`; st.appendChild(s); }
+</script>
+</body></html>

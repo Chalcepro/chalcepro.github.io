@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yale School of Art: hero, animated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage.css">
+<style>
+body { background: #fedc98; }
+.stage { background: #fedc98; font-family: 'Archivo', sans-serif; color: #000; }
+.plate { position: absolute; inset: 0; background: url(y-plate.webp) 0 0/1400px 919px; }
+.panel { position: absolute; left: 47px; top: 258px; width: 1308px; height: 552px; background: url(y-panel.webp) 0 0/100% 100%; animation: open 1.3s .9s cubic-bezier(.7,0,.2,1) both; }
+@keyframes open { from { clip-path: inset(50% 50% 50% 50%); } to { clip-path: inset(0 0 0 0); } }
+.hl { position: absolute; left: 47px; top: 45px; width: 856px; height: 93px; background: #ffff00; transform-origin: left; animation: sweep .9s .15s cubic-bezier(.7,0,.2,1) both; }
+@keyframes sweep { from { transform: scaleX(0); } }
+.t { position: absolute; left: 44px; font-weight: 800; font-size: 118px; line-height: 1; letter-spacing: -.025em; white-space: nowrap; }
+.t1 { top: 30px; } .t2 { top: 138px; }
+.t span { display: inline-block; animation: drop .7s cubic-bezier(.2,1.5,.4,1) both; animation-delay: calc(.35s + var(--i) * 45ms); }
+.t2 span { animation-delay: calc(.85s + var(--i) * 45ms); }
+@keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(-8deg); } }
+.navb { position: absolute; top: 193px; animation: pop .6s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(1.6s + var(--i) * 90ms); }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.8); } }
+.copy { position: absolute; left: 213px; top: 360px; width: 973px; font-size: 33px; line-height: 34.5px; word-spacing: .05em; text-align: justify; text-align-last: left; }
+.copy span { display: inline-block; white-space: pre; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(2.1s + var(--i) * 40ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.btn { position: absolute; left: 555px; top: 493px; width: 295px; animation: pop .7s 2.9s cubic-bezier(.2,1.6,.4,1) both; }
+.ed { position: absolute; left: 1145px; top: 838px; width: 215px; animation: pop .7s 3.2s cubic-bezier(.2,1.6,.4,1) both; }
+</style></head>
+<body><div class="stage" id="stage">
+  <div class="plate"></div>
+  <div class="panel"></div>
+  <div class="hl"></div>
+  <div class="t t1" id="t1">YALE SCHOOL</div>
+  <div class="t t2" id="t2">OF ART</div>
+  <img class="navb" src="y-home.webp" style="left:750px;width:148px;--i:0" alt=""><img class="navb" src="y-about.webp" style="left:914px;width:100px;--i:1" alt=""><img class="navb" src="y-gallery.webp" style="left:1017px;width:109px;--i:2" alt=""><img class="navb" src="y-apply.webp" style="left:1128px;width:96px;--i:3" alt=""><img class="navb" src="y-more.webp" style="left:1227px;width:131px;--i:4" alt="">
+  <p class="copy" id="copy">A graduate school for Graphic Design, Painting, Photography, and Sculpture. This site is a living wiki — built and edited by the community itself</p>
+  <img class="btn" src="y-edit.webp" alt="">
+  <img class="ed" src="y-editor.webp" alt="">
+</div>
+<script src="stage.js"></script>
+<script>
+splitLetters(document.getElementById('t1')); splitLetters(document.getElementById('t2'));
+const c = document.getElementById('copy');
+c.innerHTML = c.textContent.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
+</script>
+</body></html>
