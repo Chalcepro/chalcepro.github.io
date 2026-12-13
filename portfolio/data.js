@@ -416,7 +416,7 @@ const PROJECTS = [
   "title": "Hardsurface",
   "cat": "Web Design",
   "line": "A place to build 3D models and show them online.",
-  "story": "Made for my lecturer: a space where people design their 3D models and anyone can view them online. We planned to build it together but went our separate ways, so only the front page exists. The wooden planet is a Blender model of mine; the space, the light beam and the glare were put together in Figma.",
+  "story": "Made for my lecturer: a space where people design their 3D models and anyone can view them online. We planned to build it together but went our separate ways, so only the front page exists. The wooden 3D object is a Blender render of mine; the space, the light beam and the glare were put together in Figma.",
   "tools": "Figma, Blender",
   "year": 2025,
   "link": "",
@@ -439,7 +439,7 @@ const PROJECTS = [
  },
  {
   "id": "folio",
-  "title": "Portfolio, Click",
+  "title": "Portfolio Click",
   "cat": "Web Design",
   "line": "An attempt at a more dynamic portfolio.",
   "story": "Designed in Figma, with the hollow black face made in Blender. No reference, straight from my head. It got too complex for me at the time, so it stopped here.",
