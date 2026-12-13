@@ -245,6 +245,32 @@ const PROJECTS = [
   ]
  },
  {
+  "id": "arena",
+  "title": "Arena",
+  "cat": "Character",
+  "line": "Character designs for a game idea: not a game yet.",
+  "story": "Arena is an idea for a game, and these are the first designs for it: a blue fighter with glowing yellow seams, and a pair in black and red. Made in Blender in a flat, cel-shaded look. There's nothing to play yet, so for now it's just the characters.",
+  "tools": "Blender",
+  "year": 2026,
+  "link": "",
+  "items": [
+   {
+    "src": "assets/img/arena-blue.jpg",
+    "thumb": "assets/thumbs/arena-blue.jpg",
+    "type": "image",
+    "w": 1920,
+    "h": 1920
+   },
+   {
+    "src": "assets/img/arena-duo.jpg",
+    "thumb": "assets/thumbs/arena-duo.jpg",
+    "type": "image",
+    "w": 1690,
+    "h": 1920
+   }
+  ]
+ },
+ {
   "id": "night",
   "title": "Night Run",
   "cat": "Illustration",
