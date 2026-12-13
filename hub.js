@@ -17,7 +17,7 @@ const HUB = [
   { id: "reycast", title: "Reycast", kind: "Face tracking",
     line: "Webcam face tracking onto a 3D model, fully offline.", href: "", img: "" },
   { id: "coal", title: "Coal", kind: "AI model",
-    line: "A home-made AI that runs on the laptop: it takes things in, stores them, links them and recalls them. Every attempt, the failures too, on one timeline.",
+    line: "A self-made assistant, still in development, intended to see images, hear, and adapt to the person it lives with. Every attempt, the failures too, on one tree.",
     href: "case/coal/", img: "", color: "#e07a3a", cta: "See the timeline" },
 ];
 

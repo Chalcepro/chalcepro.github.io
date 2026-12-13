@@ -3,98 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coal: a home-made AI, attempt by attempt · Chalcedony Sokomba</title>
-<meta name="description" content="Coal is a small AI built from scratch that runs on a laptop. The idea, every attempt (the failures too), and where it stands now.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../case.css?v=2">
-<style>:root { --tint: #e07a3a; --tint2: #6b3216; }
-.steps li small { display: block; color: var(--tint); font: 600 .72rem var(--body); letter-spacing: .18em; text-transform: uppercase; margin-bottom: .2rem; }
-.steps .fail b::after { content: " · didn't work"; color: var(--soft); font-weight: 400; }</style>
+<title>Coal: a self-made assistant, attempt by attempt · Chalcedony Sokomba</title>
+<meta name="description" content="Coal is a self-made AI assistant, still in development, intended to see, hear and adapt to the person it lives with. Every attempt, the failures too.">
+<link rel="stylesheet" href="../../coal-tree.css?v=1">
+<style>
+/* Coal's page: an old-PC screen with a modern finish. One sharp orange, monospace, hard
+   edges, no curves, no glow, no gradients. Every section is a window with a title bar. */
+:root { --o: #ff6a00; --ink: #e8e2da; --soft: #8c857d; --bg: #0e0e0e; }
+* { box-sizing: border-box; border-radius: 0 !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 500 16px/1.7 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+a { color: inherit; }
+.bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 2rem; padding: .5rem 4vw; background: var(--o); color: var(--bg);
+  font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.bar a { text-decoration: none; }
+.bar a:hover { text-decoration: underline; }
+.bar span { margin-left: auto; font-weight: 500; }
+main { max-width: 1100px; margin: 0 auto; padding: 6vh 4vw 10vh; display: grid; gap: 7vh; }
+.win { border: 2px solid var(--o); background: var(--bg); min-width: 0; overflow: hidden; }
+main > * { min-width: 0; }
+.treebox .coalt svg { overflow: hidden; }
+.win__t { display: flex; justify-content: space-between; margin: 0; padding: .3rem .8rem; background: var(--o); color: var(--bg);
+  font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.win__b { padding: 1.6rem 1.8rem; }
+.kicker { margin: 0 0 .8rem; color: var(--o); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+h1, h2 { margin: 0 0 1rem; font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); }
+p { margin: 0 0 1rem; max-width: 70ch; }
+.win__t, .coalt__say { max-width: none; }
+.lead { font-size: 1.1rem; color: var(--ink); }
+.soft { color: var(--soft); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin: 1.6rem 0 0; padding: 0; list-style: none; border-top: 2px solid var(--o); }
+.facts li { padding: .7rem 0; border-bottom: 1px dashed #3a332c; }
+.facts b { display: block; color: var(--o); text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; }
+.prompt { color: var(--o); }
+.cursor { color: var(--o); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+/* the tree window gets a fixed height */
+.treebox { height: min(70vh, 620px); }
+.treebox .coalt { border: 0; }
+.treebox .coalt__top { display: none; }
+.treebox .coalt__say { padding-right: .9em; }
+/* timeline as a directory listing */
+.log { list-style: none; margin: 0; padding: 0; }
+.log li { display: grid; grid-template-columns: 9ch 4ch 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px dashed #3a332c; }
+.log time { color: var(--o); }
+.log .st { font-weight: 800; }
+.log .ok .st { color: var(--o); }
+.log .x .st { color: var(--soft); }
+.log b { display: block; text-transform: uppercase; }
+.log p { margin: .2rem 0 0; color: var(--soft); }
+.log .x b { text-decoration: line-through; text-decoration-color: var(--soft); }
+/* scores drawn the old way: block characters */
+.meter { margin: 0 0 1.2rem; white-space: pre; overflow-x: auto; }
+.meter div { display: grid; grid-template-columns: 9ch auto 1fr; gap: 1.2rem; }
+.meter .blk { color: var(--o); letter-spacing: -.05em; }
+.meter .blk i { font-style: normal; color: #3a332c; }
+.meter .pass .blk { color: #ffb000; }
+.btn { display: inline-block; margin-top: .6rem; padding: .6rem 1.1rem; background: var(--o); color: var(--bg); font-weight: 800; text-decoration: none; text-transform: uppercase; }
+.btn:hover { background: var(--ink); }
+.foot { display: flex; gap: 2rem; justify-content: center; padding: 2rem; border-top: 2px solid var(--o); color: var(--soft); font-size: .85rem; }
+/* each window switches on in steps when it scrolls in, like an old screen redrawing */
+.rv { visibility: hidden; }
+.rv.in { visibility: visible; animation: redraw .45s steps(5) both; }
+@keyframes redraw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .rv { visibility: visible; } .rv.in { animation: none; } .cursor { animation: none; } }
+@media (max-width: 640px) { .log li { grid-template-columns: 1fr; gap: .1rem; } .treebox { height: 75vh; } }
+</style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<nav class="bar"><a href="../../#projects">← Back to the hub</a></nav>
+<nav class="bar"><a href="../../#projects">&lt; Back to the hub</a><span>C:\WORK\COAL</span></nav>
+<main>
 
-<header class="sec hero">
-  <p class="big" aria-hidden="true">Coal</p>
-  <div class="inner rv">
-    <p class="kicker">Project · AI model · ongoing</p>
-    <h1>A small AI, made at home, that lives on the laptop.</h1>
+<section class="win rv">
+  <p class="win__t"><span>README.TXT</span><span>■</span></p>
+  <div class="win__b">
+    <p class="kicker">Project · AI model · in development</p>
+    <h1>A self-made assistant that sees, hears, and learns how you live.</h1>
+    <p class="lead">Coal is a model built from scratch, intended to be an assistant that is always on hand: it looks at images directly, listens, and is meant to adapt to the person it lives with. It is still in development.</p>
     <ul class="facts">
       <li><b>Role</b>Idea, design, training, testing</li>
       <li><b>Runs on</b>A laptop, offline</li>
-      <li><b>Trained on</b>Laptop CPU and free cloud GPUs</li>
-      <li><b>Status</b>In progress</li>
+      <li><b>Trained on</b>Laptop CPU + free cloud GPUs</li>
+      <li><b>Status</b>In development</li>
     </ul>
-  </div>
-</header>
-
-<section class="sec" id="idea" style="--gx:15%">
-  <p class="big" aria-hidden="true">Idea</p>
-  <div class="inner">
-    <p class="kicker rv">The idea</p>
-    <h2 class="rv">One brain, one chat.</h2>
-    <p class="lead rv">Coal takes things in, stores them, links them and recalls them, in its own inner language. There is no borrowed model underneath: everything it knows, it learned here.</p>
-    <p class="rv soft">The rule for testing it: only ever ask about things it has never seen. Passing a test it trained on proves nothing.</p>
   </div>
 </section>
 
-<section class="sec" id="timeline">
-  <p class="big" aria-hidden="true">2026</p>
-  <div class="inner">
-    <p class="kicker rv">Every attempt, in order</p>
-    <h2 class="rv">What was tried, and what it taught.</h2>
-    <ol class="steps">
-      <li class="rv"><div><small>Apr 27</small><b>First home-made language models</b><p>Two small models trained on small text files. The lesson: how a model learns from text at all.</p></div></li>
-      <li class="rv"><div><small>Apr – Jul</small><b>Virus</b><p>A tiny character-level chat model that kept learning from corrections and Wikipedia, and later drove a Minecraft bot. The lesson: a tiny model learns patterns, not understanding.</p></div></li>
-      <li class="rv"><div><small>Jun</small><b>Facts, joined</b><p>Virus linked to a knowledge graph: teach it a fact, ask a question, and it answers by joining facts instead of only predicting the next word.</p></div></li>
-      <li class="rv fail"><div><small>Aug – Oct</small><b>ATS: learning by trial and error</b><p>A creature in a game world of islands, sharks and food, rewarded for surviving. Designing rewards proved hard: one reward measurably un-taught a skill it already had, and was switched off.</p></div></li>
-      <li class="rv"><div><small>Late Oct – Nov</small><b>Coal is born</b><p>Inside that world, one talking model. Skills were added one at a time, then ears, eyes and a pointer.</p></div></li>
-      <li class="rv"><div><small>Nov 27</small><b>The moment it felt alive</b><p>Called by the wrong name, it refused: “that’s not true”, then “well, i’m sorry if i didn’t like you”. Neither line was in its lessons.</p></div></li>
-      <li class="rv"><div><small>Nov 28</small><b>Stage 17</b><p>It knows who it is and what it stands for. 77 out of 100 on story chats it had never seen.</p></div></li>
-      <li class="rv fail"><div><small>Dec 3 – 10</small><b>Bigger and from scratch</b><p>Larger versions trained on free cloud GPUs. None beat stage 17, and maths stayed around 5–10%. Most of that month’s GPU time did not produce a better Coal, and that is worth saying.</p></div></li>
-      <li class="rv"><div><small>Dec 10</small><b>Back to the first idea</b><p>A new exam for linking things, with hidden names and wordings. Stage 17 already beat every newer version.</p></div></li>
-      <li class="rv"><div><small>Dec 11 – 12</small><b>Stage 17 learns to link</b><p>Trained first on the laptop’s CPU (2–4 s a step), then on a free cloud GPU (about 30× faster). It passed the hidden link exam.</p></div></li>
+<section class="win rv">
+  <p class="win__t"><span>IDEA.TXT</span><span>■</span></p>
+  <div class="win__b">
+    <h2>One brain, one chat.</h2>
+    <p>Coal takes things in, stores them, links them and recalls them, in its own inner language. There is no borrowed model underneath: everything it knows, it learned here.</p>
+    <p class="soft">The rule for testing it: only ever ask about things it has never seen. Passing a test it trained on proves nothing.</p>
+  </div>
+</section>
+
+<section class="win rv">
+  <p class="win__t"><span>TREE.EXE</span><span>■ WORKED &nbsp;□ DEAD END</span></p>
+  <div class="treebox" id="tree"></div>
+</section>
+
+<section class="win rv">
+  <p class="win__t"><span>LOG.TXT · 2026</span><span>■</span></p>
+  <div class="win__b">
+    <p><span class="prompt">C:\WORK\COAL&gt;</span> type log.txt</p>
+    <ol class="log">
+      <li class="ok"><time>APR 27</time><span class="st">[OK]</span><div><b>First home-made language models</b><p>Two small models trained on small text files. The lesson: how a model learns from text at all.</p></div></li>
+      <li class="ok"><time>APR-JUL</time><span class="st">[OK]</span><div><b>Virus</b><p>A tiny chat model that kept learning from corrections and Wikipedia. The lesson: a tiny model learns patterns, not understanding.</p></div></li>
+      <li class="x"><time>JUL</time><span class="st">[X]</span><div><b>Minecraft bot</b><p>Virus drove a Minecraft bot. Fun, but it went nowhere.</p></div></li>
+      <li class="ok"><time>JUN</time><span class="st">[OK]</span><div><b>Facts, joined</b><p>Answering by joining facts instead of only predicting the next word. The idea came back in December.</p></div></li>
+      <li class="ok"><time>AUG-OCT</time><span class="st">[OK]</span><div><b>ATS: learning by trial and error</b><p>A creature in a game world of islands, sharks and food, rewarded for surviving.</p></div></li>
+      <li class="x"><time>SEP</time><span class="st">[X]</span><div><b>Reward rung</b><p>One reward measurably un-taught a skill it already had. Switched off.</p></div></li>
+      <li class="ok"><time>OCT-NOV</time><span class="st">[OK]</span><div><b>Coal is born</b><p>One talking model. Skills added one at a time, then ears, eyes and a pointer.</p></div></li>
+      <li class="ok"><time>NOV 27</time><span class="st">[OK]</span><div><b>"That's not true"</b><p>Called by the wrong name, it refused, then said "well, i'm sorry if i didn't like you". Neither line was in its lessons.</p></div></li>
+      <li class="ok"><time>NOV 28</time><span class="st">[OK]</span><div><b>Stage 17</b><p>It knows who it is and what it stands for. 77 out of 100 on story chats it had never seen.</p></div></li>
+      <li class="x"><time>DEC 3-10</time><span class="st">[X]</span><div><b>Bigger, and from scratch</b><p>Larger and restarted versions on free cloud GPUs. None beat stage 17; maths stayed at 5-10%. Most of that month's GPU time didn't produce a better Coal, and that is worth saying.</p></div></li>
+      <li class="ok"><time>DEC 12</time><span class="st">[OK]</span><div><b>Link exam: pass</b><p>Stage 17 trained on linking, first on the laptop's CPU, then on a free cloud GPU about 30x faster. It passed a hidden exam.</p></div></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" id="scores" style="--gx:70%">
-  <p class="big" aria-hidden="true">Score</p>
-  <div class="inner">
-    <p class="kicker rv">The hidden link exam</p>
-    <h2 class="rv">Over half is a pass.</h2>
-    <div class="meter rv">
-      <div class="meter__row"><span class="meter__pay">Dec 10</span><span class="meter__track"><span class="meter__fill" style="--w:28%"></span></span><span class="meter__get">17 / 60</span></div>
-      <div class="meter__row"><span class="meter__pay">Next try</span><span class="meter__track"><span class="meter__fill" style="--w:47%"></span></span><span class="meter__get">28 / 60</span></div>
-      <div class="meter__row"><span class="meter__pay">Then</span><span class="meter__track"><span class="meter__fill" style="--w:53%"></span></span><span class="meter__get">32 / 60</span></div>
-      <div class="meter__row"><span class="meter__pay">Dec 12</span><span class="meter__track"><span class="meter__fill" style="--w:51%"></span></span><span class="meter__get">102 / 200 · pass</span></div>
-    </div>
-    <p class="rv soft">Story chats held steady through it all (77, 65, then 73 out of 100), so learning to link didn’t cost it what it already knew. Questions about things that moved: 53 of 54 right. Family links and “what fits” are still weak.</p>
+<section class="win rv">
+  <p class="win__t"><span>SCORES.TXT</span><span>■</span></p>
+  <div class="win__b">
+    <h2>The hidden link exam. Over half is a pass.</h2>
+    <div class="meter" id="meter"></div>
+    <p class="soft">Story chats held through it all (77, 65, then 73 out of 100), so learning to link didn't cost it what it already knew. Questions about things that moved: 53 of 54. Family links and "what fits" are still weak.</p>
   </div>
 </section>
 
-<section class="sec" id="now">
-  <p class="big" aria-hidden="true">Now</p>
-  <div class="inner">
-    <p class="kicker rv">Where it stands</p>
-    <h2 class="rv">Next: the weak spots, then more words.</h2>
-    <p class="lead rv">A follow-up round is aimed at the weak kinds of link: family, “what fits”, and chains. After that, Coal’s vocabulary grows.</p>
-    <p class="rv"><a class="cta cta--line" href="../../#projects">Back to the hub</a></p>
+<section class="win rv">
+  <p class="win__t"><span>NEXT.TXT</span><span>■</span></p>
+  <div class="win__b">
+    <h2>Next: the weak spots, then more words.</h2>
+    <p>A follow-up round is aimed at the weak kinds of link: family, "what fits", and chains. After that, Coal's vocabulary grows.</p>
+    <p><span class="prompt">C:\WORK\COAL&gt;</span> <span class="cursor">_</span></p>
+    <a class="btn" href="../../#projects">&lt; Back to the hub</a>
   </div>
 </section>
 
+</main>
 <footer class="foot">
   <a href="../../chalcedony_cv.html">CV</a>
   <a href="mailto:chalceswork@gmail.com">chalceswork@gmail.com</a>
   <span>© Chalcedony Sokomba</span>
 </footer>
 
+<script src="../../coal-tree.js?v=1"></script>
 <script>
 (() => {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  // the tree, drawn once its window is on screen
+  const tree = document.getElementById('tree');
+  tree.innerHTML = coalTree();
+  coalSay(null);
+  // scores as rows of block characters, 30 cells wide
+  const rows = [['DEC 10', 17, 60], ['TRY 2', 28, 60], ['TRY 3', 32, 60], ['DEC 12', 102, 200]];
+  document.getElementById('meter').innerHTML = rows.map(([l, v, of]) => {
+    const n = Math.round(v / of * 30), pass = l === 'DEC 12';   // only the Dec 12 run was the real exam pass
+    return `<div class="${pass ? 'pass' : ''}"><span>${l}</span><span class="blk">${'\u2588'.repeat(n)}<i>${'\u2591'.repeat(30 - n)}</i></span><span>${v}/${of}${pass ? ' PASS' : ''}</span></div>`;
+  }).join('');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
+    e.target.classList.add('in'); if (e.target.contains(tree)) tree.classList.add('live'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 })();
 </script>

@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=12">
+<link rel="stylesheet" href="hub.css?v=13">
+<link rel="stylesheet" href="coal-tree.css?v=1">
 </head>
 <body>
 
@@ -59,7 +60,8 @@
   <span>© Chalcedony Sokomba</span>
 </footer>
 
-<script src="hub.js?v=12"></script>
+<script src="hub.js?v=13"></script>
+<script src="coal-tree.js?v=1"></script>
 <script>
 (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -142,18 +144,9 @@
     feat = picks; buildAlbum();
   }).catch(() => {});
 
-  // Coal has no picture yet: its frame is a little terminal of real results + the score bars
-  const coalFrame = () => {
-    const lines = [['cmd', '$ coal --stage 17'], ['', 'link exam, hidden names .... 102 / 200  <b>PASS</b>'], ['', 'story chats, never seen .... 73 / 100'],
-      ['', 'things that moved .......... 53 / 54'], ['note', '[ called by the wrong name ]'], ['coal', 'coal: that\u2019s not true'],
-      ['coal', 'coal: well, i\u2019m sorry if i didn\u2019t like you']];
-    const bars = [['Dec 10', 28, '17/60'], ['try 2', 47, '28/60'], ['try 3', 53, '32/60'], ['Dec 12', 51, '102/200']];
-    return `<div class="coalf"><div class="coalf__term"><p class="coalf__bar"><i></i><i></i><i></i><span>coal \u2014 laptop</span></p>${
-      lines.map(([k, t], i) => `<p class="coalf__ln ${k}" style="--n:${i};--c:${t.replace(/<[^>]+>/g, '').length}">${t}</p>`).join('')
-    }<p class="coalf__ln cur" style="--n:${lines.length};--c:1">_</p></div><div class="coalf__chart"><p class="coalf__ttl">Hidden link exam</p><div class="coalf__cols">${
-      bars.map(([l, v, s], i) => `<div class="coalf__col" style="--v:${v};--n:${i}"><span class="coalf__val">${s}</span><span class="coalf__fill"></span><span class="coalf__lbl">${l}</span></div>`).join('')
-    }<span class="coalf__pass">pass</span></div></div></div>`;
-  };
+  // Coal has no picture yet: its frame is its family tree (coal-tree.js)
+  const coalFrame = () => coalTree();
+
   // DESIGN / CASE STUDIES / PROJECTS: one hero picture, one title, one line, one link
   document.querySelectorAll('.hero').forEach(sec => {
     const p = byId[HERO[sec.dataset.id]]; if (!p) return;
