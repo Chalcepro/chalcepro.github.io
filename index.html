@@ -106,6 +106,7 @@
     row3.addEventListener('pointerleave', () => paused = false);
     on = -1; show(0);
     if (window.refreshLayers) refreshLayers();
+    if (window.remeasureSigns) remeasureSigns();
   }
   function show(k) {
     if (k === on) return;
@@ -308,6 +309,7 @@
         dot = u.led.getContext('2d').createPattern(g, 'repeat');
         // the big word's letters, in panel coordinates, with the camera's tilt and drift taken off
         const m = u.mask, mc = m.getContext('2d'); m.width = W * dpr; m.height = H * dpr;
+        u.giant = u.p.querySelector('.giant:not(.giant--ghost)');     // panels can rebuild themselves (Featured)
         if (!u.giant) continue;
         const keepP = u.p.style.transform, keepG = u.giant.style.translate;
         u.p.style.transform = 'none'; u.giant.style.translate = '0 0';
@@ -317,6 +319,7 @@
         const cs = getComputedStyle(node.parentElement), text = node.textContent.trim().toUpperCase();
         mc.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; mc.letterSpacing = cs.letterSpacing;
         const mt = mc.measureText(text), asc = mt.fontBoundingBoxAscent, desc = mt.fontBoundingBoxDescent;
+        // the text's own box (ascent to descent, after any stretch) mapped onto the canvas
         mc.setTransform(dpr, 0, 0, dpr, 0, 0);
         mc.translate(r.left - pr.left, r.top - pr.top);
         mc.scale(r.width / mt.width, r.height / (asc + desc));
@@ -366,6 +369,7 @@
     requestAnimationFrame(loop);
     return { measure };
   })();
+  window.remeasureSigns = () => signs.measure();
 
   // a link like /#design opens on that panel (after the CSS has made the scroller tall)
   addEventListener('load', () => {
