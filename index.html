@@ -142,12 +142,24 @@
     feat = picks; buildAlbum();
   }).catch(() => {});
 
+  // Coal has no picture yet: its frame is a little terminal of real results + the score bars
+  const coalFrame = () => {
+    const lines = [['cmd', '$ coal --stage 17'], ['', 'link exam, hidden names .... 102 / 200  <b>PASS</b>'], ['', 'story chats, never seen .... 73 / 100'],
+      ['', 'things that moved .......... 53 / 54'], ['note', '[ called by the wrong name ]'], ['coal', 'coal: that\u2019s not true'],
+      ['coal', 'coal: well, i\u2019m sorry if i didn\u2019t like you']];
+    const bars = [['Dec 10', 28, '17/60'], ['try 2', 47, '28/60'], ['try 3', 53, '32/60'], ['Dec 12', 51, '102/200']];
+    return `<div class="coalf"><div class="coalf__term"><p class="coalf__bar"><i></i><i></i><i></i><span>coal \u2014 laptop</span></p>${
+      lines.map(([k, t], i) => `<p class="coalf__ln ${k}" style="--n:${i};--c:${t.replace(/<[^>]+>/g, '').length}">${t}</p>`).join('')
+    }<p class="coalf__ln cur" style="--n:${lines.length};--c:1">_</p></div><div class="coalf__chart"><p class="coalf__ttl">Hidden link exam</p><div class="coalf__cols">${
+      bars.map(([l, v, s], i) => `<div class="coalf__col" style="--v:${v};--n:${i}"><span class="coalf__val">${s}</span><span class="coalf__fill"></span><span class="coalf__lbl">${l}</span></div>`).join('')
+    }<span class="coalf__pass">pass</span></div></div></div>`;
+  };
   // DESIGN / CASE STUDIES / PROJECTS: one hero picture, one title, one line, one link
   document.querySelectorAll('.hero').forEach(sec => {
     const p = byId[HERO[sec.dataset.id]]; if (!p) return;
     sec.innerHTML = `
       <h2 class="giant giant--cover" data-depth="-.3">${esc(sec.dataset.name)}</h2>
-      <div class="frame" data-depth=".2"><span class="frame__img"${imgStyle(p)}></span></div>
+      <div class="frame" data-depth=".2">${p.id === 'coal' ? coalFrame() : `<span class="frame__img"${imgStyle(p)}></span>`}</div>
       <p class="giant giant--cover giant--ghost" data-depth="-.3" aria-hidden="true">${esc(sec.dataset.name)}</p>
       <p class="hero__kind" data-depth=".2">${esc(p.kind)}</p>
       <h3 class="words__title hero__title" data-depth=".08">${esc(p.title)}</h3>
@@ -192,6 +204,7 @@
     });
     const cur = Math.round(pos);
     dots.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === cur));
+    panels.forEach((p, i) => p.classList.toggle('live', i === cur));
     count.innerHTML = `0${cur + 1}<small> / 0${N}</small>`;
     running = Math.abs(target - pos) > .0005;
     if (running) requestAnimationFrame(frame);
