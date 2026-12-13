@@ -225,6 +225,59 @@
   }
   document.fonts.ready.then(() => { fitDoor(); signs.measure(); });
   addEventListener('resize', () => { fitDoor(); signs.measure(); });
+  // ---- the page counter takes its colour from what is behind it ----
+  // Once scrolling has rested for a beat, paint the pictures under the counter's box into a
+  // tiny canvas, find the colour covering the most of that box, and use a pushed version
+  // of it: the same hue, far more saturated, with the lightness flipped so it pops.
+  const probe = document.createElement('canvas'), pctx = probe.getContext('2d', { willReadFrequently: true });
+  const imgCache = {};
+  const loadImg = src => imgCache[src] || (imgCache[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
+  async function pickCountColour() {
+    const box = count.getBoundingClientRect(), W = 48, H = Math.max(8, Math.round(48 * box.height / box.width));
+    probe.width = W; probe.height = H;
+    pctx.fillStyle = getComputedStyle(document.body).backgroundColor; pctx.fillRect(0, 0, W, H);
+    const sx = W / box.width, sy = H / box.height;
+    const els = [...panels[Math.round(pos)].querySelectorAll('img, [style*="background-image"]')];
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom || !r.width) continue;
+      const src = el.tagName === 'IMG' ? el.currentSrc || el.src : (getComputedStyle(el).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1];
+      if (!src || src.startsWith('data:')) continue;
+      const im = await loadImg(src); if (!im) continue;
+      pctx.globalAlpha = +getComputedStyle(el).opacity || 1;
+      let dx = r.left, dy = r.top, dw = r.width, dh = r.height;
+      if (el.tagName !== 'IMG') {                 // background-size: cover
+        const k = Math.max(r.width / im.width, r.height / im.height);
+        dw = im.width * k; dh = im.height * k; dx = r.left + (r.width - dw) / 2; dy = r.top + (r.height - dh) / 2;
+        pctx.save(); pctx.beginPath(); pctx.rect((r.left - box.left) * sx, (r.top - box.top) * sy, r.width * sx, r.height * sy); pctx.clip();
+      }
+      pctx.drawImage(im, (dx - box.left) * sx, (dy - box.top) * sy, dw * sx, dh * sy);
+      if (el.tagName !== 'IMG') pctx.restore();
+      pctx.globalAlpha = 1;
+    }
+    let d; try { d = pctx.getImageData(0, 0, W, H).data; } catch { return; }
+    // bucket every pixel by colour; the fullest bucket wins
+    const buckets = {};
+    for (let i = 0; i < d.length; i += 4) {
+      const key = (d[i] >> 5) + ',' + (d[i + 1] >> 5) + ',' + (d[i + 2] >> 5);
+      const b = buckets[key] || (buckets[key] = [0, 0, 0, 0]);
+      b[0] += d[i]; b[1] += d[i + 1]; b[2] += d[i + 2]; b[3]++;
+    }
+    const top = Object.values(buckets).sort((a, b) => b[3] - a[3])[0];
+    const [r, g, b] = top.slice(0, 3).map(v => v / top[3] / 255);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, c = mx - mn;
+    let hue = 0, s = c ? c / (1 - Math.abs(2 * l - 1)) : 0;
+    if (c) hue = mx === r ? ((g - b) / c) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
+    hue = (hue * 60 + 360) % 360;
+    const sat = s < .08 ? s * 100 : Math.min(100, s * 160 + 25);   // greys stay grey; colours get pushed
+    const light = l > .5 ? 16 : 86;                                   // bright behind -> dark text, and back
+    count.style.color = `hsl(${hue.toFixed(0)} ${sat.toFixed(0)}% ${light}%)`;
+  }
+  let countTimer = 0;
+  const queueCountColour = () => { clearTimeout(countTimer); countTimer = setTimeout(pickCountColour, 1200); };
+  addEventListener('scroll', queueCountColour, { passive: true });
+  addEventListener('resize', queueCountColour);
+  addEventListener('load', queueCountColour);
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
   wide.addEventListener('change', update);
