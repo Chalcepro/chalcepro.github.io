@@ -211,3 +211,4 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .door .edge--tl, .door .edge--tr { height: 20vh; }
 }
 html, body { overflow-x: clip; }  /* the oversized grain layer must not widen the page */
+@media (max-width: 799px) { .grain { inset: 0; } }
