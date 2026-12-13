@@ -377,6 +377,7 @@
     if (start > 0 && wide.matches) {
       scrollTo(0, scroller.offsetTop + (scroller.offsetHeight - innerHeight * 1.7) * start / (N - 1));
       pos = start; update();
+      const stage = document.querySelector('.stage'); if (stage) stage.scrollLeft = 0;  // undo the browser's own sideways anchor jump
     }
   });
   update();
