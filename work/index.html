@@ -54,6 +54,7 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
 .job:first-child { grid-column: 1 / -1; }
 .job:nth-child(5), .job:nth-child(6) { grid-column: span 3; }
 .job__pic { overflow: hidden; border: 1px solid var(--line); background: #d8d4cd; }
+.job .meta { font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; opacity: .65; margin-bottom: .3rem; }
 .job__pic img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
 .job:first-child .job__pic img { aspect-ratio: 21/9; object-position: center; }
 .job:hover .job__pic img { transform: scale(1.03); }
@@ -154,16 +155,16 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
     <div class="work">
       <a class="job" href="../case/brim/">
         <div class="job__pic job__pic--brim"><img src="brim.webp" alt="Brim's landing page: the word Brim, 'Know who paid for water', and water along the bottom." loading="lazy"><img class="admin" src="brim-admin.webp" alt="The estate admin's dashboard in Brim, on desktop." loading="lazy"><img class="phone" src="brim-phone.webp" alt="The resident's dashboard in the Brim app on a phone." loading="lazy"></div>
-        <h3>Brim</h3><p>A water-billing app for communities that share one borehole. The landing page says what it does in four words, then gets out of the way.</p>
+        <h3>Brim</h3><p class="meta">My own product · Front page: under a day in Figma · App: about 2 weeks, still in development</p><p><b>Problem.</b> Communities that share one borehole lose track of who has paid for water, and that turns into arguments.</p><p><b>Solution.</b> A landing page that says it in four words, and an app where residents see how many days they have left and the admin sees who has paid.</p>
         <span class="tag">Read the case study</span>
       </a>
       <div class="job">
         <a href="../portfolio/#hardsurface"><div class="job__pic job__pic--live"><iframe src="heroes/hardsurface.html" loading="lazy" title="Hardsurface hero, animated" tabindex="-1" aria-hidden="true"></iframe><img src="hardsurface.webp" alt="Hardsurface landing page design." loading="lazy"></div></a>
-        <h3>Hardsurface</h3><p>A home for 3D artists to build models and show them online. The orb is my own black-and-white Blender render, coloured in Figma with gradients and blend modes; the glow is layered images, not effects software.</p><a class="tag" href="../portfolio/#hardsurface">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7433258219747221504/" target="_blank" rel="noopener">How I made it, on LinkedIn</a>
+        <h3>Hardsurface</h3><p class="meta">School project idea (Project Skill Application, semester 4) · Landing page</p><p><b>Problem.</b> Nigerian 3D artists had no local place to find and show hard-surface models like guns and ships, the way Sketchfab does.</p><p><b>Solution.</b> A cinematic first screen around my own Blender render, coloured in Figma with gradients, blend modes and layered images.</p><a class="tag" href="../portfolio/#hardsurface">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7433258219747221504/" target="_blank" rel="noopener">How I made it, on LinkedIn</a>
       </div>
       <div class="job">
         <a href="../portfolio/#chalce"><div class="job__pic job__pic--live"><iframe src="heroes/chalce.html" loading="lazy" title="CHALCE hero, animated" tabindex="-1" aria-hidden="true"></iframe><img src="chalce.webp" alt="CHALCE landing page design." loading="lazy"></div></a>
-        <h3>CHALCE</h3><p>A luxury first screen: a serif wordmark, one emerald, one button.</p><a class="tag" href="../portfolio/#chalce">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466800648328732673/" target="_blank" rel="noopener">On LinkedIn</a>
+        <h3>CHALCE</h3><p class="meta">My own portfolio · First screen</p><p><b>Problem.</b> I needed a portfolio that felt premium the moment it opened.</p><p><b>Solution.</b> A luxury first screen: a serif wordmark, one emerald, one button.</p><a class="tag" href="../portfolio/#chalce">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466800648328732673/" target="_blank" rel="noopener">On LinkedIn</a>
       </div>
       <div class="job">
         <div class="job__pic ba" style="--x:50%">
@@ -173,7 +174,7 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
           <span class="ba__tag ba__tag--l">Before</span><span class="ba__tag ba__tag--r">After</span>
           <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         </div>
-        <h3>Yale School of Art <small>before / after</small></h3><p>The school’s site (as it was in early 2026) was a loud wiki of overlapping boxes. The redesign keeps that identity but adds structure, so it reads. Drag to compare.</p><a class="tag" href="../portfolio/#yale">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466615391067361280/" target="_blank" rel="noopener">The process, on LinkedIn</a>
+        <h3>Yale School of Art <small>before / after</small></h3><p class="meta">Unrequested redesign · Landing page</p><p><b>Problem.</b> The school’s site (as it was in early 2026) was a loud wiki of overlapping boxes that was hard to read.</p><p><b>Solution.</b> Kept the loud identity but gave it structure, so it reads. Drag to compare.</p><a class="tag" href="../portfolio/#yale">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466615391067361280/" target="_blank" rel="noopener">The process, on LinkedIn</a>
       </div>
       <div class="job">
         <div class="job__pic ba" style="--x:50%">
@@ -183,15 +184,15 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
           <span class="ba__tag ba__tag--l">Before</span><span class="ba__tag ba__tag--r">After</span>
           <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         </div>
-        <h3>Assurance <small>before / after</small></h3><p>Berkshire Hathaway’s real homepage is a plain list of links. The redesign keeps that plainness but gives it one clear first thing to do. Drag to compare.</p><a class="tag" href="../portfolio/#assurance">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466800648328732673/" target="_blank" rel="noopener">On LinkedIn</a>
+        <h3>Assurance <small>before / after</small></h3><p class="meta">30-day design challenge · Redesign</p><p><b>Problem.</b> Berkshire Hathaway’s real homepage is a plain list of links with nothing to do first.</p><p><b>Solution.</b> Kept that plainness but gave it one clear first thing to do. Drag to compare.</p><a class="tag" href="../portfolio/#assurance">View</a> &nbsp; <a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7466800648328732673/" target="_blank" rel="noopener">On LinkedIn</a>
       </div>
       <div class="job">
         <div class="job__pic ba--static" style="position:relative"><img src="item7go.webp" alt="Four phone screens. Item7go's real app; my first redesign, red with a big Jollof Beef banner; my final home screen, dark, with food tabs; and my account page with the wallet balance hidden until tapped." loading="lazy"><span class="ba__tag" style="left:1.5%">Before</span><span class="ba__tag" style="left:26%">First version</span><span class="ba__tag" style="left:51%">Final</span><span class="ba__tag" style="left:76%">Account</span></div>
-        <h3>Item7go <small>app redesign</small></h3><p>A food-ordering app's home screen. I kept the real app's layout, so regular customers still find things by habit. The first version was loud red; the final one is calmer, with tabs for each kind of food.</p><a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7452447535845154816/" target="_blank" rel="noopener">The reasoning, on LinkedIn</a>
+        <h3>Item7go <small>app redesign</small></h3><p class="meta">Unrequested redesign · Mobile app</p><p><b>Problem.</b> A food-ordering app whose home screen felt off, but whose regular customers already know where things are.</p><p><b>Solution.</b> Kept the real app’s layout so they still find things by habit, and changed the look: a loud red first version, then a calmer final one with tabs for each kind of food.</p><a class="tag" href="https://www.linkedin.com/feed/update/urn:li:activity:7452447535845154816/" target="_blank" rel="noopener">The reasoning, on LinkedIn</a>
       </div>
       <a class="job" href="../portfolio/#folio">
         <div class="job__pic job__pic--live"><iframe src="heroes/folio.html" loading="lazy" title="Portfolio Click hero, animated" tabindex="-1" aria-hidden="true"></iframe><img src="folio.webp" alt="Portfolio Click landing page design." loading="lazy"></div>
-        <h3>Portfolio Click</h3><p>A darker, more playful take on a portfolio, with a 3D shape breaking the title.</p><span class="tag">View</span>
+        <h3>Portfolio Click</h3><p class="meta">My own portfolio concept · Motion-led</p><p><b>Problem.</b> Fade and slide transitions make people lose track of what they were looking at.</p><p><b>Solution.</b> Pages where the elements morph into their next position, led by a 3D figure I made just for this shot.</p><span class="tag">View</span>
       </a>
     </div>
   </section>
