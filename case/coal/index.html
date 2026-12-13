@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coal: a home-made AI, attempt by attempt · Chalcedony Sokomba</title>
+<meta name="description" content="Coal is a small AI built from scratch that runs on a laptop. The idea, every attempt (the failures too), and where it stands now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../case.css?v=2">
+<style>:root { --tint: #e07a3a; --tint2: #6b3216; }
+.steps li small { display: block; color: var(--tint); font: 600 .72rem var(--body); letter-spacing: .18em; text-transform: uppercase; margin-bottom: .2rem; }
+.steps .fail b::after { content: " · didn't work"; color: var(--soft); font-weight: 400; }</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<nav class="bar"><a href="../../#projects">← Back to the hub</a></nav>
+
+<header class="sec hero">
+  <p class="big" aria-hidden="true">Coal</p>
+  <div class="inner rv">
+    <p class="kicker">Project · AI model · ongoing</p>
+    <h1>A small AI, made at home, that lives on the laptop.</h1>
+    <ul class="facts">
+      <li><b>Role</b>Idea, design, training, testing</li>
+      <li><b>Runs on</b>A laptop, offline</li>
+      <li><b>Trained on</b>Laptop CPU and free cloud GPUs</li>
+      <li><b>Status</b>In progress</li>
+    </ul>
+  </div>
+</header>
+
+<section class="sec" id="idea" style="--gx:15%">
+  <p class="big" aria-hidden="true">Idea</p>
+  <div class="inner">
+    <p class="kicker rv">The idea</p>
+    <h2 class="rv">One brain, one chat.</h2>
+    <p class="lead rv">Coal takes things in, stores them, links them and recalls them, in its own inner language. There is no borrowed model underneath: everything it knows, it learned here.</p>
+    <p class="rv soft">The rule for testing it: only ever ask about things it has never seen. Passing a test it trained on proves nothing.</p>
+  </div>
+</section>
+
+<section class="sec" id="timeline">
+  <p class="big" aria-hidden="true">2026</p>
+  <div class="inner">
+    <p class="kicker rv">Every attempt, in order</p>
+    <h2 class="rv">What was tried, and what it taught.</h2>
+    <ol class="steps">
+      <li class="rv"><div><small>Apr 27</small><b>First home-made language models</b><p>Two small models trained on small text files. The lesson: how a model learns from text at all.</p></div></li>
+      <li class="rv"><div><small>Apr – Jul</small><b>Virus</b><p>A tiny character-level chat model that kept learning from corrections and Wikipedia, and later drove a Minecraft bot. The lesson: a tiny model learns patterns, not understanding.</p></div></li>
+      <li class="rv"><div><small>Jun</small><b>Facts, joined</b><p>Virus linked to a knowledge graph: teach it a fact, ask a question, and it answers by joining facts instead of only predicting the next word.</p></div></li>
+      <li class="rv fail"><div><small>Aug – Oct</small><b>ATS: learning by trial and error</b><p>A creature in a game world of islands, sharks and food, rewarded for surviving. Designing rewards proved hard: one reward measurably un-taught a skill it already had, and was switched off.</p></div></li>
+      <li class="rv"><div><small>Late Oct – Nov</small><b>Coal is born</b><p>Inside that world, one talking model. Skills were added one at a time, then ears, eyes and a pointer.</p></div></li>
+      <li class="rv"><div><small>Nov 27</small><b>The moment it felt alive</b><p>Called by the wrong name, it refused: “that’s not true”, then “well, i’m sorry if i didn’t like you”. Neither line was in its lessons.</p></div></li>
+      <li class="rv"><div><small>Nov 28</small><b>Stage 17</b><p>It knows who it is and what it stands for. 77 out of 100 on story chats it had never seen.</p></div></li>
+      <li class="rv fail"><div><small>Dec 3 – 10</small><b>Bigger and from scratch</b><p>Larger versions trained on free cloud GPUs. None beat stage 17, and maths stayed around 5–10%. Most of that month’s GPU time did not produce a better Coal, and that is worth saying.</p></div></li>
+      <li class="rv"><div><small>Dec 10</small><b>Back to the first idea</b><p>A new exam for linking things, with hidden names and wordings. Stage 17 already beat every newer version.</p></div></li>
+      <li class="rv"><div><small>Dec 11 – 12</small><b>Stage 17 learns to link</b><p>Trained first on the laptop’s CPU (2–4 s a step), then on a free cloud GPU (about 30× faster). It passed the hidden link exam.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="scores" style="--gx:70%">
+  <p class="big" aria-hidden="true">Score</p>
+  <div class="inner">
+    <p class="kicker rv">The hidden link exam</p>
+    <h2 class="rv">Over half is a pass.</h2>
+    <div class="meter rv">
+      <div class="meter__row"><span class="meter__pay">Dec 10</span><span class="meter__track"><span class="meter__fill" style="--w:28%"></span></span><span class="meter__get">17 / 60</span></div>
+      <div class="meter__row"><span class="meter__pay">Next try</span><span class="meter__track"><span class="meter__fill" style="--w:47%"></span></span><span class="meter__get">28 / 60</span></div>
+      <div class="meter__row"><span class="meter__pay">Then</span><span class="meter__track"><span class="meter__fill" style="--w:53%"></span></span><span class="meter__get">32 / 60</span></div>
+      <div class="meter__row"><span class="meter__pay">Dec 12</span><span class="meter__track"><span class="meter__fill" style="--w:51%"></span></span><span class="meter__get">102 / 200 · pass</span></div>
+    </div>
+    <p class="rv soft">Story chats held steady through it all (77, 65, then 73 out of 100), so learning to link didn’t cost it what it already knew. Questions about things that moved: 53 of 54 right. Family links and “what fits” are still weak.</p>
+  </div>
+</section>
+
+<section class="sec" id="now">
+  <p class="big" aria-hidden="true">Now</p>
+  <div class="inner">
+    <p class="kicker rv">Where it stands</p>
+    <h2 class="rv">Next: the weak spots, then more words.</h2>
+    <p class="lead rv">A follow-up round is aimed at the weak kinds of link: family, “what fits”, and chains. After that, Coal’s vocabulary grows.</p>
+    <p class="rv"><a class="cta cta--line" href="../../#projects">Back to the hub</a></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <a href="../../chalcedony_cv.html">CV</a>
+  <a href="mailto:chalceswork@gmail.com">chalceswork@gmail.com</a>
+  <span>© Chalcedony Sokomba</span>
+</footer>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

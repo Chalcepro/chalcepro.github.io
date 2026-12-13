@@ -10,22 +10,23 @@ const HUB = [
     href: "portfolio/#ryder", img: "portfolio/assets/thumbs/rotation.jpg", color: "#d9463b" },
   { id: "brim", title: "Brim", kind: "Web app · UI/UX",
     line: "Billing for community boreholes in Nigerian estates, and why it is built the way it is. Click through the real app with sample data.",
-    href: "case/brim/", img: "door/brim.png", color: "#1f9bb8", cta: "Read the case study" },
+    href: "case/brim/", img: "door/brim.webp", color: "#1f9bb8", cta: "Read the case study" },
   { id: "hex", title: "Hex", kind: "Game engine",
     line: "A game engine in C, built from scratch around one workflow: model in Blender, export, and it already looks right.",
-    href: "", img: "door/hex.webp", color: "#2f7fd9", cta: "See the engine" },
+    href: "", img: "", color: "#2f7fd9", cta: "See the engine" },
   { id: "reycast", title: "Reycast", kind: "Face tracking",
     line: "Webcam face tracking onto a 3D model, fully offline.", href: "", img: "" },
   { id: "coal", title: "Coal", kind: "AI model",
-    line: "A small mind that learns in its own world, then lives on the laptop.", href: "", img: "" },
+    line: "A home-made AI that runs on the laptop: it takes things in, stores them, links them and recalls them. Every attempt, the failures too, on one timeline.",
+    href: "case/coal/", img: "", color: "#e07a3a", cta: "See the timeline" },
 ];
 
 // the three fanned cards on the Doorway
 const FAN = ["ryder", "brim", "hex"];
 // Featured: the album stack
-const FEATURED = ["ryder", "brim", "hex"];
+const FEATURED = ["ryder", "brim", "portfolio"];  // fallback; the page swaps in a weekly pick
 // Design, Case studies, Projects: one hero each
-const HERO = { design: "portfolio", case: "brim", projects: "hex" };
+const HERO = { design: "portfolio", case: "brim", projects: "coal" };
 
 // The bus-sign tickers behind each panel: a fresh random order on every visit.
 // Faint across the page, bright only where they pass through the panel's big word.

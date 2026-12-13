@@ -164,9 +164,9 @@ a { color: inherit; text-decoration: none; }
   font: 500 .75rem var(--body); letter-spacing: .2em; text-transform: uppercase; opacity: 0; transition: opacity .4s; }
 .menu.open .menu__foot { opacity: 1; transition-delay: .8s; }
 @media (prefers-reduced-motion: reduce) { .menu, .menu.open, .dots .roll > span, .menu-btn__roll > span { transition-duration: .01s !important; transition-delay: 0s !important; } }
-.count { position: absolute; z-index: 10; right: 5vw; bottom: 2vh; margin: 0; color: var(--ink); opacity: .9;
+.count { position: absolute; z-index: 10; right: 5vw; bottom: 2vh; margin: 0; color: #fff; mix-blend-mode: difference;  /* light over dark art, dark over light */
   font: 400 clamp(4rem, 9vw, 9rem)/1 var(--display); letter-spacing: -.01em; }
-.count small { font-size: .35em; color: var(--soft); }
+.count small { font-size: .35em; color: #bbb; }
 
 .foot { display: flex; gap: 2rem; justify-content: center; padding: 2.5rem 7vw; color: var(--soft); font-size: .85rem; border-top: 1px solid var(--line); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -189,3 +189,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .fan { height: 70vh; }
   .fan__card { width: 56vw; }
 }
+
+/* a card with no picture yet: striped banner with its status */
+[data-soon] { display: grid !important; place-items: center; background: repeating-linear-gradient(-45deg, #1f2226 0 18px, #23272c 18px 36px) !important; }
+[data-soon]::after { content: attr(data-soon); font: 400 clamp(1.4rem, 2.4vw, 3rem)/1 var(--display); text-transform: uppercase; color: var(--tint, var(--accent));
+  padding: .4em .7em; border: 2px solid currentColor; transform: rotate(-6deg); }
+.fan__img[data-soon]::after, .shot__img[data-soon]::after { font-size: clamp(.9rem, 1.4vw, 1.7rem); }

@@ -64,7 +64,7 @@
 (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const byId = Object.fromEntries(HUB.map(p => [p.id, p]));
-  const imgStyle = p => p.img ? ` style="background-image:url('${esc(p.img)}')"` : '';
+  const imgStyle = p => p.img ? ` style="background-image:url('${esc(p.img)}')"` : ` data-soon="${p.href ? 'In progress' : 'Coming soon'}"`;
 
   // doorway fan: three quick links
   document.getElementById('fan').innerHTML = FAN.map(id => byId[id]).filter(Boolean).map((p, i) => `
@@ -91,16 +91,27 @@
   // FEATURED: picture-only cards side by side, overlapping a little; one is "on" at a time.
   // It moves on by itself every few seconds; pointing at a card picks it after a short pause.
   const album = document.querySelector('.album');
-  const feat = FEATURED.map(id => byId[id]).filter(Boolean);
-  album.innerHTML = `
+  let feat = FEATURED.map(id => byId[id]).filter(Boolean), shots = [], albumWords, on = -1, hoverTimer = 0, paused = false;
+  function buildAlbum() {
+    album.innerHTML = `
     <h2 class="giant giant--left" data-depth="-.3">Featured</h2>
     <div class="album__words" data-depth=".05"></div>
     <div class="row3" data-depth=".15">${feat.map((p, i) => `
       <a class="shot" style="--k:${i}" href="${esc(p.href || '#')}" aria-label="${esc(p.title)}"${p.href ? '' : ' aria-disabled="true"'}><span class="shot__img"${imgStyle(p)}></span></a>`).join('')}
     </div>
     <p class="giant giant--left giant--ghost" data-depth="-.3" aria-hidden="true">Featured</p>`;
-  const shots = [...album.querySelectorAll('.shot')], albumWords = album.querySelector('.album__words');
-  let on = -1, hoverTimer = 0, paused = false;
+    shots = [...album.querySelectorAll('.shot')]; albumWords = album.querySelector('.album__words');
+    shots.forEach((s, i) => {
+      s.addEventListener('pointerenter', () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => show(i), 320); });
+      s.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+      s.addEventListener('focus', () => show(i));
+    });
+    const row3 = album.querySelector('.row3');
+    row3.addEventListener('pointerenter', () => paused = true);
+    row3.addEventListener('pointerleave', () => paused = false);
+    on = -1; show(0);
+    if (window.refreshLayers) refreshLayers();
+  }
   function show(k) {
     if (k === on) return;
     on = k;
@@ -111,17 +122,25 @@
     albumWords.classList.remove('in'); void albumWords.offsetWidth; albumWords.classList.add('in');
     tint('featured', p.color || '#5a6470');
   }
-  shots.forEach((s, i) => {
-    s.addEventListener('pointerenter', () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => show(i), 320); });
-    s.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
-    s.addEventListener('focus', () => show(i));
-  });
-  const row3 = album.querySelector('.row3');
-  row3.addEventListener('pointerenter', () => paused = true);
-  row3.addEventListener('pointerleave', () => paused = false);
-  show(0);
+  buildAlbum();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
     setInterval(() => { if (!paused && !document.hidden) show((on + 1) % feat.length); }, 4500);
+
+  // Featured changes by itself once a week: three picks from everything finished
+  // (the hub's live projects + every portfolio piece), same three for everyone that week.
+  fetch('portfolio/data.js').then(r => r.text()).then(t => {
+    const s = t.indexOf('[', t.indexOf('const PROJECTS')), list = JSON.parse(t.slice(s, t.indexOf('];', s) + 1));
+    const pool = HUB.filter(p => p.href && p.img && p.id !== 'portfolio').concat(list.map(p => ({
+      id: p.id, title: p.title, kind: p.cat, line: p.line,
+      href: 'portfolio/#' + p.id, img: 'portfolio/' + p.items[0].thumb })))
+      .filter((p, i, a) => a.findIndex(q => q.id === p.id) === i);
+    let seed = Math.floor(Date.now() / 6048e5);                 // 6048e5 ms = one week
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let i = 0; i < 20; i++) rnd();
+    const picks = [];
+    while (picks.length < 3 && pool.length) picks.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+    feat = picks; buildAlbum();
+  }).catch(() => {});
 
   // DESIGN / CASE STUDIES / PROJECTS: one hero picture, one title, one line, one link
   document.querySelectorAll('.hero').forEach(sec => {
@@ -154,7 +173,8 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   const wide = matchMedia('(min-width: 800px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const layers = panels.map(p => [...p.querySelectorAll('[data-depth]')]);
+  let layers = panels.map(p => [...p.querySelectorAll('[data-depth]')]);
+  window.refreshLayers = () => { layers = panels.map(p => [...p.querySelectorAll('[data-depth]')]); update(); };
   const edges = panels.map(p => [...p.querySelectorAll('.edge')]);
 
   let pos = 0, target = 0, running = false;
