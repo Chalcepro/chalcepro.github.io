@@ -130,10 +130,39 @@ a { color: inherit; text-decoration: none; }
 .fan__title { display: block; font: 400 2.2rem/1.05 var(--display); text-transform: uppercase; color: var(--accent); }
 
 /* ---- navigation ---- */
-.dots { position: absolute; z-index: 10; left: 7vw; bottom: 5vh; display: flex; gap: .3rem; padding: .3rem; background: rgba(23,25,28,.85); border-radius: 4px; }
-.dots a { color: var(--soft); font: 600 .72rem var(--body); letter-spacing: .08em; text-transform: uppercase; padding: .2rem .35rem; }
-.dots a:hover { color: var(--ink); }
-.dots a.on { color: var(--accent); }
+/* full-screen menu: one button, the sections as big words. Only transform, opacity and
+   clip-path animate, so it stays cheap on phones. */
+.menu-btn { position: fixed; z-index: 60; top: 3vh; right: 4vw; padding: .55rem .9rem; border: 1px solid var(--line);
+  background: rgba(23,25,28,.7); color: var(--ink); font: 600 .8rem var(--body); letter-spacing: .2em; text-transform: uppercase;
+  cursor: pointer; overflow: hidden; border-radius: 2px; }
+.menu-btn__roll { display: grid; height: 1.3em; line-height: 1.3em; overflow: hidden; }
+.menu-btn__roll > span { transition: transform .5s cubic-bezier(.7,0,.2,1); }
+.menu-open .menu-btn__roll > span { transform: translateY(-100%); }
+.menu-btn:hover { border-color: var(--accent); }
+.menu { position: fixed; z-index: 50; inset: 0; background: var(--bg); display: flex; flex-direction: column; justify-content: center;
+  padding: 10vh 7vw 6vh; visibility: hidden; clip-path: inset(0 0 100% 0);
+  transition: clip-path .7s cubic-bezier(.76,0,.24,1) .25s, visibility 0s linear .95s; }
+.menu.open { visibility: visible; clip-path: inset(0); transition: clip-path .7s cubic-bezier(.76,0,.24,1), visibility 0s; }
+.dots { display: flex; flex-direction: column; }
+.dots a { display: flex; align-items: flex-start; gap: 1.2rem; width: max-content; max-width: 100%; color: var(--ink);
+  font: 400 clamp(2.4rem, min(10.5vh, 14vw), 8rem)/1 var(--display); text-transform: uppercase; letter-spacing: -.005em; overflow: hidden; white-space: nowrap; }
+.dots small { font: 600 .8rem var(--body); letter-spacing: .15em; color: var(--soft); padding-top: .9em;
+  opacity: 0; transition: opacity .4s; }
+.dots .roll { display: grid; height: 1em; overflow: hidden; }
+.dots .roll > span { display: block; transform: translateY(105%);
+  transition: transform .55s cubic-bezier(.76,0,.24,1) calc((4 - var(--i)) * 40ms), color .3s; }
+.dots .roll > span + span { color: var(--accent); }
+.menu.open .dots .roll > span { transform: translateY(0); transition-delay: calc(.35s + var(--i) * 70ms), 0s; }
+.menu.open .dots small { opacity: 1; transition-delay: calc(.6s + var(--i) * 70ms); }
+/* hover: the word rolls up to its accent twin; the others step back */
+.menu.open .dots a:hover .roll > span, .menu.open .dots a:focus-visible .roll > span { transform: translateY(-100%); transition: transform .45s cubic-bezier(.7,0,.2,1); }
+.dots:hover a:not(:hover) { opacity: .35; }
+.dots a { transition: opacity .35s; }
+.dots a.on small { color: var(--accent); }
+.menu__foot { display: flex; justify-content: space-between; margin: 0; padding-top: 4vh; color: var(--soft);
+  font: 500 .75rem var(--body); letter-spacing: .2em; text-transform: uppercase; opacity: 0; transition: opacity .4s; }
+.menu.open .menu__foot { opacity: 1; transition-delay: .8s; }
+@media (prefers-reduced-motion: reduce) { .menu, .menu.open, .dots .roll > span, .menu-btn__roll > span { transition-duration: .01s !important; transition-delay: 0s !important; } }
 .count { position: absolute; z-index: 10; right: 5vw; bottom: 2vh; margin: 0; color: var(--ink); opacity: .9;
   font: 400 clamp(4rem, 9vw, 9rem)/1 var(--display); letter-spacing: -.01em; }
 .count small { font-size: .35em; color: var(--soft); }
@@ -143,7 +172,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* ---- phones: stacked, no camera ---- */
 @media (max-width: 799px) {
-  .dots, .count { display: none; }
+  .count { display: none; }
   .panel { min-height: 100vh; padding: 12vh 6vw 6vh; display: flex; flex-direction: column; gap: 2rem; overflow: hidden; }
   .giant { position: relative; top: auto; font-size: 24vw; text-align: left; }
   .giant--door { left: auto; right: auto; bottom: auto; font-size: 30vw; }

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=11">
+<link rel="stylesheet" href="hub.css?v=12">
 </head>
 <body>
 
@@ -16,10 +16,14 @@
      1 giant title (spans the width)  2 content container  3 images/characters,
      which overlap the title and the container. Characters go in door/ as
      transparent PNGs; a missing file just shows an empty slot. -->
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="menu-btn__roll"><span>Menu</span><span>Close</span></span></button>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="dots" id="dots" aria-label="Sections"></nav>
+  <p class="menu__foot"><span>Chalcedony Sokomba</span><span>Abuja, Nigeria</span></p>
+</div>
 <div class="scroller" id="scroller">
   <div class="stage">
     <div class="grain" aria-hidden="true"></div>
-    <nav class="dots" id="dots" aria-label="Sections"></nav>
     <p class="count" id="count" aria-hidden="true"></p>
     <div class="track" id="track">
 
@@ -138,7 +142,16 @@
   const scroller = document.getElementById('scroller'), track = document.getElementById('track');
   const panels = [...track.children], N = panels.length;
   const dots = document.getElementById('dots'), count = document.getElementById('count');
-  dots.innerHTML = panels.map((p, i) => `<a href="#${p.dataset.id}" data-i="${i}">${esc(p.dataset.name)}</a>`).join('');
+  panels.forEach(p => { if (!p.id) p.id = p.dataset.id; });
+  dots.innerHTML = panels.map((p, i) => `<a href="#${p.dataset.id}" data-i="${i}" style="--i:${i}"><small>0${i + 1}</small><span class="roll"><span>${esc(p.dataset.name)}</span><span aria-hidden="true">${esc(p.dataset.name)}</span></span></a>`).join('');
+  // ---- full-screen menu ----
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+  function setMenu(open) {
+    menu.classList.toggle('open', open); document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open);
+  }
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   const wide = matchMedia('(min-width: 800px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layers = panels.map(p => [...p.querySelectorAll('[data-depth]')]);
@@ -168,7 +181,9 @@
     if (!running) { running = true; requestAnimationFrame(frame); }
   }
   dots.addEventListener('click', e => {
-    const a = e.target.closest('a'); if (!a || !wide.matches) return;
+    const a = e.target.closest('a'); if (!a) return;
+    setMenu(false);
+    if (!wide.matches) return;
     e.preventDefault();
     const max = scroller.offsetHeight - innerHeight;
     scrollTo({ top: scroller.offsetTop + (max - innerHeight * .7) * (+a.dataset.i) / (N - 1), behavior: still ? 'auto' : 'smooth' });
