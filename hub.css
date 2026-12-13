@@ -220,3 +220,4 @@ html, body { overflow-x: clip; }  /* the oversized grain layer must not widen th
 .door__go:hover span { transform: translateX(.35rem); }
 @media (max-width: 799px) { .door .door__go { position: relative; left: auto; bottom: auto; transform: none; order: 2; align-self: flex-start; } }
 .door__go:hover { background: #fff; }
+@media (max-width: 799px) { .panel.door { min-height: auto; padding-bottom: 8vh; } }
