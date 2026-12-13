@@ -41,7 +41,7 @@
         <img class="edge edge--tr" data-depth=".4"  alt="" src="door/edge-3.webp" onerror="this.onerror=null;this.classList.add('empty');this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
         <img class="edge edge--br" data-depth=".7"  alt="" src="door/edge-2.webp" onerror="this.onerror=null;this.classList.add('empty');this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
         <!-- the three quick-showcase cards, fanned -->
-        <div class="fan" id="fan" data-depth=".15"></div>
+        <a class="door__go" href="work/" data-depth=".15">Get to know me <span aria-hidden="true">&rarr;</span></a>
         <p class="giant giant--door giant--ghost" data-depth="-.25" aria-hidden="true"><span id="doorghost">Doorway</span></p>
       </section>
 
@@ -67,13 +67,6 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const byId = Object.fromEntries(HUB.map(p => [p.id, p]));
   const imgStyle = p => p.img ? ` style="background-image:url('${esc(p.img)}')"` : ` data-soon="${p.href ? 'In progress' : 'Coming soon'}"`;
-
-  // doorway fan: three quick links
-  document.getElementById('fan').innerHTML = FAN.map(id => byId[id]).filter(Boolean).map((p, i) => `
-    <a class="fan__card" style="--i:${i - 1}" href="${esc(p.href || '#')}"${p.href ? '' : ' aria-disabled="true"'}>
-      <span class="fan__label"><span class="fan__kind">${esc(p.kind)}</span><span class="fan__title">${esc(p.title)}</span></span>
-      <span class="fan__img"${imgStyle(p)}></span>
-    </a>`).join('');
 
   const link = (p, label) => p.href
     ? `<a class="cta" href="${esc(p.href)}">${esc(label || p.cta || 'View')} <span aria-hidden="true">→</span></a>`

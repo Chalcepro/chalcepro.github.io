@@ -21,8 +21,6 @@ const HUB = [
     href: "case/coal/", img: "", color: "#e07a3a", cta: "See the timeline" },
 ];
 
-// the three fanned cards on the Doorway
-const FAN = ["ryder", "brim", "hex"];
 // Featured: the album stack
 const FEATURED = ["ryder", "brim", "portfolio"];  // fallback; the page swaps in a weekly pick
 // Design, Case studies, Projects: one hero each

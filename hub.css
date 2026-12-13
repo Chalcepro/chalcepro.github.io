@@ -103,10 +103,10 @@ a { color: inherit; text-decoration: none; }
 
 .edge { position: absolute; z-index: 6; height: 46vh; width: auto; pointer-events: none; }
 .edge.empty { display: none; }  /* no art for this corner yet */
-.edge--tl { left: 0; top: 0; height: 46vh; }
-.edge--bl { left: 0; bottom: 0; height: 52vh; }
-.edge--tr { right: 0; top: 0; height: 46vh; }
-.edge--br { right: 0; bottom: 0; height: 44vh; }
+.edge--tl { left: 0; top: 0; height: 34vh; }
+.edge--bl { left: 0; bottom: 0; height: 40vh; }
+.edge--tr { right: 0; top: 0; height: 34vh; }
+.edge--br { right: 0; bottom: 0; height: 33vh; }
 
 /* the three quick-showcase cards: just images, fanned, running off the bottom of the screen.
    Hovered, the label slides up from behind the card along the card's own tilt. */
@@ -212,3 +212,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
 html, body { overflow-x: clip; }  /* the oversized grain layer must not widen the page */
 @media (max-width: 799px) { .grain { inset: 0; } }
+
+/* the Doorway's one way in: to the hire-me page */
+.door__go { position: absolute; z-index: 8; left: 50%; bottom: 14vh; transform: translateX(-50%); padding: 1rem 1.6rem;
+  background: var(--accent); color: #111; font: 700 .9rem var(--body); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.door__go span { display: inline-block; transition: transform .3s; }
+.door__go:hover span { transform: translateX(.35rem); }
+@media (max-width: 799px) { .door .door__go { position: relative; left: auto; bottom: auto; transform: none; order: 2; align-self: flex-start; } }
