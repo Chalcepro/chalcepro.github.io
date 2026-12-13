@@ -49,9 +49,10 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
 .sub { margin: 0 0 3rem; color: var(--soft); max-width: 60ch; }
 
 /* work: one big, three smaller */
-.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 2rem; }
-.job { text-decoration: none; display: block; }
+.work { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.4rem 2rem; }
+.job { text-decoration: none; display: block; grid-column: span 2; }
 .job:first-child { grid-column: 1 / -1; }
+.job:nth-child(5), .job:nth-child(6) { grid-column: span 3; }
 .job__pic { overflow: hidden; border: 1px solid var(--line); background: #d8d4cd; }
 .job__pic img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
 .job:first-child .job__pic img { aspect-ratio: 21/9; object-position: center; }
@@ -113,24 +114,32 @@ h2 { margin: 0 0 .4rem; font: 400 clamp(2.4rem, 5vw, 4.6rem)/.95 var(--display);
 
   <section id="work">
     <h2>Selected work</h2>
-    <p class="sub">First screens for products that need to be understood fast.</p>
+    <p class="sub">First screens for products that need to be understood fast. Most were made for Gary Simon’s 100-day design challenge.</p>
     <div class="work">
       <a class="job" href="../case/brim/">
         <div class="job__pic"><img src="brim.webp" alt="Brim's landing page: the word Brim, 'Know who paid for water', and water along the bottom." loading="lazy"></div>
         <h3>Brim</h3><p>A water-billing app for communities that share one borehole. The landing page says what it does in four words, then gets out of the way.</p>
         <span class="tag">Read the case study</span>
       </a>
-      <a class="job" href="../portfolio/#pentacon">
-        <div class="job__pic"><img src="pentacon.webp" alt="PentaCon, a security-audit landing page." loading="lazy"></div>
-        <h3>PentaCon</h3><p>A security-audit landing page, in light and dark.</p><span class="tag">View</span>
+      <a class="job" href="../portfolio/#hardsurface">
+        <div class="job__pic"><img src="hardsurface.webp" alt="Hardsurface landing page design." loading="lazy"></div>
+        <h3>Hardsurface</h3><p>A home for 3D artists to build models and show them online. The planet is my own Blender model.</p><span class="tag">View</span>
       </a>
-      <a class="job" href="../portfolio/#voltrun">
-        <div class="job__pic"><img src="voltrun.webp" alt="Volt Run, a running-gear site." loading="lazy"></div>
-        <h3>Volt Run</h3><p>Speed is biological: a running-gear site, walked through.</p><span class="tag">View</span>
+      <a class="job" href="../portfolio/#chalce">
+        <div class="job__pic"><img src="chalce.webp" alt="CHALCE landing page design." loading="lazy"></div>
+        <h3>CHALCE</h3><p>A luxury first screen: a serif wordmark, one emerald, one button.</p><span class="tag">View</span>
       </a>
-      <a class="job" href="../portfolio/#everyflaw">
-        <div class="job__pic"><img src="everyflaw.webp" alt="Every Flaw, Seen., a landing page on desktop." loading="lazy"></div>
-        <h3>Every Flaw, Seen.</h3><p>Built from a design challenge's own brief, desktop and mobile.</p><span class="tag">View</span>
+      <a class="job" href="../portfolio/#yale">
+        <div class="job__pic"><img src="yale.webp" alt="Yale School of Art landing page design." loading="lazy"></div>
+        <h3>Yale School of Art</h3><p>A loud, patterned redesign of an art school that lives as a wiki.</p><span class="tag">View</span>
+      </a>
+      <a class="job" href="../portfolio/#assurance">
+        <div class="job__pic"><img src="assurance.webp" alt="Assurance landing page design." loading="lazy"></div>
+        <h3>Assurance</h3><p>Berkshire Hathaway’s famously plain website, redesigned without losing its plainness.</p><span class="tag">View</span>
+      </a>
+      <a class="job" href="../portfolio/#folio">
+        <div class="job__pic"><img src="folio.webp" alt="Portfolio, Click landing page design." loading="lazy"></div>
+        <h3>Portfolio, Click</h3><p>A darker, more playful take on a portfolio, with a 3D shape breaking the title.</p><span class="tag">View</span>
       </a>
     </div>
   </section>
