@@ -198,3 +198,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* the Projects button goes square and orange to match the tree */
 [data-id="projects"] .cta { border-radius: 0; background: #ff6a00; color: #0e0e0e; }
+
+/* ---- phones: the Doorway as a calm stack. Name first, the three cards in one even row,
+   only the two top corner characters (the bottom pair piled up on small screens). ---- */
+@media (max-width: 799px) {
+  .door { justify-content: flex-start; gap: 3vh; padding-top: 16vh; }
+  .door .giant--door { order: 0; font-size: 25vw; }
+  .door .door__intro { order: 1; }
+  .door .fan { order: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; height: auto; width: 100%; left: 0; bottom: auto; }
+  .door .fan__card { position: relative; left: auto; bottom: auto; width: 100%; min-width: 0; transform: none !important; rotate: none; translate: none; }
+  .door .edge--bl, .door .edge--br { display: none; }
+  .door .edge--tl, .door .edge--tr { height: 20vh; }
+}
