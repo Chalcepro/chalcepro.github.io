@@ -42,6 +42,64 @@
     ['eye2', 'nums', 2, 'DEC 15-16', 'SCREENS AGAIN', 'A glance at the whole screen, then two sharper zooms, same small eye.', 'Last click on the button: 82%. Finding the right area from one glance: 4%.', 'The blurry first glance was the weak link. Next: a viewer it steers itself, and knowing how sure it is.'],
   ];
   const NOW = 'eye2';
+  // Longer notes for the MOMENT window (case page): plain words, real numbers only. Each entry: a few short lines.
+  const DETAIL = {
+    root: ['The goal: an assistant that runs on a laptop, offline, built without borrowing someone else\u2019s model, so every skill it has was taught here and can be checked.',
+      'Rule from the start: every test uses questions it has never seen, so a lucky memory can\u2019t pass.'],
+    lm: ['Two small home-made language models (MAMBA and Model 2) trained on a few text files.',
+      'They learned to carry a sentence on. They could not answer, hold a chat or remember anything.'],
+    virus: ['A tiny chat model that kept learning while it was used: corrected answers and Wikipedia pages went back into its training.',
+      'It picked up the shape of answers, not their meaning. The habit of learning from corrections is the part that survived.'],
+    mc: ['Virus sent commands to a bot inside Minecraft.', 'The bot moved, but nothing it read in text taught it what moving was for. Acting needs trial and error, which led to the ATS world.'],
+    graph: ['Facts stored outside the model as a web: tell it "A is the parent of B", ask about A and B, and it walks the web.',
+      'It worked on short chains but broke on anything worded differently. In December the idea came back, this time learned by the model itself (see LINKING FACTS).'],
+    ats: ['A creature in a world of islands, bridges, sharks and food, learning by reward: try something, see what it earns, do more of what worked.',
+      'It learned to survive and explore on its own. But it could not say what it was doing or why, so its brain was moved into a model that talks.'],
+    reward: ['An extra trail of five goals to guide it toward food.', 'Measured against the old brain, it made things worse: it forgot how to head for food. Switched off but kept behind a switch.',
+      'Lesson kept ever since: test every change against what the model already knew.'],
+    hh: ['A very small brain (about 150 thousand settings) living a text version of home life: rooms, chores, people.', 'It could hold a few habits and nothing more. Replaced by a real talking model about 500 times bigger.'],
+    talk: ['One talking model. Every skill \u2014 reading, tools, senses \u2014 goes through one chat, the same way a person would ask it.', 'Everything after this point is built on this model.'],
+    inner: ['A second voice inside, to think before answering.', 'Answers were no better with it than without it. Kept behind a switch, off.'],
+    senses: ['Stages 1 to 5: plain text, then a dictionary, then rough sound and images, then all of them mixed in one brain.', 'The first time text, sound and pictures went through the same chat.'],
+    hands: ['Stages 6 to 11: a calculator, looking things up, recalling its own memory, reading Wikipedia, "what is X" and "how and why" questions.',
+      'It answered from pages it had never read before. This became the first stable Coal.'],
+    grow12: ['Its depth doubled to 12 layers. The new layers started as pass-through, so on day one it answered exactly as before and lost nothing.'],
+    s14: ['Called by the wrong name, it refused, then said "well, i\u2019m sorry if i didn\u2019t like you".', 'Neither line was in its lessons. This is the personality every later change has to protect.'],
+    s17: ['The version that knows who it is and what it stands for. Story chats: 77% right.',
+      'Size from here on: about 81 million weights, 12 layers. It stays this size on purpose: skills are added as small parts beside the brain, not by making the brain bigger.'],
+    point: ['Asked where something is on screen, it answered with numbers (how far across, how far down).', 'It pointed at the wrong place almost every time. Numbers are a poor way for this model to say "there".'],
+    eyes: ['Its eye turns a picture into 36 squares (6 by 6). An attention pointer picks one square, the same way it picks a word to copy.',
+      'On practice screens it worked. On real Windows screens it pointed without reading the question. Kept as a candidate until it had real screens to learn from (see SCREENS AGAIN).'],
+    ears: ['Hears raw sound itself \u2014 no speech-to-text tool in between, so tone and noise reach it too.', 'Speech vs music vs noise: 98%. Words from voices it never heard: 25%. Hearing words needs much more listening.'],
+    book: ['Lessons in looking things up in a handbook instead of guessing.', 'It chose to search when it should 88% of the time. Answer quality from the handbook is still low (about 30% of answer words right).'],
+    merge: ['Eyes, ears and handbook joined into one brain.', 'The merge made it forget its calculator habit. One night of refresher lessons brought it back.'],
+    reason: ['It writes its thinking in steps before answering.', 'Reasoning exam: 33%, then 60%. School maths stayed at 9%.'],
+    gsm: ['Real school maths problems, worked step by step.', 'It wrote steps every time, but the answers didn\u2019t improve: steps without understanding.'],
+    class: ['Lessons from classmates\u2019 attempts and a teacher\u2019s notes.', 'It copied the class\u2019s phrases, not their thinking.'],
+    solver: ['A maths tool plus lessons on "what each number means".', 'Problems like the ones taught went up; new kinds of problem didn\u2019t.'],
+    big: ['Doubled again to 24 layers (up to 135 million weights), then more reading of real problems.', 'School maths 5-7%, word problems 10-20%. Bigger was not smarter, so the main brain stays small.'],
+    zero: ['A new 24-layer Coal from nothing, trained on free cloud GPUs.', 'After a week: school maths 8%, reading flat, and the personality gone. Dropped.'],
+    link: ['Back to the first idea of joining facts, now learned by the model: "Helen is the parent of Victor. Victor is the parent of Sarah. Who is Sarah\u2019s grandparent?"',
+      'Stage 17 beat every newer version here (28% vs 12%), so it became the base again. Joining facts: 28% to 51%. Story chats held at 73%.'],
+    now: ['A round aimed at its weakest kinds: family links and "will it fit".', 'Joining facts: 54%. Things that moved: 100%. Story chats: 73%.'],
+    gloss: ['Learning what words mean, to grow its vocabulary.', 'New words defined right: 9% (3 of 32). It sounded like a dictionary without linking the word to its meaning: "comma: a kind of politician".',
+      'Plan: rebuild it with words used in real sentences, not just defined.'],
+    note: ['It writes itself a note and checks its notes first the next time it is asked.', 'Checked its notes first: 60 of 60. Right first time: 58 of 60. Reused its own note the second time: 60 of 60.',
+      'A later refresher round let reuse slip to 41 of 60, so notebook lessons now stay in every round.'],
+    colour: ['First rung of a sight ladder: colours, then counting, shapes and letters. 11 colour names; the exam uses shades it never trained on.',
+      'Four levels: one colour, two colours, how many of a colour, and the odd one out in a white room.',
+      'Colours: 5% before, 86% after. Whole 40/40, two 40/40, odd one out 40/40, counting 17/40.'],
+    nums: ['Number words up to sextillions, place values, what comes before and after, counting on and down, powers of ten.',
+      'Whole blocks are kept back (100 to 199 is never taught) to see if it continues the pattern by itself.',
+      'Round 1: 52% \u2014 it read "16689" as one blob. Round 2 read numbers digit by digit: 73%. Round 3: 76%, but counting down broke: it wrote minus signs, because practice starts were almost all below zero. Round 4 fixed that: 82%.',
+      'Side effect: joining facts rose to 69%, its best ever.'],
+    eye2: ['Two rounds on real screenshots it never saw. The eye stays small: 96 by 96 pixels, 36 squares.',
+      'Round 1: a glance at the whole screen, then a close-up. Close-up right square: 24%; after being told its miss, second try right: 12%.',
+      'Round 2 added two sharper zooms. Last zoom: the click lands on the button 82% of the time. But the very first glance found the right area only 4% \u2014 a whole screen squeezed to 96 pixels is too blurry to read.',
+      'Next, already training: a viewer it moves and widens itself, scanning the page like eyes do, and knowing how sure it is, so it keeps looking until it\u2019s 90% sure.'],
+  };
+  window.coalRow = i => { const n = COAL_TREE[i]; return n && { id: n[0], date: n[3], name: n[4], what: n[5], score: n[6], why: n[7], state: n[2], more: DETAIL[n[0]] || [] }; };
+  window.coalCount = COAL_TREE.length;
 
   // ---- layout: children above their parent, leaves spread left to right, parents centred over children
   const at = Object.fromEntries(COAL_TREE.map(n => [n[0], { row: n, kids: [] }]));
@@ -89,9 +147,10 @@
   // After that: drag to look around, + / - to zoom, ALL for the whole tree.
   const trunk = []; for (let t = at[NOW]; t; t = t.row[1] && at[t.row[1]]) trunk.unshift(t);
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  const HOLD = 1400, WALK = 11000, SETTLE = 2600, END = 1900;   // END: final view width   // ms, ms, ms, first and final view widths
-  const s17 = at.s17, last = trunk[trunk.length - 1];
-  const endAt = { x: (s17.x + last.x) / 2 + 150, y: (s17.y + last.y) / 2 - 40 };   // the recent branches
+  const last = trunk[trunk.length - 1], recent = trunk.slice(-5);   // the end view frames the last few stages, wherever they grew
+  const rx = recent.map(t => t.x), ry = recent.map(t => t.y);
+  const HOLD = 1400, WALK = 11000, SETTLE = 2600, END = Math.max(1900, Math.max(...rx) - Math.min(...rx) + 900);   // ms, ms, ms, final view width
+  const endAt = { x: (Math.min(...rx) + Math.max(...rx)) / 2 + 150, y: (Math.min(...ry) + Math.max(...ry)) / 2 - 40 };
   function cam(svg) {   // keeps the view the same shape as the box, so the centre really is the centre
     const r = svg.getBoundingClientRect(), ar = r.width / Math.max(r.height, 1);
     return (x, y, w) => { const h = w / ar; svg.dataset.v = [x, y, w]; svg.setAttribute('viewBox', `${x - w / 2} ${y - h / 2} ${w} ${h}`); };
