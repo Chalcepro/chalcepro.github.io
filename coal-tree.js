@@ -34,9 +34,14 @@
     ['big', 'reason', 0, 'DEC 6-9', 'BIGGER: 24 LAYERS', 'Doubled again, then more reading of real problems.', 'School maths: 5-7%. Word problems: 10-20%.', 'Bigger wasn\u2019t smarter. Dropped.'],
     ['zero', 'talk', 0, 'DEC 3-10', 'FROM SCRATCH', 'A new 24-layer Coal from nothing, on free cloud GPUs.', 'School maths: 8%. Reading flat after a week.', 'Lost the personality and gained nothing. Dropped.'],
     ['link', 's17', 1, 'DEC 12', 'LINKING FACTS', 'Back to the first idea: join what it was told. Stage 17 beat every newer version here (28% vs 12%).', 'Joining facts: 28% to 51%. Story chats held at 73%.', 'Passed: over half right.'],
-    ['now', 'link', 1, 'DEC 12', 'WEAK SPOTS', 'A round aimed at family links and "will it fit" questions.', 'Joining facts: 54%. Things that moved: 100%. Story chats: 73%.', 'Where Coal is now. Next: a bigger vocabulary.'],
+    ['now', 'link', 1, 'DEC 12', 'WEAK SPOTS', 'A round aimed at family links and "will it fit" questions.', 'Joining facts: 54%. Things that moved: 100%. Story chats: 73%.', 'Next: a bigger vocabulary.'],
+    ['gloss', 'now', 2, 'DEC 13', 'GLOSSARY', 'Learning what words mean, to grow its vocabulary.', 'New words defined right: 9%. It sounded like a definition without the meaning.', 'Kept, but to be rebuilt: words used in sentences, not just defined.'],
+    ['note', 'now', 1, 'DEC 14', 'NOTEBOOK', 'Writes itself notes and checks them first next time.', 'Checked its notes first: 100%. Right the second time it was asked: 97%.', 'Kept: a memory outside its head.'],
+    ['colour', 'note', 1, 'DEC 14', 'COLOURS', 'First rung of a sight ladder: colours, then counting, shapes, letters.', 'Colours in pictures it never saw: 86% (was 5%).', 'Passed. Counting things was weakest (43%).'],
+    ['nums', 'colour', 1, 'DEC 15', 'NUMBERS', 'Four rounds: number words, place values, what comes next, counting down. Reads numbers digit by digit.', 'Number exam: 52% to 82%. Joining facts rose to 69%, its best.', 'Counting down needed two fixes of its own.'],
+    ['eye2', 'nums', 2, 'DEC 15-16', 'SCREENS AGAIN', 'A glance at the whole screen, then two sharper zooms, same small eye.', 'Last click on the button: 82%. Finding the right area from one glance: 4%.', 'The blurry first glance was the weak link. Next: a viewer it steers itself, and knowing how sure it is.'],
   ];
-  const NOW = 'now';
+  const NOW = 'eye2';
 
   // ---- layout: children above their parent, leaves spread left to right, parents centred over children
   const at = Object.fromEntries(COAL_TREE.map(n => [n[0], { row: n, kids: [] }]));
