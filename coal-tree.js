@@ -40,8 +40,17 @@
     ['colour', 'note', 1, 'DEC 14', 'COLOURS', 'First rung of a sight ladder: colours, then counting, shapes, letters.', 'Colours in pictures it never saw: 86% (was 5%).', 'Passed. Counting things was weakest (43%).'],
     ['nums', 'colour', 1, 'DEC 15', 'NUMBERS', 'Four rounds: number words, place values, what comes next, counting down. Reads numbers digit by digit.', 'Number exam: 52% to 82%. Joining facts rose to 69%, its best.', 'Counting down needed two fixes of its own.'],
     ['eye2', 'nums', 2, 'DEC 15-16', 'SCREENS AGAIN', 'A glance at the whole screen, then two sharper zooms, same small eye.', 'Last click on the button: 82%. Finding the right area from one glance: 4%.', 'The blurry first glance was the weak link. Next: a viewer it steers itself, and knowing how sure it is.'],
+    ['voice', 'eye2', 1, 'DEC 19-21', 'HIS OWN VOICE', 'A mouth of his own, trained only on men\u2019s voices. No outside speech tool.', 'Runaway clips: 8 of 19, then 2 of 19.', 'Kept. Pitch still leans on its limit.'],
+    ['think', 'voice', 1, 'DEC 21', 'THINK TWICE', 'He drafts an answer, checks it inside, then gives a final one.', 'Right final answers: 9 to 36 of 60. Talked out of a right answer: 12 to 3.', 'Kept. The check is part of the same brain.'],
+    ['reflex', 'think', 1, 'DEC 21', 'REAL SPEED', 'Fast reflexes split from slow thinking, so he can react in time.', '1-2 decisions a second, now 10 to 30.', 'Earlier driving tests were too slow to count.'],
+    ['typing', 'reflex', 1, 'DEC 21', 'TYPING TUTOR', 'A page lights a key; he has to press it, learning only from right and wrong.', 'All 42 keys, 54% right by guessing. When the lit colour changed: 5%.', 'He learned keys one by one, not \u201cpress the lit one\u201d.'],
+    ['where', 'typing', 1, 'DEC 22', 'WHERE', 'Lessons on what is lit and where, in colours and voices kept back from training.', 'Which key is lit, new colours: 22 of 30. Owner\u2019s voice: 30 of 30.', 'Seeing places on a grid was still weak.'],
+    ['shares', 'where', 1, 'DEC 22', 'FAIR SHARES', 'Eyes and ears grow a little each round; the main brain stays the same size.', 'Where exam: 110 to 175 of 210. Chat, checking and instructions held.', 'Kept as the safe brain.'],
+    ['orders', 'shares', 1, 'DEC 22', 'BRAIN GIVES ORDERS', 'The brain names the key and the hand follows, instead of the hand guessing.', '384 right, 0 wrong, all 42 keys, each new key right first time.', 'Guessing alone: 67 right, 228 wrong.'],
+    ['cursor', 'orders', 2, 'DEC 22', 'TYPING WITH A CURSOR', 'He moves a pointer and clicks the keys on screen.', 'Aiming lessons: 28 of 30. Live: at best 19 right of 80 clicks, 0 wrong.', 'Most clicks land beside the key. Instructions slipped, so it is not kept yet.'],
+    ['groups', 'cursor', 2, 'DEC 22', 'GROUPS, THEN KEYS', 'Find the keyboard, then the row, then the key; and \u201cis my cursor on it?\u201d.', 'Training now.', 'Pages vary in look and layout, so he can\u2019t learn just one page.'],
   ];
-  const NOW = 'eye2';
+  const NOW = 'groups';
   // Longer notes for the MOMENT window (case page): plain words, real numbers only. Each entry: a few short lines.
   const DETAIL = {
     root: ['The goal: an assistant that runs on a laptop, offline, built without borrowing someone else\u2019s model, so every skill it has was taught here and can be checked.',
@@ -97,6 +106,25 @@
       'Round 1: a glance at the whole screen, then a close-up. Close-up right square: 24%; after being told its miss, second try right: 12%.',
       'Round 2 added two sharper zooms. Last zoom: the click lands on the button 82% of the time. But the very first glance found the right area only 4% \u2014 a whole screen squeezed to 96 pixels is too blurry to read.',
       'Next, already training: a viewer it moves and widens itself, scanning the page like eyes do, and knowing how sure it is, so it keeps looking until it\u2019s 90% sure.'],
+    voice: ['A mouth of his own: no outside speech tool reads his words aloud. Trained on men\u2019s voices only.',
+      'Round 2 made 8 of 19 clips that ran on and on; round 3 made 2 of 19. The owner: \u201cmuch better\u201d. Next: learn from use, not only from training rounds.'],
+    think: ['He writes a draft, checks it inside (\u201cright\u201d or \u201cwrong, it is ...\u201d), then answers. The checker is the same brain, so no extra memory.',
+      'Final answers right: 9 of 60 before, 36 after. Talked out of a right answer: 12 times before, 3 after.'],
+    reflex: ['The FlatOut driving tests ran at 1-2 decisions a second, too slow to count.',
+      'Reflexes now run on their own; thinking, hearing and learning run beside them. 10 decisions a second at least, up to 30.'],
+    typing: ['A typing tutor page lights a key. He presses keys and learns only from right and wrong.',
+      'From nothing to all 42 keys, 54% right. But when the lit key\u2019s colour changed every time, he dropped to 5%: he had learned each key, not the idea \u201cthe lit one\u201d.'],
+    where: ['Lessons in what is lit and where it is, with colours and voices kept out of training so the exam is fair.',
+      'Which key is lit, in colours never seen: 22 of 30. The owner\u2019s own voice saying letters and numbers: 30 of 30. Places on a grid: 3 of 30.'],
+    shares: ['The eyes, ears and hands were under 5% of him; the main brain was 79%. Now each part grows a little per round, never doubling at once.',
+      'New layers start as \u201cno change\u201d, so nothing is lost. Where exam: 175 of 210 (was 110). Exams ask new questions every run.'],
+    orders: ['First the hand guessed and the brain listened. Then the brain could veto the hand. Then the brain gives the order and the hand follows.',
+      'Guessing: 67 right, 228 wrong in 10 minutes. Brain gives orders: 384 right, 0 wrong, all 42 keys.'],
+    cursor: ['Typing by moving a pointer and clicking, like a person with a mouse. Tried: aiming once, finer aim, a fingertip that feels the colour under it, looking again.',
+      'Finer aim did best: 19 right of 80 clicks, 0 wrong. The extra checks made it worse (7 right, 47 wrong): he can\u2019t yet tell a key from the one beside it.',
+      'Lessons went up (aim 28 of 30), but following instructions slipped (62-71 down to 54-60), so the safe brain stays the round before.'],
+    groups: ['The owner\u2019s idea: see the group first, then what\u2019s inside it. Keyboard, then row, then the key among a few big neighbours.',
+      'Also: \u201cis your cursor on the key? yes or no\u201d, with his own arrow in view. Pages change theme, size and place, with distractors, so he can\u2019t learn one page by heart.'],
   };
   window.coalRow = i => { const n = COAL_TREE[i]; return n && { id: n[0], date: n[3], name: n[4], what: n[5], score: n[6], why: n[7], state: n[2], more: DETAIL[n[0]] || [] }; };
   window.coalCount = COAL_TREE.length;
