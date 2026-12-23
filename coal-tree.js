@@ -48,9 +48,9 @@
     ['shares', 'where', 1, 'DEC 22', 'FAIR SHARES', 'Eyes and ears grow a little each round; the main brain stays the same size.', 'Where exam: 110 to 175 of 210. Chat, checking and instructions held.', 'Kept as the safe brain.'],
     ['orders', 'shares', 1, 'DEC 22', 'BRAIN GIVES ORDERS', 'The brain names the key and the hand follows, instead of the hand guessing.', '384 right, 0 wrong, all 42 keys, each new key right first time.', 'Guessing alone: 67 right, 228 wrong.'],
     ['cursor', 'orders', 2, 'DEC 22', 'TYPING WITH A CURSOR', 'He moves a pointer and clicks the keys on screen.', 'Aiming lessons: 28 of 30. Live: at best 19 right of 80 clicks, 0 wrong.', 'Most clicks land beside the key. Instructions slipped, so it is not kept yet.'],
-    ['groups', 'cursor', 2, 'DEC 22', 'GROUPS, THEN KEYS', 'Find the keyboard, then the row, then the key; and \u201cis my cursor on it?\u201d.', 'Training now.', 'Pages vary in look and layout, so he can\u2019t learn just one page.'],
+    ['groups', 'cursor', 0, 'DEC 22', 'GROUPS, THEN KEYS', 'Find the keyboard, then the row, then the key; and \u201cis my cursor on it?\u201d.', 'Live: 2 right of 131 clicks. Following instructions slipped again.', 'Not kept. He now clicks keys, but the wrong ones.'],
   ];
-  const NOW = 'groups';
+  const NOW = 'shares';
   // Longer notes for the MOMENT window (case page): plain words, real numbers only. Each entry: a few short lines.
   const DETAIL = {
     root: ['The goal: an assistant that runs on a laptop, offline, built without borrowing someone else\u2019s model, so every skill it has was taught here and can be checked.',
@@ -124,7 +124,8 @@
       'Finer aim did best: 19 right of 80 clicks, 0 wrong. The extra checks made it worse (7 right, 47 wrong): he can\u2019t yet tell a key from the one beside it.',
       'Lessons went up (aim 28 of 30), but following instructions slipped (62-71 down to 54-60), so the safe brain stays the round before.'],
     groups: ['The owner\u2019s idea: see the group first, then what\u2019s inside it. Keyboard, then row, then the key among a few big neighbours.',
-      'Also: \u201cis your cursor on the key? yes or no\u201d, with his own arrow in view. Pages change theme, size and place, with distractors, so he can\u2019t learn one page by heart.'],
+      'Also: \u201cis your cursor on the key? yes or no\u201d, with his own arrow in view. Pages change theme, size and place, with distractors, so he can\u2019t learn one page by heart.',
+      'Result: picking the row 11 of 30, the key among neighbours 21 of 30, \u201cam I on it?\u201d 17 of 30 (about a coin flip). Live he clicked keys now, but the wrong ones: 2 right, 129 wrong. Instructions slipped a second time, so the safe brain stays FAIR SHARES.'],
   };
   window.coalRow = i => { const n = COAL_TREE[i]; return n && { id: n[0], date: n[3], name: n[4], what: n[5], score: n[6], why: n[7], state: n[2], more: DETAIL[n[0]] || [] }; };
   window.coalCount = COAL_TREE.length;
